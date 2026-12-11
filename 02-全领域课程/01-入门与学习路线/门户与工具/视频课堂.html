@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>省赛备战 · 视频课堂（AWS 云计算）</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --ink:#1c2733; --sub:#5b6b7b; --line:#e3e9ef;
+    --blue:#1f6fb2; --blue-d:#15558a; --ok:#1e8e5a; --warn:#b25f16; --tag:#eef3f8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  header{background:linear-gradient(135deg,#15558a,#1f6fb2);color:#fff;padding:22px 26px}
+  header h1{font-size:22px;margin-bottom:6px}
+  header p{opacity:.9;font-size:14px}
+  .wrap{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
+  .rules{background:#fff8ec;border:1px solid #f2d9a8;border-left:4px solid var(--warn);border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14px}
+  .rules b{color:var(--warn)}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+  nav button{border:1px solid var(--line);background:var(--card);color:var(--sub);padding:8px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+  nav button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+  section{margin-bottom:34px}
+  h2{font-size:18px;margin-bottom:14px;padding-left:10px;border-left:4px solid var(--blue)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .player{aspect-ratio:16/9;background:#000}
+  .player iframe{width:100%;height:100%;border:0}
+  .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:12px;background:var(--tag);color:var(--blue-d);padding:2px 10px;border-radius:10px}
+  .tag.cn{background:#e7f5ee;color:var(--ok)}
+  .tag.adv{background:#f3eefc;color:#6a3fb2}
+  .card h3{font-size:15px}
+  .card p{font-size:13px;color:var(--sub)}
+  .meta{font-size:12px;color:var(--sub);border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+  .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px;margin-top:6px;width:fit-content}
+  .btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+  .local{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .local li{margin:6px 0 6px 18px;font-size:14px}
+  .note{font-size:12px;color:var(--sub);margin-top:10px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>省赛备战 · 视频课堂（AWS 云计算）</h1>
+  <p>第三届山东省职业技能大赛 · 云计算项目 ｜ 目标日期 12/28–29 济南 ｜ 零基础冲刺 23 天</p>
+</header>
+<div class="wrap">
+
+  <div class="rules">
+    <b>学习铁律：</b>看 15 分钟 → 动手 30 分钟 → 跑判分脚本。<b>不要超前刷视频</b>，当天只看当天这一段。
+    中文讲解优先看「陈涛」两条和官方中文课；B 站其余多为英文配音 + 中文字幕，跟操作步骤即可，听不懂口音不影响。
+  </div>
+
+  <nav id="nav"></nav>
+
+  <!-- ===== 分类：比赛认知 ===== -->
+  <section data-cat="match">
+    <h2>① 先看懂比赛（今天 20 分钟，不动手）</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1UwQ2YUEZa&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+        <div class="card-body">
+          <div class="tags"><span class="tag cn">中文讲解</span><span class="tag">真题</span></div>
+          <h3>精读世界技能大赛的历史真题（1）</h3>
+          <p>作者：陈涛·AWS 云计算。看世赛真题长什么样、按什么思路拆，建立目标感。</p>
+          <div class="meta">对应模块：赛题认知 ｜ 看完能说出“网络划分→服务搭建→伸缩→排障”四段流程</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="tags"><span class="tag cn">官方中文</span><span class="tag">研讨会 4 讲</span></div>
+          <h3>AWS 世赛云计算专场研讨会</h3>
+          <p>刘翔（专家组组长）讲规则、王强讲上届真题解析、王晓薇讲从入门到精进、陈新源讲冠军成长。先听刘翔那一讲。</p>
+          <a class="btn" href="https://www.amazonaws.cn/solutions/industry/education/" target="_blank" rel="noopener">打开研讨会页面</a>
+          <a class="btn ghost" href="http://www.xinhuanet.com/tech/20260925/6711a81c75fe4f968b82a6ee64b6f3aa/c.html" target="_blank" rel="noopener">新华网：心跳赛项报道</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 分类：Linux ===== -->
+  <section data-cat="linux">
+    <h2>② Linux 地基（12/06–12/08）</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1AMJW69EtE&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+        <div class="card-body">
+          <div class="tags"><span class="tag">中英字幕</span><span class="tag">全集</span></div>
+          <h3>Linux 系统管理员实战：服务器运维与命令行精通</h3>
+          <p>只看：文件系统与命令 → 用户/权限 → 进程/网络 → SSH → 防火墙。比赛所有服务器操作都在这一层。</p>
+          <div class="meta">动手：本地 CentOS 实验机 ｜ 验收：20 条常用命令能盲敲</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV11pKb6rEAB&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+        <div class="card-body">
+          <div class="tags"><span class="tag">中英字幕</span><span class="tag">命令行基础</span></div>
+          <h3>Linux 命令行基础 2026</h3>
+          <p>当补充和字典：哪条命令不会，回来查对应章节。</p>
+          <div class="meta">动手：本地 CentOS 实验机</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 分类：EC2 ===== -->
+  <section data-cat="ec2">
+    <h2>③ 计算：EC2 实例（12/11 前后）</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1R8QgY9Ew2&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+        <div class="card-body">
+          <div class="tags"><span class="tag">手把手</span><span class="tag">安全组</span></div>
+          <h3>亚马逊云 EC2 实例全攻略：从创建到防火墙设置</h3>
+          <p>跟完实例创建、安全组（防火墙）配置这两段。对应本地任务 02。</p>
+          <div class="meta">本地任务：awslab\任务书-02-EC2入门.md ｜ 验收：判分 100/100</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1KQ5kzUEMe&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+        <div class="card-body">
+          <div class="tags"><span class="tag">手把手</span><span class="tag">启动实例</span></div>
+          <h3>手把手教你创建启动 AWS EC2 实例（一）</h3>
+          <p>补充看：AMI、实例类型、密钥对怎么选。</p>
+          <div class="meta">概念点：AMI / 实例类型 / 密钥对 / User-Data</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="tags"><span class="tag cn">官方中文</span><span class="tag">56 分钟</span></div>
+          <h3>官方第二课：计算服务 EC2</h3>
+          <p>中文讲师演示创建并登录 EC2、AMI 与实例类型进阶配置。B 站视频听不懂时回来看这条。</p>
+          <a class="btn" href="https://www.amazonaws.cn/getting-started/class8_ext/" target="_blank" rel="noopener">打开官方 8 节课</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 分类：网络 ===== -->
+  <section data-cat="vpc">
+    <h2>④ 网络：VPC / 子网 / 路由 / 安全组（12/11–12/12）</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-body">
+          <div class="tags"><span class="tag cn">官方中文</span><span class="tag">命令级</span></div>
+          <h3>官方文档：通过 AWS CLI 使用 Amazon VPC</h3>
+          <p>命令行一步步建 VPC、子网、路由表、IGW。这就是本地任务 01 的依据。</p>
+          <a class="btn" href="https://docs.aws.amazon.com/zh_cn/vpc/latest/userguide/getting-started-with-amazon-vpc-using-the-aws-cli.html" target="_blank" rel="noopener">打开官方教程</a>
+          <div class="meta">本地任务：awslab\任务书-01-VPC基础.md ｜ 验收：判分 100/100，20 分钟内不看书重做</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1VoVd6UELB&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+        <div class="card-body">
+          <div class="tags"><span class="tag adv">进阶·可跳过</span><span class="tag">VPC 对等连接</span></div>
+          <h3>How to setup AWS VPC Peering</h3>
+          <p>冲刺阶段有余力再看；前期不碰。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 分类：存储/数据库 ===== -->
+  <section data-cat="data">
+    <h2>⑤ 存储与数据库：S3 / EFS / RDS（12/13–12/15）</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-body">
+          <div class="tags"><span class="tag cn">官方中文</span><span class="tag">训练营 第二课</span></div>
+          <h3>快速上手训练营：存储与数据库服务</h3>
+          <p>中文讲师周一川讲三种存储服务 + RDS 关系型数据库。对应本地任务 03、05。</p>
+          <a class="btn" href="https://www.amazonaws.cn/getting-started/quick-start-camp-use-case/" target="_blank" rel="noopener">打开训练营 4 课</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="tags"><span class="tag cn">官方中文</span><span class="tag">S3 静态网站</span></div>
+          <h3>官方教程：在 S3 上配置静态网站</h3>
+          <p>桶名全球唯一、索引文件大小写、公开访问设置——按步骤走一遍。</p>
+          <a class="btn" href="https://docs.aws.amazon.com/zh_cn/AmazonS3/latest/userguide/HostingWebsiteOnS3Setup.html" target="_blank" rel="noopener">打开 S3 教程</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 分类：高可用 ===== -->
+  <section data-cat="ha">
+    <h2>⑥ 高可用：ELB + 自动伸缩（12/16–12/17）</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-body">
+          <div class="tags"><span class="tag cn">官方中文</span><span class="tag">50 分钟</span></div>
+          <h3>官方第七课：弹性、高可用架构</h3>
+          <p>ELB、CloudWatch、Auto Scaling 完整演示，和比赛第四模块（集群自动伸缩）直接对应。</p>
+          <a class="btn" href="https://www.amazonaws.cn/getting-started/class8_ext/" target="_blank" rel="noopener">打开官方 8 节课</a>
+          <div class="meta">本地任务：04 ELB+Target Group+ASG（待补齐）</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1GKhK6HEUN&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+        <div class="card-body">
+          <div class="tags"><span class="tag adv">进阶</span><span class="tag">自动化运维</span></div>
+          <h3>Pearson · AWS Cloud Engineer Automation and Operations</h3>
+          <p>挑 ASG、CloudWatch、CLI 相关章节看；不用全刷。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 分类：安全/IAM ===== -->
+  <section data-cat="iam">
+    <h2>⑦ 安全与身份：IAM（12/09）</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1uutMz4EhH&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+        <div class="card-body">
+          <div class="tags"><span class="tag cn">中文讲解</span><span class="tag">安全篇</span></div>
+          <h3>陈涛 AWS 云计算实战 · 安全篇</h3>
+          <p>责任共担模型、最小权限、用户/角色/策略。比赛权重里“安全”占 20%，是三大头之一。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="tags"><span class="tag cn">官方中文</span><span class="tag">训练营 第三课</span></div>
+          <h3>训练营：安全、身份和访问管理 IAM</h3>
+          <p>中文讲师马仲凯：怎么给 EC2 授权访问 S3。</p>
+          <a class="btn" href="https://www.amazonaws.cn/getting-started/quick-start-camp-use-case/" target="_blank" rel="noopener">打开训练营 4 课</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 分类：自动化 ===== -->
+  <section data-cat="iac">
+    <h2>⑧ 自动化与模板：CloudFormation（12/20）</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1ams2zPEjc&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+        <div class="card-body">
+          <div class="tags"><span class="tag adv">进阶</span><span class="tag">IaC</span></div>
+          <h3>AWS CloudFormation Step by Step</h3>
+          <p>看模板基础章节：一份 YAML 描述整套环境，一条命令重建。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 本地练习场 ===== -->
+  <section data-cat="lab">
+    <h2>⑨ 本地练习场（看完视频就来这里动手）</h2>
+    <div class="local">
+      <p style="margin-bottom:8px"><b>入口：</b>双击 <code>awslab\进入AWS练习场.bat</code>（本地模拟 AWS，不花钱、不要账号）</p>
+      <ul>
+        <li>任务 01 · VPC 网络划分 —— <code>awslab\任务书-01-VPC基础.md</code>（判分 10 项 / 100 分，已实测满分）</li>
+        <li>任务 02 · EC2 入门 —— <code>awslab\任务书-02-EC2入门.md</code>（判分 8 项 / 100 分，已实测满分）</li>
+        <li>任务 03 · S3/EFS、04 · ELB+ASG、05 · RDS —— 制作中，完成后补进本页</li>
+      </ul>
+      <p class="note">边界：本地模拟器查“资源建得对不对”，查不到真机开机/流量/健康检查的真实行为；那部分要上 AWS Educate 或学校练习账号验证。</p>
+    </div>
+  </section>
+
+  <div class="rules note" style="margin-top:24px">
+    网络提示：亚马逊云科技中文站（amazonaws.cn）如果在你浏览器打不开，是本地代理（verge-mihomo）规则问题——在代理软件里把该域名设为直连或换一个节点；本页 B 站内嵌视频不依赖它。
+    官方练习环境：<a href="https://aws.amazon.com/cn/education/awseducate/" target="_blank" rel="noopener">AWS Educate（邮箱注册，无需信用卡）</a> ｜ <a href="https://skillbuilder.aws/" target="_blank" rel="noopener">AWS Skill Builder 免费课</a>
+  </div>
+</div>
+
+<script>
+  const cats = [
+    ['match','① 比赛认知'], ['linux','② Linux'], ['ec2','③ EC2'], ['vpc','④ 网络'],
+    ['data','⑤ 存储/数据库'], ['ha','⑥ 高可用'], ['iam','⑦ 安全/IAM'], ['iac','⑧ 自动化'], ['lab','⑨ 本地练习场']
+  ];
+  const nav = document.getElementById('nav');
+  const sections = [...document.querySelectorAll('section[data-cat]')];
+  cats.forEach(([key,label],i)=>{
+    const b=document.createElement('button');
+    b.textContent=label;
+    if(i===0) b.classList.add('active');
+    b.onclick=()=>{
+      nav.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      sections.forEach(s=>s.classList.toggle('hidden', s.dataset.cat!==key));
+    };
+    nav.appendChild(b);
+  });
+</script>
+</body>
+</html>

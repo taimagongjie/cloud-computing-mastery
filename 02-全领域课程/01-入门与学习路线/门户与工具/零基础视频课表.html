@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零基础视频课表 · 就这 5 个视频</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+    --ink:#e8ecf3; --muted:#98a2b3; --accent:#4f9cf9; --ok:#3ecf8e; --warn:#f5a524; --bad:#f4666b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:34px 20px 90px}
+  h1{font-size:28px;line-height:1.35;margin:0 0 10px}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 8px}
+  .big{font-size:18px;color:#fff;background:#1b2430;border-left:4px solid var(--accent);
+    padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0}
+  .rules{background:#1f1a10;border:1px solid #4a3a1a;border-left:4px solid var(--warn);
+    border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0;font-size:15px}
+  .rules b{color:var(--warn)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:26px 0;overflow:hidden}
+  .head{display:flex;align-items:center;gap:12px;padding:16px 20px 10px}
+  .no{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;
+    border-radius:10px;background:var(--accent);color:#08111f;font-weight:700;font-size:16px;flex:0 0 auto}
+  .head b{font-size:18px}
+  .dur{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+  .player{aspect-ratio:16/9;background:#000;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .player iframe{width:100%;height:100%;border:0;display:block}
+  .body{padding:16px 20px 20px}
+  .kv{margin:8px 0;font-size:15px}
+  .kv .k{color:var(--muted);font-size:13px;letter-spacing:1px;display:block;margin-bottom:2px}
+  .seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .seg a{background:#22303f;color:#cfe3ff;text-decoration:none;border:1px solid #2f425c;
+    border-radius:8px;padding:6px 12px;font-size:13.5px}
+  .seg a:hover{background:#2b3c55}
+  .do{background:#101c16;border-left:3px solid var(--ok);border-radius:0 8px 8px 0;padding:11px 14px;margin:12px 0;font-size:15px}
+  .do a{color:#8ef0b8}
+  .chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}
+  .chk input{margin-top:6px;width:17px;height:17px;accent-color:var(--ok)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#1b202a;font-size:13px;color:#cfd8e6}
+  code{background:#20262f;padding:1px 6px;border-radius:4px;font-family:Consolas,ui-monospace,monospace;
+    font-size:13px;color:#bcd2ee}
+  h2{font-size:20px;margin:44px 0 10px;padding-top:10px;border-top:1px solid var(--line)}
+  .no-go{background:#1e1113;border:1px solid #4a2226;border-left:4px solid var(--bad);
+    border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0;font-size:15px}
+  .no-go b{color:#ff9a9e}
+  .no-go ul{margin:8px 0 0 20px}
+  .no-go li{margin:5px 0}
+  footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>零基础就看这 5 个视频</h1>
+  <p class="sub">同一个老师（喜得Sid，前思科网络工程师 / 前微软云架构师），全程中文说人话，一共 2 小时 13 分。<br>
+  不是"从 100 集里挑"，是就这 5 集，看完你会知道云是什么、机器怎么开、网怎么划。</p>
+
+  <div class="big">你现在不需要"学懂云计算"，你只需要<b>在 19 天里拿到能拿的分</b>。所以视频只看这 5 个，其余一律不看。</div>
+
+  <div class="rules">
+    <b>三条规矩，照做就行：</b><br>
+    1. <b>一个视频分两次看</b>，每段 15 到 25 分钟，看完立刻动手，不要一口气刷完。<br>
+    2. <b>看的时候不许记笔记</b>，只许暂停、跟着敲。笔记我替你写好了，就在每个视频下面。<br>
+    3. <b>每集只看一遍</b>。第一遍看不懂是正常的，动手做完再回看第二遍，那时候你才看得懂。
+  </div>
+
+  <h2 style="border-top:none;margin-top:20px;padding-top:0">① 今天：先知道"云"到底是什么（17 分钟）</h2>
+  <div class="card">
+    <div class="head"><span class="no">1</span><b>第 1 期 · 基础知识</b><span class="dur">17:14</span></div>
+    <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1DhrhY7E93&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+    <div class="body">
+      <div class="kv"><span class="k">这集讲什么</span>云和自家机房差在哪、AWS 有哪些大类服务、你在控制台里最先看到什么。这一集<b>不用动手</b>，看不懂硬看就行。</div>
+      <div class="kv"><span class="k">只记这一句</span>云 = 别人机房里的电脑 + 一根网线 + 一个网页后台，你在网页上点几下，机器就开好了。</div>
+      <div class="seg"><a href="https://www.bilibili.com/video/BV1DhrhY7E93/" target="_blank" rel="noopener">在 B 站打开（可调倍速）</a></div>
+      <div class="do"><b>看完做什么：</b>打开旁边那个 <a href="第一课-手把手-VPC.html" target="_blank">第一课-手把手-VPC.html</a>，只读第 1 节「先看懂这张图」，五分钟，别动手。</div>
+      <div class="chk"><input type="checkbox" data-k="v1"><span>第 1 期看完了</span></div>
+    </div>
+  </div>
+
+  <h2>② 明天：VPC 到底是个啥（只看前 16 分钟）</h2>
+  <div class="card">
+    <div class="head"><span class="no">2</span><b>第 3 期 · 网络（上半段）</b><span class="dur">00:00 – 16:35</span></div>
+    <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1hZK3esEgb&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+    <div class="body">
+      <div class="kv"><span class="k">这一段讲什么</span>VPC 和子网是什么（00:00）→ IP 地址和网段怎么读（03:06）→ 在控制台里真的建一个 VPC（04:25）→ 默认 VPC 别动它（08:46）→ 实验演示（10:07）。</div>
+      <div class="kv"><span class="k">只记这一句</span>VPC 是你自己划出来的一块地，10.10.0.0/16 就是这块地的门牌范围。</div>
+      <div class="seg">
+        <a href="https://www.bilibili.com/video/BV1hZK3esEgb/?t=0" target="_blank" rel="noopener">从头看</a>
+        <a href="https://www.bilibili.com/video/BV1hZK3esEgb/?t=583" target="_blank" rel="noopener">跳到 09:43 实验演示</a>
+      </div>
+      <div class="do"><b>看完做什么：</b>回到 <a href="第一课-手把手-VPC.html" target="_blank">第一课</a>，从第 2 步做到第 3 步（建 VPC、建 4 个子网）。视频里是点鼠标，你是敲命令，位置一一对应。</div>
+      <div class="chk"><input type="checkbox" data-k="v2"><span>这一段看完了，并且建出了 VPC 和 4 个子网</span></div>
+    </div>
+  </div>
+
+  <h2>③ 第四天：网关和门禁（再看 9 分钟）</h2>
+  <div class="card">
+    <div class="head"><span class="no">3</span><b>第 3 期 · 网络（下半段）</b><span class="dur">16:35 – 25:25</span></div>
+    <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1hZK3esEgb&autoplay=0&high_quality=1&danmaku=0&t=995" allowfullscreen></iframe></div>
+    <div class="body">
+      <div class="kv"><span class="k">这一段讲什么</span>NAT 网关（16:35）→ 网络端口是什么（19:42）→ 安全组（21:10）→ 网络 ACL 和安全组的区别（23:27）。<b>后面 25:25 之后讲对等连接、专线，全是进阶，现在跳过。</b></div>
+      <div class="kv"><span class="k">只记这一句</span>安全组 = 门禁白名单，不放行就是进不来；80 是网页，22 是远程登录。</div>
+      <div class="seg"><a href="https://www.bilibili.com/video/BV1hZK3esEgb/?t=995" target="_blank" rel="noopener">从 16:35 开始看</a></div>
+      <div class="do"><b>看完做什么：</b>第一课第 4 步到第 7 步（网关、路由表、安全组），然后跑判分脚本，目标 <b>100 分</b>。</div>
+      <div class="chk"><input type="checkbox" data-k="v3"><span>这一段看完了，并且判分拿到 100</span></div>
+    </div>
+  </div>
+
+  <h2>④ 第五天：怎么开一台机器（23 分钟）</h2>
+  <div class="card">
+    <div class="head"><span class="no">4</span><b>第 4 期 · EC2</b><span class="dur">23:25</span></div>
+    <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1SGoSYTE3y&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+    <div class="body">
+      <div class="kv"><span class="k">这集讲什么</span>EC2 是什么（00:00）→ 按需/预留/竞价三种买法（02:37）→ 控制台开一台（06:10 Demo）→ 安全特性（09:26）。</div>
+      <div class="kv"><span class="k">只记这一句</span>开机器要选四样：镜像（装什么系统）、机型（多大）、密钥（怎么登）、安全组（谁能连）。</div>
+      <div class="seg"><a href="https://www.bilibili.com/video/BV1SGoSYTE3y/" target="_blank" rel="noopener">在 B 站打开</a></div>
+      <div class="do"><b>看完做什么：</b>做 <code>awslab\任务书-02-EC2入门.md</code>，跨 AZ 起两台，判分 100。</div>
+      <div class="chk"><input type="checkbox" data-k="v4"><span>第 4 期看完了，任务 02 判分 100</span></div>
+    </div>
+  </div>
+
+  <h2>⑤ 第六天：硬盘和文件存储（29 分钟）</h2>
+  <div class="card">
+    <div class="head"><span class="no">5</span><b>第 5 期 · EBS / EFS</b><span class="dur">29:26</span></div>
+    <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1cXdyYrEuS&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+    <div class="body">
+      <div class="kv"><span class="k">这集讲什么</span>块存储（EBS，相当于插在机器上的硬盘）和文件存储（EFS，相当于多人共用的网盘）有什么区别，怎么挂上去。</div>
+      <div class="kv"><span class="k">只记这一句</span>一台机器独占 = EBS；多台机器共享同一个目录 = EFS；存网页图片这种 = S3。</div>
+      <div class="do"><b>看完做什么：</b>做 <code>awslab\任务书-03-S3与EFS存储.md</code>，判分 100。</div>
+      <div class="chk"><input type="checkbox" data-k="v5"><span>第 5 期看完了，任务 03 判分 100</span></div>
+    </div>
+  </div>
+
+  <h2>⑥ 第七天：权限和真题（两集，共 42 分钟）</h2>
+  <div class="card">
+    <div class="head"><span class="no">6</span><b>第 2 期 · 身份验证与权限管理</b><span class="dur">15:30</span></div>
+    <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1VJw1eyELd&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+    <div class="body">
+      <div class="kv"><span class="k">这集讲什么</span>为什么要保护根账号、权限策略怎么读、Access Key 是什么（命令行要用它）。</div>
+      <div class="kv"><span class="k">只记这一句</span>根账号只用一次，平时干活用子用户；给权限只给够用的那一条。</div>
+      <div class="chk"><input type="checkbox" data-k="v6"><span>第 2 期看完了</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="no">7</span><b>精读世界技能大赛历史真题（1）· 陈涛</b><span class="dur">27:00</span></div>
+    <div class="player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1UwQ2YUEZa&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+    <div class="body">
+      <div class="kv"><span class="k">这集为什么必须看</span>它是唯一一集直接讲<b>你要考的那个比赛</b>的视频。看完你就知道 6 小时里题目长什么样、按什么顺序做。</div>
+      <div class="kv"><span class="k">只记这一句</span>比赛 = 给一张需求表，你把它全部搭出来，中途还会有人故意搞坏，让你修。</div>
+      <div class="chk"><input type="checkbox" data-k="v7"><span>真题精读看完了</span></div>
+    </div>
+  </div>
+
+  <h2>⑦ 两个官方课（不是 B 站，但更该看）</h2>
+  <p>上面 7 集讲完"是什么"，官方这两门讲"怎么搭一整套"。免费、中文、讲师是亚马逊自己的人，不需要注册 AWS 账号。</p>
+  <table>
+    <tr><th>看什么</th><th>为什么</th><th>什么时候看</th></tr>
+    <tr>
+      <td><a href="https://amazonaws.com.cn/getting-started/quick-start-camp-use-case/" target="_blank" rel="noopener">快速上手训练营 · 第四课 高可用架构</a></td>
+      <td>官方演示 ELB + Auto Scaling + CloudWatch，正是比赛里最值钱的那一块</td>
+      <td>做任务 04 之前</td>
+    </tr>
+    <tr>
+      <td><a href="https://amazonaws.com.cn/getting-started/quick-start-camp-use-case/" target="_blank" rel="noopener">快速上手训练营 · 第二课 存储与数据库</a></td>
+      <td>S3 / EBS / EFS / RDS 一次讲清，配任务 05</td>
+      <td>做任务 05 之前</td>
+    </tr>
+  </table>
+
+  <h2>⑧ 千万别点这些（点了今天就废了）</h2>
+  <div class="no-go">
+    <b>网上搜"云计算教程"，前几个结果全是坑，我已经替你踩过了：</b>
+    <ul>
+      <li><b>112 集《云计算入门》</b>——全是阿里云 ACP，你考的是 AWS，两套界面两套名词，学了会打架。</li>
+      <li><b>13 小时的英文 AWS 认证课（CLF-C02）</b>——是考证课不是动手课，零基础看三集就放弃。</li>
+      <li><b>各种"Udacity / 优达学城 网络基础"搬运</b>——英文讲解中文字幕，你现在的阶段跟不上，只会打击信心。</li>
+      <li><b>Docker、K8s、Service Mesh</b>——这次比赛基本不考，考前 19 天碰它等于自杀。</li>
+    </ul>
+  </div>
+
+  <h2>⑨ 一张表，贴墙上</h2>
+  <table>
+    <tr><th>日期</th><th>看什么</th><th>动手做什么</th><th>达标线</th></tr>
+    <tr><td>12/09 今天</td><td>第 1 期 基础知识（17 分）</td><td>只读第一课第 1 节</td><td>能说出 VPC / 子网 / 网关 / 安全组各是啥</td></tr>
+    <tr><td>12/10</td><td>第 3 期 00:00–16:35</td><td>第一课 第 2–3 步</td><td>建出 VPC + 4 个子网</td></tr>
+    <tr><td>12/11</td><td>第 3 期 16:35–25:25</td><td>第一课 第 4–7 步</td><td>判分 100 / 100</td></tr>
+    <tr><td>12/12</td><td>第 4 期 EC2</td><td>任务书 02</td><td>判分 100</td></tr>
+    <tr><td>12/13</td><td>第 5 期 EBS/EFS</td><td>任务书 03</td><td>判分 100</td></tr>
+    <tr><td>12/14</td><td>第 2 期 IAM</td><td>把 01–03 各重做一遍</td><td>闭卷 20 分钟 / 题</td></tr>
+    <tr><td>12/15</td><td>陈涛 真题精读</td><td>把真题需求抄成清单</td><td>能说出 6 小时怎么分配</td></tr>
+    <tr><td>12/16 起</td><td>官方课第四课 / 第二课</td><td>任务书 04 / 05</td><td>判分 100</td></tr>
+  </table>
+
+  <footer>
+    视频全部核实于 2026-12-09：作者 喜得Sid（合集「AWS核心精讲」共 5 期）与 陈涛谈云计算，均为中文讲解、B 站可直接播放。<br>
+    配套动手：同目录 <a href="第一课-手把手-VPC.html">第一课-手把手-VPC.html</a> ｜ 练习场 <code>awslab\</code> ｜ 下一课：EC2
+  </footer>
+</div>
+
+<script>
+(function(){
+  document.querySelectorAll('.chk input[type=checkbox]').forEach(function(cb){
+    var key = 'video_' + cb.getAttribute('data-k');
+    try { if (localStorage.getItem(key) === '1') cb.checked = true; } catch(e) {}
+    cb.addEventListener('change', function(){
+      try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch(e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
