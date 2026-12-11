@@ -11,7 +11,10 @@
   .wrap{max-width:1000px;margin:0 auto;padding:44px 22px 80px}
   h1{font-size:32px;margin:0 0 6px}
   h1 span{color:var(--a)}
-  .lead{color:var(--m);margin:0 0 34px}
+  .lead{color:var(--m);margin:0 0 20px}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+  .quick a{font-size:13px;color:var(--a2);border:1px solid var(--b);border-radius:99px;padding:3px 12px;text-decoration:none}
+  .quick a:hover{border-color:var(--a2)}
   h2{font-size:18px;color:var(--a);margin:38px 0 12px;border-bottom:1px solid var(--b);padding-bottom:8px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
   a.card{display:block;background:var(--s);border:1px solid var(--b);border-radius:12px;padding:16px 18px;color:var(--t);text-decoration:none;transition:.15s}
@@ -28,15 +31,21 @@
   <h1>☁️ 云计算全栈学习库 <span>· 在线入口</span></h1>
   <p class="lead">从零基础到全领域精通 · 课程 / 实验 / 题库 / 竞赛 · 全部在线可用</p>
 
-  <h2>🚀 马上开练</h2>
+  <div class="quick">
+    <a href="#start">马上开练</a><a href="#course">课程</a><a href="#kb">知识库</a><a href="#media">视频与媒体</a><a href="#docs">文档</a>
+  </div>
+
+  <h2 id="start">🚀 马上开练</h2>
   <div class="grid">
     <a class="card" href="04-实验训练器/console-trainer/index.html"><span class="tag">推荐</span><b>云控制台训练器</b><em>VPC / EC2 / 弹性伸缩 / 负载均衡，四流程自动判分</em></a>
     <a class="card" href="04-实验训练器/index.html"><b>实验训练器总入口</b><em>离线云计算实验站</em></a>
+    <a class="card" href="03-实战实验室/awslab/site-index.html"><b>AWS 模拟实验室</b><em>VPC / EC2 / S3 / ELB / RDS 任务与评分</em></a>
     <a class="card" href="05-题库与模拟考/刷题台/理论刷题台.html"><span class="tag">题库</span><b>理论刷题台</b><em>226 道选择题，带错题本</em></a>
     <a class="card" href="05-题库与模拟考/刷题台/PVE模拟考场.html"><b>PVE 模拟考场</b><em>模拟比赛环境</em></a>
+    <a class="card" href="06-知识库/knowledge-commons/lab/standalone.html"><b>在线实验室</b><em>浏览器里的实验场景</em></a>
   </div>
 
-  <h2>📚 课程门户</h2>
+  <h2 id="course">📚 课程门户</h2>
   <div class="grid">
     <a class="card" href="02-全领域课程/课程门户.html"><b>全领域课程门户</b><em>60+ 篇系统教程的总入口</em></a>
     <a class="card" href="02-全领域课程/01-入门与学习路线/门户与工具/学习中枢.html"><b>学习中枢</b><em>三天计划 + 命令教学</em></a>
@@ -45,25 +54,37 @@
     <a class="card" href="02-全领域课程/01-入门与学习路线/门户与工具/零基础视频课表.html"><b>零基础视频课表</b><em>按顺序学</em></a>
     <a class="card" href="02-全领域课程/01-入门与学习路线/门户与工具/第一课-手把手-VPC.html"><b>第一课 · 手把手 VPC</b><em>从零搭一个 VPC</em></a>
     <a class="card" href="01-零基础入门/【学习中枢】双击开始学习.html"><b>入门学习中枢</b><em>零基础从这里开始</em></a>
+    <a class="card" href="02-全领域课程/README.md"><b>课程索引</b><em>按领域分组的全部课程</em></a>
   </div>
 
-  <h2>🧠 知识库</h2>
+  <h2 id="kb">🧠 知识库</h2>
   <div class="grid">
     <a class="card" href="06-知识库/knowledge-commons/index.html"><b>知识库首页</b><em>云计算知识库站点</em></a>
     <a class="card" href="06-知识库/knowledge-commons/learn/index.html"><b>学习中心</b><em>路径 / 课程 / 搜索</em></a>
-    <a class="card" href="06-知识库/knowledge-commons/lab/standalone.html"><b>在线实验室</b><em>浏览器里的实验场景</em></a>
-    <a class="card" href="06-知识库/knowledge-commons/portal.html"><b>知识库门户</b><em>全部入口</em></a>
+    <a class="card" href="06-知识库/knowledge-commons/learn/cloud/start.html"><b>云计算 · 起步</b><em>从这里开始学云</em></a>
+    <a class="card" href="06-知识库/knowledge-commons/learn/cloud/4weeks.html"><b>四周计划</b><em>4 周云计算学习计划</em></a>
+    <a class="card" href="06-知识库/knowledge-commons/learn/cloudmastery.html"><b>云计算精通</b><em>进阶 mastery 课程</em></a>
+    <a class="card" href="06-知识库/knowledge-commons/learn/paths.html"><b>学习路径</b><em>按目标选路径</em></a>
+    <a class="card" href="06-知识库/knowledge-commons/learn/contest.html"><b>竞赛专栏</b><em>比赛相关学习内容</em></a>
     <a class="card" href="06-知识库/knowledge-commons/multiskill/01-信息与通信技术/云计算/模拟训练.html"><b>云计算模拟训练</b><em>多技能资料 · 云计算赛项</em></a>
     <a class="card" href="06-知识库/knowledge-commons/learn/search.html"><b>知识库搜索</b><em>全文检索</em></a>
+    <a class="card" href="06-知识库/knowledge-commons/portal.html"><b>知识库门户</b><em>全部入口</em></a>
   </div>
 
-  <h2>📖 文档</h2>
+  <h2 id="media">🎬 视频与媒体</h2>
+  <div class="grid">
+    <a class="card" href="07-备赛与进阶/备赛资料/学习资料-21篇/视频课程中心.html"><b>视频课程中心</b><em>备赛视频课索引</em></a>
+    <a class="card" href="07-备赛与进阶/赛后进阶/AWS方向/视频课程中心（本地版）.html"><b>AWS 视频课程中心</b><em>赛后进阶 · 本地版</em></a>
+    <a class="card" href="https://github.com/taimagongjie/cloud-computing-mastery/releases/tag/media-selfmade-v1"><b>自录课程视频</b><em>GitHub Release 在线下载</em></a>
+    <a class="card" href="10-视频与媒体索引/视频索引.md"><b>视频与媒体索引</b><em>845 个视频的清单与来源</em></a>
+  </div>
+
+  <h2 id="docs">📖 文档</h2>
   <div class="grid">
     <a class="card" href="README.md"><b>README</b><em>仓库总说明</em></a>
     <a class="card" href="学习路线.md"><b>学习路线</b><em>六阶段：入门 → 全领域 → 实验 → 题库 → 竞赛 → 进阶</em></a>
-    <a class="card" href="02-全领域课程/README.md"><b>课程索引</b><em>按领域分组的全部课程</em></a>
     <a class="card" href="09-全网资源整合/README.md"><b>全网资源整合</b><em>官方文档 / 免费课程 / 沙箱 / 社区</em></a>
-    <a class="card" href="10-视频与媒体索引/视频索引.md"><b>视频与媒体索引</b><em>845 个视频的清单与来源</em></a>
+    <a class="card" href="未收录内容清单.md"><b>未收录内容清单</b><em>本地 30 GB 资料说明</em></a>
   </div>
 
   <footer>
