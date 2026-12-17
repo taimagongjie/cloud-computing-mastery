@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>云计算实操闯关 · 39关</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0f1115;color:#e8e5de;font:15px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}
+#app{max-width:820px;margin:0 auto;padding:18px 16px 70px}
+h1{font-size:22px;margin:6px 0 4px}
+.mut{color:#8b93a1;font-size:13px}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tab{padding:8px 18px;border-radius:8px;border:1px solid #2a2f3a;cursor:pointer;font-size:14px;color:#8b93a1}
+.tab.on{background:#e8a33d;border-color:#e8a33d;color:#1a1206;font-weight:600}
+.prog{height:8px;background:#22262f;border-radius:4px;overflow:hidden;margin:10px 0 6px}.prog i{display:block;height:100%;background:#4fb0a5;transition:.3s}
+.grid{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{padding:6px 13px;border-radius:20px;border:1px solid #2a2f3a;font-size:13px;cursor:pointer;color:#8b93a1}
+.chip.on{background:#e8a33d;border-color:#e8a33d;color:#1a1206;font-weight:600}
+.card{border:1px solid #2a2f3a;background:#171a21;border-radius:10px;padding:12px 14px;margin:10px 0;display:flex;gap:12px;align-items:flex-start}
+.card.done{border-color:#2f6b62;background:rgba(79,176,165,.08)}
+.box{width:22px;height:22px;min-width:22px;border-radius:6px;border:1.5px solid #3d4454;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:#0f1115;margin-top:2px}
+.card.done .box{background:#4fb0a5;border-color:#4fb0a5}
+.card.done .nm{color:#8b93a1;text-decoration:line-through}
+.nm{font-weight:600;font-size:15px}
+.k{color:#4fb0a5;font-size:13px;margin-top:5px;font-family:Consolas,monospace;word-break:break-all}
+g{display:block}
+pre{background:#171a21;border:1px solid #2a2f3a;border-radius:10px;padding:12px 14px;overflow-x:auto;font-family:Consolas,monospace;font-size:12.5px;line-height:1.65;color:#cfd6e0}
+h3{font-size:15px;color:#e8a33d;margin:22px 0 8px}
+</style></head><body><div id="app"></div><script>
+const T=[
+{ g:'网络',n:'建 VPC 10.0.0.0/16',d:'地址空间没算错、没和其他网段冲突',k:'VPC → 创建VPC → 名称 lab-vpc → IPv4 10.0.0.0/16'},
+{ g:'网络',n:'双AZ × 公有/私有 共 4 个子网',d:'每个子网要能说出干什么用',k:'公有A 10.0.1.0/24 / 公有B 10.0.2.0/24 / 私有A 10.0.11.0/24 / 私有B 10.0.12.0/24'},
+{ g:'网络',n:'建 IGW 并挂到 VPC',d:'公有子网能出公网的前提',k:'VPC → 互联网网关 → 创建 → 操作 → 连接到VPC'},
+{ g:'网络',n:'每个可用区一个 NAT 网关',d:'NAT 必须在公有子网、必须配弹性IP',k:'子网选 公有A / 公有B，弹性IP 分配'},
+{ g:'网络',n:'三张路由表关联正确',d:'公有表→IGW，私有表→NAT，关联到对应子网',k:'主路由表(默认) / public-rt 0.0.0.0/0→igw / private-rt 0.0.0.0/0→nat'},
+{ g:'网络',n:'安全组只放通 80/443/22',d:'不能出现 0.0.0.0/0 全端口',k:'入站：HTTP 80、HTTPS 443、SSH 22(限自己IP)'},
+{ g:'计算',n:'建密钥对并把 .pem 转成 .ppk',d:'PuTTY 能登录成功',k:'PuTTYgen → Load .pem → Save private key → .ppk'},
+{ g:'计算',n:'起一台 EC2 在公有子网并绑弹性IP',d:'能 SSH 上去',k:'AMI Amazon Linux 2023 / t3.micro / 公有子网 / 自动分配公网IP'},
+{ g:'计算',n:'用用户数据装 httpd 并写首页',d:'浏览器访问公网IP能看到页面',k:'#!/bin/bash 开头；yum -y install httpd；systemctl enable --now httpd；echo 内容 > /var/www/html/index.html'},
+{ g:'计算',n:'所有实例打标签',d:'架构分 1 分的直接考点',k:'Name / Env=lab / Owner 三个标签，一台都不能漏'},
+{ g:'计算',n:'从私有子网实例经 NAT 出网验证',d:'能 curl 通外网，证明路由对',k:'私有子网起实例(无公网IP) → 通过跳板机登录 → curl -I https://aws.amazon.com'},
+{ g:'存储',n:'建 S3 桶 + 开版本控制 + 传对象',d:'桶名合规、能传能下',k:'aws s3 mb s3://<全局唯一桶名> ；aws s3 cp 文件 s3://桶/'},
+{ g:'存储',n:'建 EBS 卷挂载并写入 fstab',d:'重启后依然挂载',k:'lsblk → mkfs.xfs /dev/nvme1n1 → mount → 写 /etc/fstab'},
+{ g:'存储',n:'给卷做一次快照',d:'快照列表能看到 completed',k:'EBS → 卷 → 操作 → 创建快照'},
+{ g:'数据库',n:'建 RDS(MySQL) 在私有子网',d:'必须用 DB 子网组，不能选公有',k:'引擎 MySQL 8 / t3.micro / 不公开访问 / 子网组含私有A私有B'},
+{ g:'数据库',n:'从 EC2 连上 RDS 建库',d:'能建库建表',k:'mysql -h <rds端点> -u admin -p ；RDS安全组放通3306且来源=应用安全组'},
+{ g:'伸缩',n:'建目标组 HTTP:80 + 健康路径 /index.html',d:'健康检查能变 healthy',k:'EC2 → 目标组 → 创建 → HTTP 80 → 健康路径 /index.html'},
+{ g:'伸缩',n:'注册两台不同AZ实例并等到 healthy',d:'两台都 healthy 才算过',k:'目标组 → 注册目标 → 选两个AZ的实例 → 等 1-2 分钟'},
+{ g:'伸缩',n:'建 ALB 挂两个公有子网',d:'ALB 状态 active、DNS 能访问',k:'EC2 → 负载均衡器 → Application LB → 选两个公有子网 → 挂目标组'},
+{ g:'伸缩',n:'用 ALB 的 DNS 名访问到页面',d:'证明流量走通了负载均衡',k:'复制 ALB DNS → 浏览器访问 → 刷新两次看是否切后端'},
+{ g:'伸缩',n:'建启动模板（含用户数据）',d:'模板里固化了 httpd 安装脚本',k:'EC2 → 启动模板 → 创建新模板 → 高级详情粘贴 user-data'},
+{ g:'伸缩',n:'建伸缩组：双AZ + 目标组 + 期望2 + CPU60%',d:'四个参数缺一不可',k:'选两个公有子网 / 挂 tg-web / 期望容量 2 / 目标跟踪平均CPU 60%'},
+{ g:'伸缩',n:'实测一次自动补回',d:'手动终止一台，伸缩组自动拉起新的',k:'EC2 → 终止一台 → 看活动历史里出现 Launching'},
+{ g:'伸缩',n:'压测触发扩容',d:'CPU 拉高后实例数增加',k:'ssh 进去：yum -y install stress；stress --cpu 4 --timeout 300'},
+{ g:'身份',n:'建 IAM 用户 + 组 + 最小策略',d:'只能做S3读写，不能碰EC2',k:'IAM → 用户 → 加入组 → 组挂 AmazonS3ReadOnlyAccess'},
+{ g:'身份',n:'给 EC2 附加角色读 S3（不存密钥）',d:'实例上 aws s3 ls 能跑',k:'建角色信任 ec2.amazonaws.com → 挂实例配置文件 → 实例操作→安全→修改IAM角色'},
+{ g:'身份',n:'根账号开 MFA 并删根访问密钥',d:'账号层安全基线',k:'IAM → 安全凭证 → 分配MFA设备 → 删除根访问密钥'},
+{ g:'身份',n:'开启 CloudTrail',d:'能看到自己刚才的 API 调用',k:'CloudTrail → 创建跟踪 → 选新S3桶 → 事件历史里查'},
+{ g:'监控',n:'CloudWatch 告警 CPU>70 推 SNS 邮件',d:'邮箱收到确认邮件并订阅成功',k:'SNS 建主题→订阅邮箱→确认；CloudWatch→告警→选EC2 CPUUtilization→阈值70→动作选SNS'},
+{ g:'监控',n:'建一块仪表盘看关键指标',d:'能一眼看到CPU/网络/请求数',k:'CloudWatch → 仪表盘 → 添加小组件 → 选 EC2 与 ALB 指标'},
+{ g:'自动化',n:'用 CLI 列出实例并导出表格',d:'不靠控制台也能查资源',k:'aws ec2 describe-instances --query "Reservations[].Instances[].[InstanceId,State.Name,InstanceType]" --output table'},
+{ g:'自动化',n:'用脚本/模板重建一半资源',d:'能重复执行不报错（幂等）',k:'CloudFormation 写 VPC+子网+安全组 或 shell+aws cli 脚本'},
+{ g:'排错',n:'把目标组弄成 unhealthy 再修回来',d:'要能说出病因',k:'把健康路径改成 /wrong → 全部 unhealthy → 改回 /index.html → 恢复'},
+{ g:'排错',n:'安全组封80后定位并修复',d:'先看现象再定位，不直接重建',k:'现象：ALB 502 / 超时；查安全组入站；修后立即验证'},
+{ g:'排错',n:'磁盘写满定位大文件并清理',d:'服务恢复且原因说清',k:'df -h → du -sh /* | sort -h → 删日志或扩卷'},
+{ g:'排错',n:'服务没开机自启的排雷',d:'重启实例后网页仍能访问',k:'systemctl is-enabled httpd ；不是 enabled 就 systemctl enable httpd'},
+{ g:'排错',n:'数据库连不上定位到安全组',d:'能用两层安全组解释原因',k:'RDS安全组来源选应用安全组，而不是 0.0.0.0/0'},
+{ g:'赛前',n:'限时 3 小时完整复现一遍',d:'从空账号到 ALB 能访问全链跑通',k:'计时器开着，做完记录每段耗时'},
+{ g:'赛前',n:'交卷前 15 分钟自查',d:'VPC双AZ/标签/LB/伸缩组双AZ/RDS 五项逐项确认',k:'这五项就是架构分那张表'}
+];
+const G=['全部','网络','计算','存储','数据库','伸缩','身份','监控','自动化','排错','赛前'];
+const $=i=>document.getElementById(i);
+let st={tab:'lab',f:'全部',done:{}};
+try{st.done=JSON.parse(localStorage.getItem('cce_lab')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('cce_lab',JSON.stringify(st.done))}catch(e){}}
+const CMD=[
+['AWS CLI 基础','# 配置凭证\naws configure\n\n# 看当前身份\naws sts get-caller-identity\n\n# 列 S3 桶 / 传文件\naws s3 ls\naws s3 cp ./a.txt s3://你的桶/\n\n# 列实例（只看必要字段）\naws ec2 describe-instances --query "Reservations[].Instances[].[InstanceId,State.Name,PrivateIpAddress]" --output table\n\n# 开/关/重启\naws ec2 start-instances --instance-ids i-xxxx\naws ec2 stop-instances --instance-ids i-xxxx\n\n# 查目标组健康\naws elbv2 describe-target-health --target-group-arn <arn>'],
+['Linux 排错五连','# 1. 服务在不在\nsystemctl status httpd\n\n# 2. 端口有没有听\nss -lntp | grep :80\n\n# 3. 磁盘满不满\ndf -h ; du -sh /* 2>/dev/null | sort -h | tail\n\n# 4. 内存与进程\nfree -h ; ps aux --sort=-%mem | head\n\n# 5. 日志\ntail -n 50 /var/log/messages\njournalctl -u httpd -n 50 --no-pager'],
+['用户数据脚本模板','#!/bin/bash\nyum update -y\nyum -y install httpd\nsystemctl enable --now httpd\necho "<h1>web-server OK</h1>" > /var/www/html/index.html\necho "$(hostname)" >> /var/www/html/index.html\n# 注意：写错 shebang 或换行符，脚本整段不执行'],
+['连 RDS 自检','# 端口通不通\ntimeout 5 bash -c "cat < /dev/tcp/<rds端点>/3306" && echo OK\n\n# 登录\nmysql -h <rds端点> -u admin -p\n\n# 创建业务库\nCREATE DATABASE appdb;\nSHOW DATABASES;']
+];
+function render(){
+ const A=$('app');
+ let h='<h1>云计算实操闯关</h1><p class="mut">39 关，从空账号到满架构。勾一下存一次，换电脑不同步。</p>';
+ h+='<div class="tabs"><div class="tab'+(st.tab==='lab'?' on':'')+'" id="t1">闯关</div><div class="tab'+(st.tab==='cmd'?' on':'')+'" id="t2">命令速查</div></div>';
+ if(st.tab==='cmd'){
+  CMD.forEach(c=>{h+='<h3>'+c[0]+'</h3><pre>'+c[1]+'</pre>'});
+  A.innerHTML=h;
+  $('t1').onclick=()=>{st.tab='lab';render()};
+  $('t2').onclick=()=>{st.tab='cmd';render()};
+  return;
+ }
+ const total=T.length,dn=T.filter((t,i)=>st.done[i]).length;
+ h+='<div class="prog"><i style="width:'+(dn/total*100)+'%"></i></div><p class="mut">已完成 '+dn+' / '+total+'　'+(dn===total?'全部通关':'还差 '+(total-dn)+' 关')+'</p>';
+ h+='<div class="grid">'+G.map(g=>'<div class="chip'+(st.f===g?' on':'')+'" data-g="'+g+'">'+g+(g==='全部'?'':' '+T.filter(t=>t.g===g).length)+'</div>').join('')+'</div>';
+ T.forEach((t,i)=>{
+  if(st.f!=='全部'&&t.g!==st.f)return;
+  const on=!!st.done[i];
+  h+='<div class="card'+(on?' done':'')+'"><div class="box" data-i="'+i+'">'+(on?'✓':'')+'</div><div style="flex:1"><div class="nm">'+t.n+'</div><div class="mut">过关标准：'+t.d+'</div><div class="k">'+t.k+'</div></div></div>';
+ });
+ h+='<div style="margin-top:20px"><button id="rs" style="font:inherit;cursor:pointer;border-radius:8px;border:1px solid #2a2f3a;background:#1e222b;color:#e8e5de;padding:8px 14px">清空进度</button></div>';
+ A.innerHTML=h;
+ A.querySelectorAll('.chip[data-g]').forEach(el=>el.onclick=()=>{st.f=el.dataset.g;render()});
+ A.querySelectorAll('.box[data-i]').forEach(el=>el.onclick=()=>{const i=+el.dataset.i;st.done[i]=!st.done[i];save();render()});
+ $('t1').onclick=()=>{st.tab='lab';render()};
+ $('t2').onclick=()=>{st.tab='cmd';render()};
+ $('rs').onclick=()=>{if(confirm('清空所有进度？')){st.done={};save();render()}};
+}
+render();
+</script></body></html>
