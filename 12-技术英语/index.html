@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云计算技术英语 · 7 天 20 分钟 · 单页索引</title>
+<style>
+:root{--bg:#0f1115;--s:#171a21;--s2:#1e222b;--b:#2a2f3a;--t:#e8e5de;--m:#8b93a1;--a:#e8a33d;--ok:#4fb0a5;--bad:#d9604f;--blue:#6aa6d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:36px 20px 80px}
+h1{font-size:28px;margin:0 0 6px}
+h1 span{color:var(--a)}
+.lead{color:var(--m);margin:0 0 18px;font-size:14px}
+h2{font-size:18px;color:var(--a);margin:40px 0 12px;border-bottom:1px solid var(--b);padding-bottom:8px}
+h3{font-size:15px;margin:22px 0 8px}
+a{color:var(--blue)}
+.note{background:var(--s2);border-left:3px solid var(--a);border-radius:8px;padding:12px 16px;margin:0 0 22px;font-size:13px;color:#cfd6e0;line-height:1.85}
+.note b{color:var(--t)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.quick a{font-size:13px;color:var(--ok);border:1px solid var(--b);border-radius:99px;padding:3px 12px;text-decoration:none}
+.quick a:hover{border-color:var(--ok)}
+.strip{display:flex;gap:6px;margin:10px 0 14px}
+.day{flex:1 1 0;min-width:0;border:1px solid var(--b);border-radius:10px;padding:8px 4px;text-align:center;font-size:11px;color:var(--m);background:var(--s)}
+.day b{display:block;font-size:14px;color:var(--t);font-family:Consolas,monospace}
+.day.done{background:rgba(79,176,165,.12);border-color:#2a4a46;color:var(--ok)}
+.day.done b{color:var(--ok)}
+.day .ck{display:block;margin-top:4px;font-size:11px;cursor:pointer;user-select:none}
+.bar{height:6px;background:#22262f;border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:.3s}
+.mut{color:var(--m);font-size:12.5px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--s);border:1px solid var(--b);border-radius:12px;padding:14px 18px;margin:10px 0;transition:border-color .15s}
+.card:hover{border-color:var(--a)}
+.card .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card b.t{font-size:16px}
+.card .tag{font-size:11px;color:var(--ok);border:1px solid #2a4a46;border-radius:99px;padding:0 8px}
+.card p{margin:6px 0 0;font-size:13.5px;color:#c2cad4}
+.card .meta{margin-top:6px;font-size:12px;color:var(--m);font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 6px}
+th,td{border-bottom:1px solid var(--b);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--m);font-weight:600;font-size:12.5px;background:var(--s)}
+tr:hover td{background:rgba(255,255,255,.02)}
+td.en{font-family:ui-monospace,Consolas,monospace;color:var(--t);white-space:nowrap}
+td.ph{font-family:ui-monospace,Consolas,monospace;color:var(--blue);font-size:12px}
+td.pr{font-family:Consolas,monospace;font-size:12px;color:var(--a);text-align:center;white-space:nowrap}
+td.pr.p1{color:var(--m)}
+input.f{width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--b);background:var(--s2);color:var(--t);font:inherit;font-size:13.5px;margin:4px 0 2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.strip{flex-wrap:wrap}.day{flex:1 1 22%}}
+.kv{border:1px solid var(--b);border-radius:10px;padding:12px 14px;background:var(--s);font-size:13.5px;margin:8px 0}
+.kv b{color:var(--a)}
+button{font:inherit;font-size:13px;cursor:pointer;border-radius:8px;border:1px solid var(--b);background:var(--s2);color:var(--t);padding:7px 14px}
+button:hover{border-color:var(--a)}
+footer{margin-top:44px;color:var(--m);font-size:12.5px;border-top:1px solid var(--b);padding-top:16px}
+footer a{color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>☁️ 云计算技术英语 <span>· 7 天 20 分钟</span></h1>
+  <p class="lead">只练比赛要用的：AWS 控制台短句、题干限制词、架构自查口述。对齐《零基础 7 天冲刺与模拟考环境设计》D1–D7。</p>
+
+  <div class="quick">
+    <a href="#days">七天入口</a><a href="#rhythm">20 分钟节奏</a><a href="#terms">56 词速查</a><a href="#keys">题干关键词</a><a href="#exam">考场指令卡</a>
+  </div>
+
+  <div class="note">
+    <b>怎么用：</b>每天按 D1–D7 顺序打开对应 Markdown，跟着「术语 8 个 → 短句 10 句 → 英文题干 5 题 → 复习清单」走，20 分钟收工。<br>
+    <b>本页可离线：</b>双击即可打开（<code>file://</code>），不联网、不加载任何外部资源；勾选状态只存在本机浏览器。<br>
+    <b>口径：</b>例句为按 AWS 控制台 / 文档句式自写的练习句，不是官方原文摘录；术语与题库、架构五项一致。
+  </div>
+
+  <h2 id="progress">📅 打卡（7 天）</h2>
+  <div class="strip" id="strip"></div>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="mut" id="ptext">进度 0 / 7</div>
+  <p><button id="reset">清空打卡</button></p>
+
+  <h2 id="days">🚀 七天入口</h2>
+
+  <a class="card" href="D1-赛制与网络地基.md">
+    <div class="top"><span class="tag">D1</span><b class="t">赛制与网络地基</b><span class="mut">术语 8 · 句子 10 · 题 5</span></div>
+    <p>VPC / 子网 / 可用区 / 网段 / IGW / NAT / 路由表 / 安全组。核心句：A public subnet has a route to an Internet Gateway.</p>
+    <div class="meta">答案与自检点：Q1–Q5 每题都标了「关键词 → 考点」和错因</div>
+  </a>
+
+  <a class="card" href="D2-EC2-密钥-标签-存储.md">
+    <div class="top"><span class="tag">D2</span><b class="t">EC2 / 密钥 / 标签 / 存储</b><span class="mut">术语 8 · 句子 10 · 题 5</span></div>
+    <p>key pair / instance type / launch template / tag / EBS / S3 / EFS / snapshot。含样题硬约束：precompiled binary 禁改禁编译。</p>
+    <div class="meta">必说对比句：EBS 挂一台，S3 存对象，EFS 多台同时挂</div>
+  </a>
+
+  <a class="card" href="D3-负载均衡与自动伸缩.md">
+    <div class="top"><span class="tag">D3</span><b class="t">负载均衡与自动伸缩</b><span class="mut">术语 8 · 句子 10 · 题 5</span></div>
+    <p>load balancer / listener / target group / health check / ASG / desired capacity / scaling policy / unhealthy。</p>
+    <div class="meta">核心链路：503 → healthy host count → health check path</div>
+  </a>
+
+  <a class="card" href="D4-数据库-监控与排错.md">
+    <div class="top"><span class="tag">D4</span><b class="t">数据库 / 监控与排错</b><span class="mut">术语 8 · 句子 10 · 题 5</span></div>
+    <p>RDS / DB subnet group / Multi-AZ / backup retention / CloudWatch / metric / alarm / timeout。</p>
+    <div class="meta">超时四步：security group → route table → port → endpoint</div>
+  </a>
+
+  <a class="card" href="D5-身份与自动化.md">
+    <div class="top"><span class="tag">D5</span><b class="t">身份与自动化</b><span class="mut">术语 8 · 句子 10 · 题 5</span></div>
+    <p>IAM / policy / role / least privilege / CloudTrail / access key / CloudFormation / idempotent。</p>
+    <div class="meta">必说身份句：The instance reads the bucket through an IAM role.</div>
+  </a>
+
+  <a class="card" href="D6-全真压缩与错题清零.md">
+    <div class="top"><span class="tag">D6</span><b class="t">全真压缩与错题清零</b><span class="mut">术语 8 · 句子 10 · 题 5</span></div>
+    <p>concurrent / queue / overflow / retry / restore / verify / evidence / deadline。</p>
+    <div class="meta">五个限制词：at least / no more than / only / do not / must</div>
+  </a>
+
+  <a class="card" href="D7-综合复习.md">
+    <div class="top"><span class="tag">D7</span><b class="t">综合复习（考前定妆）</b><span class="mut">56 词速扫 · 状态句 10 · 高频 20 · 题 10</span></div>
+    <p>控制台状态句、七天术语回声、架构五项英文口述、考场指令与限制词卡。</p>
+    <div class="meta">目标：架构五项英文一次说完不停顿</div>
+  </a>
+
+  <p class="mut">辅助文件：<a href="README.md">README 总览</a> · <a href="术语总表.md">术语总表（56 词，可打印）</a></p>
+
+  <h2 id="rhythm">⏱ 20 分钟固定节奏</h2>
+  <table>
+    <tr><th style="width:80px">分钟</th><th>做什么</th><th>输出</th></tr>
+    <tr><td>0–5</td><td>术语 8 个：英文 → 音标 → 中文 → 例句</td><td>能读出来</td></tr>
+    <tr><td>5–12</td><td>短句 10 句：只抓加粗关键词</td><td>能说出关键词 → 考点</td></tr>
+    <tr><td>12–18</td><td>英文题干 5 题：先圈关键词再作答</td><td>答对并写错因</td></tr>
+    <tr><td>18–20</td><td>复习清单勾选</td><td>勾完 / 记一句英文错因</td></tr>
+  </table>
+
+  <h2 id="terms">📖 56 词速查</h2>
+  <input class="f" id="fTerm" placeholder="输入英文或中文筛选，例如 subnet、子网、P0">
+  <table id="tTerm">
+    <thead><tr><th>英文</th><th>音标</th><th>读音提示</th><th>中文</th><th>P</th><th>天</th></tr></thead>
+    <tbody>
+      <tr><td class="en">VPC</td><td class="ph">/ˌviː piː ˈsiː/</td><td>维-皮-西</td><td>虚拟私有云</td><td class="pr">P0</td><td>D1</td></tr>
+      <tr><td class="en">subnet</td><td class="ph">/ˈsʌbnet/</td><td>萨布-奈特</td><td>子网</td><td class="pr">P0</td><td>D1</td></tr>
+      <tr><td class="en">Availability Zone</td><td class="ph">/əˌveɪləˈbɪləti zoʊn/</td><td>阿-维-勒-比-勒-提 揍恩</td><td>可用区</td><td class="pr">P0</td><td>D1</td></tr>
+      <tr><td class="en">CIDR block</td><td class="ph">/ˈsaɪdər blɑːk/</td><td>赛-德儿 布洛克</td><td>网段</td><td class="pr">P0</td><td>D1</td></tr>
+      <tr><td class="en">Internet Gateway</td><td class="ph">/ˈɪntərnet ˈɡeɪtweɪ/</td><td>因特-奈特 给特-喂</td><td>互联网网关</td><td class="pr">P0</td><td>D1</td></tr>
+      <tr><td class="en">NAT gateway</td><td class="ph">/ˌen eɪ ˈtiː ˈɡeɪtweɪ/</td><td>恩-诶-替 给特-喂</td><td>NAT 网关</td><td class="pr">P0</td><td>D1</td></tr>
+      <tr><td class="en">route table</td><td class="ph">/ruːt ˈteɪbl/</td><td>如特 太-波</td><td>路由表</td><td class="pr">P0</td><td>D1</td></tr>
+      <tr><td class="en">security group</td><td class="ph">/sɪˈkjʊrəti ɡruːp/</td><td>色-丘-儿-提 格鲁普</td><td>安全组</td><td class="pr">P0</td><td>D1</td></tr>
+      <tr><td class="en">key pair</td><td class="ph">/kiː per/</td><td>kiː 配儿</td><td>密钥对</td><td class="pr">P0</td><td>D2</td></tr>
+      <tr><td class="en">instance type</td><td class="ph">/ˈɪnstəns taɪp/</td><td>因-斯藤斯 太普</td><td>实例规格</td><td class="pr p1">P1</td><td>D2</td></tr>
+      <tr><td class="en">launch template</td><td class="ph">/lɔːntʃ ˈtempleɪt/</td><td>劳恩吃 坦-普累特</td><td>启动模板</td><td class="pr">P0</td><td>D2</td></tr>
+      <tr><td class="en">tag</td><td class="ph">/tæɡ/</td><td>泰格</td><td>标签</td><td class="pr">P0</td><td>D2</td></tr>
+      <tr><td class="en">EBS volume</td><td class="ph">/ˌiː biː ˈes ˈvɑːljuːm/</td><td>伊-比-艾斯 哇-留姆</td><td>块存储卷</td><td class="pr">P0</td><td>D2</td></tr>
+      <tr><td class="en">S3 bucket</td><td class="ph">/ˌes ˈθriː ˈbʌkɪt/</td><td>艾斯-θriː 巴-kit</td><td>对象存储桶</td><td class="pr p1">P1</td><td>D2</td></tr>
+      <tr><td class="en">EFS file system</td><td class="ph">/ˌiː ef ˈes faɪl ˈsɪstəm/</td><td>伊-艾弗-艾斯</td><td>共享文件系统</td><td class="pr">P0</td><td>D2</td></tr>
+      <tr><td class="en">snapshot</td><td class="ph">/ˈsnæpʃɑːt/</td><td>斯奈普-肖特</td><td>快照</td><td class="pr p1">P1</td><td>D2</td></tr>
+      <tr><td class="en">load balancer</td><td class="ph">/loʊd ˈbælənsər/</td><td>楼德 巴-兰-色儿</td><td>负载均衡器</td><td class="pr">P0</td><td>D3</td></tr>
+      <tr><td class="en">listener</td><td class="ph">/ˈlɪsənər/</td><td>里-森-呢儿</td><td>监听器</td><td class="pr">P0</td><td>D3</td></tr>
+      <tr><td class="en">target group</td><td class="ph">/ˈtɑːrɡɪt ɡruːp/</td><td>塔-给特 格鲁普</td><td>目标组</td><td class="pr">P0</td><td>D3</td></tr>
+      <tr><td class="en">health check</td><td class="ph">/helθ tʃek/</td><td>亥尔θ 拆克</td><td>健康检查</td><td class="pr">P0</td><td>D3</td></tr>
+      <tr><td class="en">Auto Scaling group</td><td class="ph">/ˈɔːtoʊ ˈskeɪlɪŋ ɡruːp/</td><td>奥-头 斯给-令 格鲁普</td><td>自动扩缩组</td><td class="pr">P0</td><td>D3</td></tr>
+      <tr><td class="en">desired capacity</td><td class="ph">/dɪˈzaɪərd kəˈpæsəti/</td><td>滴-杂-儿德 卡-帕-色-提</td><td>期望容量</td><td class="pr">P0</td><td>D3</td></tr>
+      <tr><td class="en">scaling policy</td><td class="ph">/ˈskɔːlɪŋ ˈpɑːləsi/</td><td>斯高-令 帕-勒-西</td><td>伸缩策略</td><td class="pr p1">P1</td><td>D3</td></tr>
+      <tr><td class="en">unhealthy</td><td class="ph">/ʌnˈhelθi/</td><td>安-亥尔-θi</td><td>不健康的</td><td class="pr">P0</td><td>D3</td></tr>
+      <tr><td class="en">RDS</td><td class="ph">/ˌɑːr diː ˈes/</td><td>阿-儿-迪-艾斯</td><td>关系型数据库服务</td><td class="pr">P0</td><td>D4</td></tr>
+      <tr><td class="en">DB subnet group</td><td class="ph">/ˈsʌbnet ɡruːp/</td><td>萨布-奈特 格鲁普</td><td>数据库子网组</td><td class="pr">P0</td><td>D4</td></tr>
+      <tr><td class="en">Multi-AZ</td><td class="ph">/ˈmʌlti ˌeɪ ˈziː/</td><td>马尔-提 诶-贼</td><td>多可用区部署</td><td class="pr p1">P1</td><td>D4</td></tr>
+      <tr><td class="en">backup retention</td><td class="ph">/ˈbækʌp rɪˈtenʃn/</td><td>拜克-阿普 瑞-ten-伸</td><td>备份保留期</td><td class="pr p1">P1</td><td>D4</td></tr>
+      <tr><td class="en">CloudWatch</td><td class="ph">/ˈklaʊd wɔːtʃ/</td><td>克劳德 沃奇</td><td>云监控</td><td class="pr p1">P1</td><td>D4</td></tr>
+      <tr><td class="en">metric</td><td class="ph">/ˈmetrɪk/</td><td>梅-特瑞克</td><td>指标</td><td class="pr p1">P1</td><td>D4</td></tr>
+      <tr><td class="en">alarm</td><td class="ph">/əˈlɑːrm/</td><td>呃-拉-姆</td><td>告警</td><td class="pr p1">P1</td><td>D4</td></tr>
+      <tr><td class="en">timeout</td><td class="ph">/ˈtaɪmaʊt/</td><td>泰姆-奥特</td><td>超时</td><td class="pr">P0</td><td>D4</td></tr>
+      <tr><td class="en">IAM</td><td class="ph">/ˌaɪ eɪ ˈem/</td><td>艾-诶-艾姆</td><td>身份与访问管理</td><td class="pr p1">P1</td><td>D5</td></tr>
+      <tr><td class="en">policy</td><td class="ph">/ˈpɑːləsi/</td><td>帕-勒-西</td><td>策略</td><td class="pr p1">P1</td><td>D5</td></tr>
+      <tr><td class="en">role</td><td class="ph">/roʊl/</td><td>柔欧</td><td>角色</td><td class="pr p1">P1</td><td>D5</td></tr>
+      <tr><td class="en">least privilege</td><td class="ph">/liːst ˈprɪvəlɪdʒ/</td><td>里斯特 普瑞-维-勒-奇</td><td>最小权限</td><td class="pr">P0</td><td>D5</td></tr>
+      <tr><td class="en">CloudTrail</td><td class="ph">/ˈklaʊd treɪl/</td><td>克劳德 吹欧</td><td>操作审计</td><td class="pr p1">P1</td><td>D5</td></tr>
+      <tr><td class="en">access key</td><td class="ph">/ˈækses kiː/</td><td>艾克-塞斯 kiː</td><td>访问密钥</td><td class="pr p1">P1</td><td>D5</td></tr>
+      <tr><td class="en">CloudFormation</td><td class="ph">/ˌklaʊd fɔːrˈmeɪʃn/</td><td>克劳德 佛-梅-伸</td><td>基础设施编排</td><td class="pr p1">P1</td><td>D5</td></tr>
+      <tr><td class="en">idempotent</td><td class="ph">/ˌaɪdəmˈpoʊtnt/</td><td>艾-登-坡-腾特</td><td>幂等的</td><td class="pr p1">P1</td><td>D5</td></tr>
+      <tr><td class="en">concurrent</td><td class="ph">/kənˈkɜːrənt/</td><td>肯-克-润特</td><td>并发的</td><td class="pr">P0</td><td>D6</td></tr>
+      <tr><td class="en">queue</td><td class="ph">/kjuː/</td><td>Q</td><td>队列</td><td class="pr">P0</td><td>D6</td></tr>
+      <tr><td class="en">overflow</td><td class="ph">/ˌoʊvərˈfloʊ/</td><td>欧-佛-楼</td><td>溢出</td><td class="pr">P0</td><td>D6</td></tr>
+      <tr><td class="en">retry</td><td class="ph">/ˌriːˈtraɪ/</td><td>瑞-踹</td><td>重试</td><td class="pr p1">P1</td><td>D6</td></tr>
+      <tr><td class="en">restore</td><td class="ph">/rɪˈstɔːr/</td><td>瑞-斯道</td><td>还原</td><td class="pr p1">P1</td><td>D6</td></tr>
+      <tr><td class="en">verify</td><td class="ph">/ˈverɪfaɪ/</td><td>维-瑞-fai</td><td>验证</td><td class="pr">P0</td><td>D6</td></tr>
+      <tr><td class="en">evidence</td><td class="ph">/ˈevɪdəns/</td><td>艾-维-登斯</td><td>证据</td><td class="pr">P0</td><td>D6</td></tr>
+      <tr><td class="en">deadline</td><td class="ph">/ˈdedlaɪn/</td><td>戴德-莱恩</td><td>截止时间</td><td class="pr p1">P1</td><td>D6</td></tr>
+      <tr><td class="en">prerequisite</td><td class="ph">/ˌpriːˈrekwəzɪt/</td><td>普瑞-瑞-夸-贼特</td><td>前提条件</td><td class="pr p1">P1</td><td>D7</td></tr>
+      <tr><td class="en">requirement</td><td class="ph">/rɪˈkwaɪərmənt/</td><td>瑞-夸-儿-门特</td><td>要求</td><td class="pr p1">P1</td><td>D7</td></tr>
+      <tr><td class="en">optional</td><td class="ph">/ˈɑːpʃənl/</td><td>奥普-申-诺</td><td>可选的</td><td class="pr p1">P1</td><td>D7</td></tr>
+      <tr><td class="en">available</td><td class="ph">/əˈveɪləbl/</td><td>呃-维-勒-波</td><td>可用的</td><td class="pr">P0</td><td>D7</td></tr>
+      <tr><td class="en">pending</td><td class="ph">/ˈpendɪŋ/</td><td>喷-丁</td><td>等待中</td><td class="pr">P0</td><td>D7</td></tr>
+      <tr><td class="en">in service</td><td class="ph">/ɪn ˈsɜːrvɪs/</td><td>因 色-维斯</td><td>服务中</td><td class="pr">P0</td><td>D7</td></tr>
+      <tr><td class="en">status</td><td class="ph">/ˈsteɪtəs/</td><td>斯得-特斯</td><td>状态</td><td class="pr">P0</td><td>D7</td></tr>
+      <tr><td class="en">submit</td><td class="ph">/səbˈmɪt/</td><td>色布-米特</td><td>提交</td><td class="pr">P0</td><td>D7</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="keys">🔑 题干关键词 → 考点（35 题）</h2>
+  <input class="f" id="fKey" placeholder="输入关键词筛选，例如 503、EFS、at least">
+  <table id="tKey">
+    <thead><tr><th style="width:52px">天/题</th><th>题干关键词</th><th>立刻想到</th></tr></thead>
+    <tbody>
+      <tr><td>D1-Q1</td><td class="en">makes a subnet public</td><td>路由表里有指向 Internet Gateway 的路由</td></tr>
+      <tr><td>D1-Q2</td><td class="en">different AZs + minimum</td><td>一个 AZ 一个子网，最少 2 个</td></tr>
+      <tr><td>D1-Q3</td><td class="en">fewest usable addresses</td><td>`/28` 最小；AWS 每子网预留 5 个</td></tr>
+      <tr><td>D1-Q4</td><td class="en">NAT gateway + where</td><td>放公有子网，私有子网借道出网</td></tr>
+      <tr><td>D1-Q5</td><td class="en">restricted to a single host</td><td>源填该主机 `/32`</td></tr>
+      <tr><td>D2-Q1</td><td class="en">same log directory (5 servers)</td><td>EFS 共享文件系统；EBS 只能挂一台</td></tr>
+      <tr><td>D2-Q2</td><td class="en">launch template + repeatedly</td><td>可重复的实例配置模板</td></tr>
+      <tr><td>D2-Q3</td><td class="en">all instances / one untagged</td><td>架构第 2 项，漏一台即 0 分</td></tr>
+      <tr><td>D2-Q4</td><td class="en">PuTTY</td><td>要 `.ppk`；OpenSSH 才用 `.pem`</td></tr>
+      <tr><td>D2-Q5</td><td class="en">precompiled binary</td><td>禁改禁编译，只改配置并启动</td></tr>
+      <tr><td>D3-Q1</td><td class="en">503 + first</td><td>目标组 healthy host count</td></tr>
+      <tr><td>D3-Q2</td><td class="en">ASG both in same AZ</td><td>架构第 4 项：扩缩组双 AZ</td></tr>
+      <tr><td>D3-Q3</td><td class="en">above 60% + maximum 5</td><td>scale out，天花板是 maximum</td></tr>
+      <tr><td>D3-Q4</td><td class="en">two settings for ALB</td><td>listener + 目标组里已注册的目标</td></tr>
+      <tr><td>D3-Q5</td><td class="en">health check returns 404</td><td>判 unhealthy 并摘掉流量</td></tr>
+      <tr><td>D4-Q1</td><td class="en">RDS + where</td><td>私有子网 + DB subnet group</td></tr>
+      <tr><td>D4-Q2</td><td class="en">high CPU metric</td><td>`CPUUtilization`</td></tr>
+      <tr><td>D4-Q3</td><td class="en">timeouts when saving data</td><td>安全组 + 到 3306 的路由</td></tr>
+      <tr><td>D4-Q4</td><td class="en">initialize the database</td><td>`test` 库 + `RdsKillsTest` 表</td></tr>
+      <tr><td>D4-Q5</td><td class="en">Multi-AZ</td><td>另一 AZ 的 standby；不是读副本</td></tr>
+      <tr><td>D5-Q1</td><td class="en">without storing credentials</td><td>IAM role + instance profile</td></tr>
+      <tr><td>D5-Q2</td><td class="en">records API calls</td><td>CloudTrail（CloudWatch 是指标告警）</td></tr>
+      <tr><td>D5-Q3</td><td class="en">least privilege policy</td><td>Action 与 Resource 都收窄</td></tr>
+      <tr><td>D5-Q4</td><td class="en">idempotent + twice</td><td>跑两次结果一致</td></tr>
+      <tr><td>D5-Q5</td><td class="en">policy attached to</td><td>挂到 IAM role 或 user</td></tr>
+      <tr><td>D6-Q1</td><td class="en">no more than five concurrently</td><td>并发上限，不是在线人数</td></tr>
+      <tr><td>D6-Q2</td><td class="en">queue is full + 503</td><td>队列溢出，高峰才失败</td></tr>
+      <tr><td>D6-Q3</td><td class="en">order + runbook</td><td>网络 → 实例 → 进程 → 日志</td></tr>
+      <tr><td>D6-Q4</td><td class="en">best evidence for two AZs</td><td>伸缩组子网列表截图</td></tr>
+      <tr><td>D6-Q5</td><td class="en">minimum requirement</td><td>`at least`；上限是 `no more than`</td></tr>
+      <tr><td>D7-Q1</td><td class="en">public subnet</td><td>路由到 IGW，不是有公网 IP</td></tr>
+      <tr><td>D7-Q2</td><td class="en">one shared log directory</td><td>EFS</td></tr>
+      <tr><td>D7-Q3</td><td class="en">503 + first</td><td>healthy host count</td></tr>
+      <tr><td>D7-Q4</td><td class="en">Multi-AZ</td><td>standby</td></tr>
+      <tr><td>D7-Q5</td><td class="en">/24 usable addresses</td><td>251（256 − 5 预留）</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="exam">🎯 考场指令卡</h2>
+  <div class="two">
+    <div>
+      <h3>限制词（决定判分）</h3>
+      <div class="kv"><b>must / must not</b> 必须 / 禁止 —— 硬性要求</div>
+      <div class="kv"><b>at least</b> 至少 —— 下限，差一个不算</div>
+      <div class="kv"><b>no more than / up to</b> 不超过 —— 上限</div>
+      <div class="kv"><b>only</b> 仅 —— 排他，多做的可能扣分</div>
+      <div class="kv"><b>each / every</b> 每一个 —— 漏一个即失败</div>
+      <div class="kv"><b>different</b> 不同的 —— "两个"还要"两个不同值"</div>
+    </div>
+    <div>
+      <h3>控制台状态（别误读）</h3>
+      <div class="kv"><b>Pending / Creating</b> 还在创建，测了必失败</div>
+      <div class="kv"><b>Running / Available</b> 已就绪，但不等于业务通</div>
+      <div class="kv"><b>Healthy / Unhealthy</b> 决定是否接流量</div>
+      <div class="kv"><b>In service / Out of service</b> 目标组是否在服务</div>
+      <div class="kv"><b>Status checks 2/2 passed</b> 实例与系统都正常</div>
+      <div class="kv"><b>No data available</b> 指标还没上报，不是 0</div>
+    </div>
+  </div>
+
+  <h3>架构五项英文口述（一次说完）</h3>
+  <div class="kv">1. The VPC spans two Availability Zones.</div>
+  <div class="kv">2. Every EC2 instance has a Name tag.</div>
+  <div class="kv">3. A load balancer in the public subnets forwards traffic to the target group.</div>
+  <div class="kv">4. The Auto Scaling group uses subnets in two Availability Zones.</div>
+  <div class="kv">5. The RDS instance is private, with automatic backups enabled.</div>
+
+  <footer>
+    云计算技术英语 · 7 天 20 分钟 · 对齐《零基础 7 天冲刺与模拟考环境设计》D1–D7<br>
+    例句为按 AWS 控制台 / 文档句式自写的练习句，非官方原文摘录；不引入第三方版权素材。<br>
+    返回：<a href="README.md">12-技术英语 总览</a> · <a href="../index.html">仓库首页</a> · <a href="../11-轻量刷题版/start.html">刷题版仪表盘</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var KEY='cc_en_v1';
+  var days=['D1','D2','D3','D4','D5','D6','D7'];
+  var titles={'D1':'网络地基','D2':'EC2 存储','D3':'负载伸缩','D4':'数据库排错','D5':'身份自动化','D6':'全真清零','D7':'综合复习'};
+  var state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
+
+  var strip=document.getElementById('strip');
+  days.forEach(function(d){
+    var el=document.createElement('div');
+    el.className='day'+(state[d]?' done':'');
+    el.innerHTML='<b>'+d+'</b>'+titles[d]+'<span class="ck">'+(state[d]?'✔ 已学':'○ 未学')+'</span>';
+    el.style.cursor='pointer';
+    el.title='点击切换 '+d+' 打卡';
+    el.addEventListener('click',function(){
+      state[d]=!state[d];
+      try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+      el.className='day'+(state[d]?' done':'');
+      el.querySelector('.ck').textContent=state[d]?'✔ 已学':'○ 未学';
+      paint();
+    });
+    strip.appendChild(el);
+  });
+
+  function paint(){
+    var n=days.filter(function(d){return state[d];}).length;
+    document.getElementById('pbar').style.width=(n/days.length*100)+'%';
+    document.getElementById('ptext').textContent='进度 '+n+' / 7'+(n===7?' · 七天全绿，去把 D7 口述再走一遍':'');
+  }
+  paint();
+
+  document.getElementById('reset').addEventListener('click',function(){
+    state={};
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  });
+
+  function bindFilter(inputId,tableId){
+    var input=document.getElementById(inputId);
+    input.addEventListener('input',function(){
+      var q=input.value.trim().toLowerCase();
+      var rows=document.getElementById(tableId).tBodies[0].rows;
+      for(var i=0;i<rows.length;i++){
+        var txt=rows[i].textContent.toLowerCase();
+        rows[i].style.display=(!q||txt.indexOf(q)>-1)?'':'none';
+      }
+    });
+  }
+  bindFilter('fTerm','tTerm');
+  bindFilter('fKey','tKey');
+})();
+</script>
+</body>
+</html>
