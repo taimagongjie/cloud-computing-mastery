@@ -1,0 +1,14 @@
+server:
+  port: 8080
+  max_concurrent: 5        # 官方：Server 最多同时处理 5 个 HTTP 请求
+  queue_limit: 20          # 积压超过 20 个直接 503
+  queue_wait_seconds: 2    # 排队最多等 2 秒
+  work_ms: 50              # 模拟业务计算耗时（让缓存命中可观测）
+  log_dir: ./logs          # AWS 上改成 /mnt/efs/logs
+
+db:
+  host: 127.0.0.1
+  port: 3306
+  user: root
+  password: gameday
+  database: test

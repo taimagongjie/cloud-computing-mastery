@@ -1,0 +1,16 @@
+[Unit]
+Description=GameDay Server (lab)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/app
+ExecStart=/usr/bin/python3 /opt/app/server.py --config /opt/app/config.yaml
+Restart=always
+RestartSec=3
+StandardOutput=append:/mnt/efs/logs/server.log
+StandardError=append:/mnt/efs/logs/server.err
+
+[Install]
+WantedBy=multi-user.target
