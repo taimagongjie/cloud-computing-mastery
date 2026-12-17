@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云计算备赛 · 冲刺仪表盘</title>
+<style>
+:root{--bg:#0d1014;--s:#161a21;--s2:#1d222b;--b:#2b313c;--t:#eae7e0;--m:#8f97a5;--a:#e8a33d;--ok:#4fb0a5;--bad:#d9604f;--blue:#6aa6d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.8 "PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 80px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--m);font-size:13.5px;margin:0 0 18px}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--b);border-radius:14px;padding:2px 10px;margin:0 6px 6px 0;color:var(--m)}
+.pill.hot{border-color:#6b4a1f;color:var(--a)}
+.card{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:18px 20px;margin:14px 0}
+.card h2{font-size:16px;margin:0 0 10px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mut{color:var(--m);font-size:12.5px}
+.big{font-size:34px;font-weight:700;font-family:Consolas,monospace;color:var(--a);line-height:1.15}
+.bar{height:6px;background:#22262f;border-radius:3px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--a);transition:.3s}
+.bar.ok i{background:var(--ok)}
+.task{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--b);font-size:14px}
+.task:last-child{border-bottom:0}
+.task .dot{width:26px;height:26px;min-width:26px;border-radius:50%;border:1.5px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--m)}
+.task .dot.on{background:var(--ok);border-color:var(--ok);color:#06110f;font-weight:700}
+.task .txt{flex:1;min-width:0}
+.task .go{font-size:12.5px;color:var(--blue);text-decoration:none;white-space:nowrap}
+a.btn{display:inline-block;text-decoration:none;font-size:13.5px;padding:7px 14px;border-radius:8px;border:1px solid var(--b);color:var(--t);background:var(--s2)}
+a.btn.p{background:var(--a);border-color:var(--a);color:#1a1206;font-weight:700}
+a.btn.o{background:var(--ok);border-color:var(--ok);color:#06110f;font-weight:700}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:16px 18px;margin:10px 0;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-2px);border-color:var(--a)}
+.no{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--a);color:#1a1206;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace}
+a.card h3{font-size:16.5px;margin:0}
+a.card p{margin:6px 0 0;font-size:13.5px;color:#c2cad4;line-height:1.75}
+.time{margin-left:auto;font-size:12px;color:var(--m);border:1px solid var(--b);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.days{display:flex;gap:6px;margin:10px 0 4px;flex-wrap:nowrap}
+.day{flex:1 1 0;min-width:0;border:1px solid var(--b);border-radius:10px;padding:7px 2px;text-align:center;font-size:11px;color:var(--m)}
+.day b{display:block;font-size:14px;color:var(--t);font-family:Consolas,monospace}
+.day.full{background:rgba(79,176,165,.12);border-color:#2a4a46;color:var(--ok)}
+.day.full b{color:var(--ok)}
+.day.today{outline:2px solid var(--a);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{border:1px solid var(--b);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;display:block;background:var(--s2)}
+.tile:hover{border-color:var(--a)}
+.tile .n{font-size:20px;font-weight:700;font-family:Consolas,monospace;color:var(--a)}
+.tile .l{font-size:12px;color:var(--m)}
+.archrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--b);font-size:13.5px}
+.archrow:last-child{border-bottom:0}
+.archrow .st{font-family:Consolas,monospace;color:var(--m);min-width:18px}
+.archrow .st.on{color:var(--ok)}
+.note{background:#1a1f27;border-left:3px solid var(--a);border-radius:8px;padding:12px 16px;margin:16px 0;font-size:13px;color:#cfd6e0;line-height:1.85}
+.note b{color:var(--a)}
+.lunch{border-left-color:var(--ok);color:#a8ded7}
+.warn{background:#3a2a10;border-bottom:1px solid #6b4a1f;color:#f0c987;font-size:13px;padding:8px 16px;text-align:center}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--b);background:var(--s2);color:var(--t);padding:7px 14px;font-size:13.5px}
+button.p{background:var(--a);border-color:var(--a);color:#1a1206;font-weight:700}
+button:disabled{opacity:.35;cursor:default}
+.clockrow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.simclock{font-family:Consolas,monospace;font-size:13px;color:var(--m)}
+.simclock b{color:var(--blue);font-size:16px}
+.foot{color:var(--m);font-size:12px;margin-top:26px;text-align:center;line-height:1.9}
+@media(max-width:480px){
+  .wrap{padding:18px 12px 70px}
+  h1{font-size:22px}
+  .big{font-size:28px}
+}
+</style></head><body>
+<div id="ls-warn" class="warn" style="display:none">浏览器禁用了 localStorage：进度无法保存。建议用 <b>python3 -m http.server</b> 打开本目录。</div>
+<div class="wrap">
+  <h1>冲刺仪表盘</h1>
+  <p class="sub">第三届山东省职业技能大赛 · 云计算项目 · 单人赛 · 1 个模块 6 小时 · 平台 AWS</p>
+  <div>
+    <span class="pill hot">面板 60 + 架构 40</span>
+    <span class="pill">8:30–14:30</span>
+    <span class="pill">午餐计入比赛时间</span>
+    <span class="pill">迟到 30 分钟弃权</span>
+    <span class="pill">考场禁用 AI / 聊天工具</span>
+  </div>
+
+  <div id="first" class="note" style="display:none">
+    <b>还没开始。</b>建议先做 10 题摸底，我按结果排今天。
+    <div class="btnrow"><a class="btn p" href="index.html?start=10">开始摸底（10 题）</a><a class="btn" href="course.html">先看第 1 课</a></div>
+  </div>
+
+  <div class="card">
+    <div class="between"><h2 style="margin:0">今日任务</h2><span class="mut" id="todaylabel"></span></div>
+    <div id="tasks"></div>
+    <div class="bar" id="taskbar"><i style="width:0"></i></div>
+    <div class="mut" id="taskhint"></div>
+  </div>
+
+  <div class="card">
+    <div class="between"><h2 style="margin:0">打卡（学 / 练 / 测 三件套）</h2><span class="mut" id="streak"></span></div>
+    <div class="days" id="days"></div>
+    <div class="mut">学：≥1 课；练：≥1 模块或 ≥5 关；测：≥20 题。三件套全绿才算打卡，半打卡保留记录不计连续。</div>
+  </div>
+
+  <div class="card">
+    <div class="between"><h2 style="margin:0">6 小时模式</h2><span class="mut">仅计时，不判分</span></div>
+    <div class="clockrow" style="margin:8px 0">
+      <div class="big" id="m6clock">06:00:00</div>
+      <div class="simclock">模拟赛程 <b id="m6sim">08:30</b>　剩余 <b id="m6left">06:00:00</b></div>
+    </div>
+    <div class="bar" id="m6bar"><i style="width:0"></i></div>
+    <div class="mut" id="m6note">8:30 开赛、14:30 停手，11:40–12:10 午餐计入比赛时间。</div>
+    <div class="btnrow">
+      <button class="p" id="m6start">开始计时</button>
+      <button id="m6pause">暂停</button>
+      <button id="m6reset">结束/重置</button>
+      <a class="btn" href="simulator.html?exam=180">直接进 180 分钟全真卷</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="between"><h2 style="margin:0">四页进度</h2><span class="mut">点任意一格进入</span></div>
+    <div class="grid2" style="margin-top:8px">
+      <a class="tile" href="course.html"><div class="n" id="p-learn">0 / 13</div><div class="l">学 · 零基础课</div><div class="bar"><i id="b-learn" style="width:0"></i></div></a>
+      <a class="tile" href="simulator.html"><div class="n" id="p-sim">0 / 37</div><div class="l">练 · 仿真判分点</div><div class="bar"><i id="b-sim" style="width:0"></i></div></a>
+      <a class="tile" href="index.html"><div class="n" id="p-bank">0 / 125</div><div class="l">考 · 题库覆盖 / 正确率 <span id="p-acc">—</span></div><div class="bar"><i id="b-bank" style="width:0"></i></div></a>
+      <a class="tile" href="lab.html"><div class="n" id="p-lab">0 / 39</div><div class="l">真机 · 实操闯关</div><div class="bar"><i id="b-lab" style="width:0"></i></div></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="between"><h2 style="margin:0">架构五项（40 分最容易反复丢）</h2><a class="btn" href="index.html#arch">去自评</a></div>
+    <div id="archlist"></div>
+    <div class="mut" id="archsum" style="margin-top:6px">权重只有 0 或 1，没做尝试 = 0 分。</div>
+  </div>
+
+  <a class="card" href="course.html">
+    <div class="row"><div class="no">1</div><h3>零基础通关课 · 13 课</h3><span class="time">学 · 2–3 天</span></div>
+    <p>从“云计算是什么”讲到整套环境怎么搭，每课一个概念 + 生活类比 + 两道自测，含 25 词术语词典。</p>
+  </a>
+  <a class="card" href="simulator.html">
+    <div class="row"><div class="no">2</div><h3>离线仿真训练台 · 37 个判分点</h3><span class="time">练 · 每个字段都判</span></div>
+    <p>网络划分 → 服务搭建 → 自动伸缩 → 故障排除，填错当场告诉你错哪；带考场模式（90 / 180 分钟倒计时、交卷、失败字段清单）。</p>
+  </a>
+  <a class="card" href="index.html">
+    <div class="row"><div class="no">3</div><h3>题库与模拟考 · 125 题</h3><span class="time">考 · 随时</span></div>
+    <p>13 个板块、P0 必背 56 题；即判 + 解析 + 答题卡 + 断点续刷；实操卷 / 全真卷 / 架构自评、错题本、成绩统计。</p>
+  </a>
+  <a class="card" href="lab.html">
+    <div class="row"><div class="no">4</div><h3>实操闯关清单 · 39 关</h3><span class="time">真机 · 拿到账号后</span></div>
+    <p>在真实 AWS 控制台逐关验证，勾选进度自动保存，附命令速查与赛前自查。</p>
+  </a>
+
+  <div class="note">
+    <b>顺序为什么不能倒：</b>①看懂概念 → ②手上会做 → ③查漏补分 → ④真机验证。直接跳到③只会背答案，题一变形就废。<br>
+    <b>分数口径只认这一版：</b>面板 60（按同场排名折算，本地只能算绝对覆盖率）+ 架构 40（裁判 0/1 权重 × 子项）。仓库里 30/30/40、A60/B40 均为往届存档，不进本页。<br>
+    <b>赛场纪律：</b>8:00–8:30 检录抽签；只带抽签单、身份证、参赛证（文件另处写“笔”，建议都带 + 一支笔）；禁手机 / U 盘 / 论坛求助 / 任何 AI。
+  </div>
+
+  <p class="foot">四个页面都是离线单文件，双击即可打开 · 也支持 python3 -m http.server · 进度只存在本机浏览器</p>
+</div>
+<script src="bank.js"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const NOW=()=>Date.now();
+const pad=n=>String(n).padStart(2,'0');
+const dstr=ts=>{const d=ts?new Date(ts):new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const today=()=>dstr();
+const hhmmss=sec=>{sec=Math.max(0,Math.floor(sec));return pad(Math.floor(sec/3600))+':'+pad(Math.floor(sec%3600/60))+':'+pad(sec%60)};
+const mmdd=ts=>{const d=new Date(ts);return pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+
+let LSOK=true;
+function get(k,d){try{const r=localStorage.getItem(k);return r===null?d:JSON.parse(r)}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){LSOK=false;return false}}
+
+const BANKOK=typeof BANK!=='undefined'&&Array.isArray(BANK);
+const TOTAL={course:13,lab:39,sim:37,bank:BANKOK?BANK.length:125};
+
+/* ---------- 读取各页进度 ---------- */
+function readState(){
+  const learn=get('cc_learn_v1',{done:[]})||{done:[]};
+  const lab=get('cce_lab',{})||{};
+  const sim=get('ccsim_v1',{})||{};
+  const stat=get('cce_stat_v1',{})||{};
+  const wrong=get('cce_wrong_v2',{})||{};
+  const exam=get('cce_exam_v1',{sessions:[]})||{sessions:[]};
+  const streak=get('cce_streak_v1',{days:{}})||{days:{}};
+  const arch=get('cce_arch_v1',null);
+  const learnAt=get('cc_learn_at',0)||0;
+  const labAt=get('cce_lab_at',0)||0;
+
+  const simPassed=(Math.min(sim.net||0,11)+Math.min(sim.build||0,7)+Math.min(sim.scale||0,5)+
+    Math.min(Object.keys(sim.trouble||{}).length,14));
+  const simScore=Math.round(simPassed/TOTAL.sim*100);
+  const labDone=Object.keys(lab).filter(k=>lab[k]).length;
+  const seen=Object.keys(stat).length;
+  let right=0,all=0;
+  Object.keys(stat).forEach(k=>{right+=stat[k].right||0;all+=stat[k].seen||0});
+  const acc=all?Math.round(right/all*100):0;
+  const wrongN=Object.keys(wrong).filter(k=>wrong[k]&&!wrong[k].mastered).length;
+  const simAt=sim.at||0;
+
+  return {learn:learn,learnDone:(learn.done||[]).length,learnAt:learnAt,
+    lab:lab,labDone:labDone,labAt:labAt,
+    sim:sim,simPassed:simPassed,simScore:simScore,simAt:simAt,
+    stat:stat,seen:seen,acc:acc,all:all,
+    wrongN:wrongN,exam:exam,streak:streak,arch:arch};
+}
+
+/* ---------- 打卡 / 连续 ---------- */
+function fullDay(days,d){
+  const x=days[d];
+  if(!x)return false;
+  return !!(x.learn&&x.sim&&(x.q||0)>=20);
+}
+function streakNow(days){
+  let n=0;const d=new Date();
+  if(!fullDay(days,dstr(d.getTime())))d.setDate(d.getDate()-1);
+  while(fullDay(days,dstr(d.getTime()))){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function streakBest(days){
+  const keys=Object.keys(days).filter(k=>fullDay(days,k)).sort();
+  let best=0,cur=0,prev=null;
+  keys.forEach(k=>{
+    const t=new Date(k+'T00:00:00').getTime();
+    if(prev!==null&&t-prev===86400000)cur++;else cur=1;
+    best=Math.max(best,cur);prev=t;
+  });
+  return best;
+}
+
+/* 今日任务：学 from cc_learn_at；练 from ccsim.at / cce_lab_at；测 from 今日答题数 */
+function renderTasks(S){
+  const days=S.streak.days||{};
+  const t=today();
+  const e=days[t]||{};
+  const learnToday=(S.learnAt&&dstr(S.learnAt)===t)||!!e.learn;
+  const simToday=((S.simAt&&dstr(S.simAt)===t&&S.simPassed>0)||(S.labAt&&dstr(S.labAt)===t)||!!e.sim);
+  const q=e.q||0;
+  const testToday=q>=20;
+  const items=[
+    {on:learnToday,label:'学 ≥1 课',sub:learnToday?'今日已学（课程进度 '+S.learnDone+'/'+TOTAL.course+'）':'去 course.html 看一课，20 分钟也行',href:'course.html',cta:'去学'},
+    {on:simToday,label:'练 ≥1 模块 / ≥5 关',sub:simToday?'今日已练（仿真 '+S.simPassed+'/37）':'去仿真台做一模块，或闯 5 关',href:'simulator.html',cta:'去练'},
+    {on:testToday,label:'测 ≥20 题',sub:'今日已答 '+q+' 题'+(q?'，答对 '+(e.right||0)+' 题':''),href:'index.html',cta:q?'继续刷':'去刷题'}
+  ];
+  let h='';
+  items.forEach(it=>{
+    h+='<div class="task"><div class="dot'+(it.on?' on':'')+'">'+(it.on?'✓':(it.label[0]))+'</div>'+
+      '<div class="txt"><div>'+it.label+'</div><div class="mut">'+it.sub+'</div></div>'+
+      '<a class="go" href="'+it.href+'">'+it.cta+' →</a></div>';
+  });
+  $('tasks').innerHTML=h;
+  const done=items.filter(i=>i.on).length;
+  $('taskbar').firstElementChild.style.width=(done/3*100)+'%';
+  $('taskbar').className='bar'+(done===3?' ok':'');
+  $('taskhint').textContent=done===3?'三件套完成，今日打卡已点亮。':'还差 '+(3-done)+' 项完成今日打卡。';
+  $('todaylabel').textContent=today();
+
+  /* 打卡格：最近 7 天 */
+  let d7='';
+  const daysArr=[];
+  for(let i=6;i>=0;i--){const dt=new Date();dt.setDate(dt.getDate()-i);daysArr.push(dstr(dt.getTime()))}
+  daysArr.forEach(k=>{
+    const full=fullDay(days,k);
+    const isToday=k===today();
+    d7+='<div class="day'+(full?' full':'')+(isToday?' today':'')+'"><b>'+(full?'✓':'·')+'</b>'+k.slice(5)+'</div>';
+  });
+  $('days').innerHTML=d7;
+  const anyFull=Object.keys(days).some(k=>fullDay(days,k));
+  $('streak').textContent=anyFull?('当前连续 '+streakNow(days)+' 天 · 最长 '+Math.max(streakBest(days),S.streak.best||0)+' 天'):'今天开始，连续 1 天。';
+}
+
+/* ---------- 四页进度 ---------- */
+function renderProgress(S){
+  const pct=(a,b)=>Math.min(100,Math.round(a/(b||1)*100));
+  $('p-learn').textContent=S.learnDone+' / '+TOTAL.course;
+  $('b-learn').style.width=pct(S.learnDone,TOTAL.course)+'%';
+  $('p-sim').textContent=S.simPassed+' / '+TOTAL.sim;
+  $('b-sim').style.width=pct(S.simPassed,TOTAL.sim)+'%';
+  $('p-bank').textContent=S.seen+' / '+TOTAL.bank;
+  $('p-acc').textContent=S.all?S.acc+'%':'—';
+  $('b-bank').style.width=pct(S.seen,TOTAL.bank)+'%';
+  $('p-lab').textContent=S.labDone+' / '+TOTAL.lab;
+  $('b-lab').style.width=pct(S.labDone,TOTAL.lab)+'%';
+}
+
+/* ---------- 架构五项 ---------- */
+function renderArch(S){
+  if(typeof ARCH_ITEMS==='undefined'){
+    $('archlist').innerHTML='<div class="mut">架构自评表未加载（bank.js）。</div>';return;
+  }
+  const st=S.arch&&S.arch.items?S.arch.items:null;
+  let h='';
+  ARCH_ITEMS.forEach(it=>{
+    const on=st?!!st[it.id]:false;
+    h+='<div class="archrow"><span class="st'+(on?' on':'')+'">'+(st?(on?'✓':'✘'):'○')+'</span>'+
+      '<span style="flex:1;min-width:0">'+it.name+'</span><span class="mut">'+it.max+' 分</span></div>';
+  });
+  $('archlist').innerHTML=h;
+  if(!st)$('archsum').textContent='还没自评。先做一遍实操，再来自评这 40 分——权重只有 0 或 1，没做尝试 = 0 分。';
+  else $('archsum').textContent='已自评 '+S.arch.score+' / 40（样例 '+(S.arch.got||0)+' / '+ARCH_ITEMS.reduce((s,i)=>s+i.max,0)+' 分，'+mmdd(S.arch.at||NOW())+' 提交）。';
+}
+
+/* ---------- 6 小时模式 ---------- */
+const K6='cce_mode6h_v1';
+let M6=get(K6,null);
+let m6timer=null;
+function m6Elapsed(){
+  if(!M6)return 0;
+  return (M6.acc||0)+((M6.running&&M6.startedAt)?(NOW()-M6.startedAt)/1000:0);
+}
+function saveM6(){set(K6,M6)}
+function render6h(){
+  const el=m6Elapsed();
+  const left=Math.max(0,21600-el);
+  $('m6clock').textContent=hhmmss(left);
+  $('m6left').textContent=hhmmss(left);
+  const totalMin=510+Math.floor(el/60);   /* 8:30 = 510 分钟 */
+  $('m6sim').textContent=pad(Math.floor(totalMin/60)%24)+':'+pad(totalMin%60);
+  $('m6bar').firstElementChild.style.width=Math.min(100,el/21600*100)+'%';
+  $('m6bar').className='bar'+(el>=21600?' ok':'');
+  $('m6start').style.display=(M6&&M6.running)?'none':'';
+  $('m6start').textContent=(M6&&el>0)?'继续':'开始计时';
+  $('m6pause').disabled=!(M6&&M6.running);
+  $('m6reset').disabled=!M6;
+  if(el>=21600){
+    $('m6note').textContent='14:30 已到，停手：不删要求保留的资源、退出登录、不关电脑。';
+    $('m6note').className='mut';
+    if(M6&&M6.running){M6.running=false;M6.acc=21600;saveM6()}
+  }else if(el>=11400&&el<12600){
+    $('m6note').textContent='午餐时间 11:40–12:10，计时不停——只核对标签与命名，不动架构。';
+    $('m6note').className='mut';
+    if(M6&&!M6.lunchShown){M6.lunchShown=true;saveM6()}
+  }else if(el>=12600&&el<21600){
+    $('m6note').textContent='已过午餐时段。按 13:10 前完成 ELB/ASG、13:50 前进排错。';
+    $('m6note').className='mut';
+  }else{
+    $('m6note').textContent=M6?('计时中：8:30 开赛、14:30 停手，午餐计入比赛时间。'):
+      '8:30 开赛、14:30 停手，11:40–12:10 午餐计入比赛时间。';
+    $('m6note').className='mut';
+  }
+  /* 到 11:40 弹一次提示 */
+  if(M6&&M6.running&&el>=11400&&!M6.lunchAlerted){
+    M6.lunchAlerted=true;saveM6();
+    alert('11:40 午餐时间，计时不停（12:10 结束）。只核对标签与命名，不动架构。');
+  }
+}
+$('m6start').onclick=()=>{
+  if(!M6)M6={acc:0,startedAt:NOW(),running:true,lunchShown:false,lunchAlerted:false,at:NOW()};
+  else{M6.startedAt=NOW();M6.running=true}
+  saveM6();render6h();
+};
+$('m6pause').onclick=()=>{
+  if(!M6||!M6.running)return;
+  M6.acc=m6Elapsed();M6.running=false;saveM6();render6h();
+};
+$('m6reset').onclick=()=>{
+  if(!confirm('结束并重置 6 小时计时？'))return;
+  M6=null;try{localStorage.removeItem(K6)}catch(e){};render6h();
+};
+m6timer=setInterval(()=>{try{render6h()}catch(e){}},1000);
+
+/* ---------- 启动 ---------- */
+function boot(){
+  try{localStorage.setItem('__cce_t','1');localStorage.removeItem('__cce_t')}catch(e){LSOK=false}
+  if(!LSOK)$('ls-warn').style.display='block';
+  const S=readState();
+  const active=(S.learnDone>0||S.labDone>0||S.simPassed>0||S.seen>0||(S.exam.sessions||[]).length>0);
+  if(!active)$('first').style.display='block';
+
+  /* 把今日「学 / 练」信号写进打卡记录，供连续天数判定 */
+  const t=today();
+  const days=S.streak.days||(S.streak.days={});
+  const e=days[t]||(days[t]={q:0,right:0,learn:false,sim:false});
+  if(S.learnAt&&dstr(S.learnAt)===t)e.learn=true;
+  if((S.simAt&&dstr(S.simAt)===t&&S.simPassed>0)||(S.labAt&&dstr(S.labAt)===t))e.sim=true;
+  set('cce_streak_v1',S.streak);
+
+  renderTasks(S);
+  renderProgress(S);
+  renderArch(S);
+  render6h();
+}
+boot();
+})();
+</script>
+</body></html>

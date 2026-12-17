@@ -1,0 +1,844 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云计算题库 · 刷题与模拟考</title>
+<style>
+:root{--bg:#0f1115;--s:#171a21;--s2:#1e222b;--b:#2a2f3a;--t:#e8e5de;--m:#8b93a1;--a:#e8a33d;--ok:#4fb0a5;--bad:#d9604f;--blue:#6aa6d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}
+#app{max-width:860px;margin:0 auto;padding:16px 16px 80px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.96);border-bottom:1px solid var(--b);backdrop-filter:blur(6px)}
+.hd{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px;white-space:nowrap}.brand span{color:var(--m);font-weight:400;font-size:12.5px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.nav a{text-decoration:none;color:var(--m);font-size:13.5px;padding:5px 12px;border:1px solid transparent;border-radius:16px;cursor:pointer}
+.nav a.active{color:#1a1206;background:var(--a);border-color:var(--a);font-weight:600}
+.nav a.back{border-color:var(--b)}
+.card{border:1px solid var(--b);background:var(--s);border-radius:12px;padding:16px 18px;margin:12px 0}
+.card.flat{background:transparent}
+.hero{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 4px}
+.big{font-size:40px;line-height:1.1;color:var(--a);font-weight:700;font-family:Consolas,monospace}
+.mut{color:var(--m);font-size:13px}
+.rowline{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13.5px}
+.sec-title{font-size:13px;color:var(--m);margin:18px 0 8px;letter-spacing:.5px}
+.grid{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chip{padding:5px 12px;border-radius:16px;border:1px solid var(--b);font-size:13px;cursor:pointer;color:var(--m);user-select:none;background:transparent}
+.chip.on{background:var(--a);border-color:var(--a);color:#1a1206;font-weight:600}
+.chip.p0{border-color:#6b4a1f;color:#e8a33d}.chip.p0.on{background:#e8a33d;color:#1a1206}
+.bar{height:6px;background:#22262f;border-radius:3px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--a);transition:.25s}
+.bar.ok i{background:var(--ok)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--b);background:var(--s2);color:var(--t);padding:9px 16px}
+button.p{background:var(--a);border-color:var(--a);color:#1a1206;font-weight:600}
+button.okbtn{background:var(--ok);border-color:var(--ok);color:#06110f;font-weight:600}
+button:disabled{opacity:.35;cursor:default}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.qtag{display:inline-block;font-size:12px;color:var(--blue);border:1px solid var(--b);border-radius:4px;padding:1px 7px;margin:0 6px 4px 0}
+.qtag.src{border-color:#2a4a46;color:var(--ok)}
+.qtag.p{border-color:#6b4a1f;color:var(--a)}
+h2.stem{font-size:17px;line-height:1.7;margin:10px 0 14px;font-weight:600}
+.opt{border:1px solid var(--b);background:var(--s2);border-radius:10px;padding:11px 14px;margin:8px 0;cursor:pointer;display:flex;gap:10px;transition:.15s}
+.opt:hover{border-color:#3d4454}.opt b{color:var(--m);font-weight:600;min-width:16px}
+.opt.pick{border-color:var(--a);background:#242019}
+.opt.ok{border-color:var(--ok);background:rgba(79,176,165,.12)}.opt.ok b{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:rgba(217,96,79,.12)}.opt.no b{color:var(--bad)}
+.fb{margin-top:12px;border-left:3px solid var(--ok);background:var(--s);padding:10px 14px;border-radius:6px;font-size:14px}
+.fb.bad{border-left-color:var(--bad)}.fb b{display:block;margin-bottom:4px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--b);padding:7px 8px;text-align:left;white-space:nowrap}
+th{color:var(--m);font-weight:400;font-size:12.5px}
+td.wrap{white-space:normal;min-width:120px}
+.acwrap{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.ac{width:32px;height:32px;border-radius:7px;border:1px solid var(--b);background:var(--s2);font-size:12.5px;color:var(--m);display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:Consolas,monospace;padding:0}
+.ac.picked{border-color:var(--a);color:var(--a)}
+.ac.ok{background:rgba(79,176,165,.2);border-color:var(--ok);color:var(--ok)}
+.ac.bad{background:rgba(217,96,79,.2);border-color:var(--bad);color:var(--bad)}
+.ac.cur{outline:2px solid var(--a);outline-offset:1px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.kv{border:1px solid var(--b);border-radius:10px;padding:10px 12px;background:var(--s)}
+.kv .n{font-size:22px;font-weight:700;font-family:Consolas,monospace;color:var(--a)}
+.kv .l{font-size:12px;color:var(--m)}
+.empty{border:1px dashed var(--b);border-radius:10px;padding:18px;text-align:center;color:var(--m);font-size:13.5px}
+.warn{background:#3a2a10;border-bottom:1px solid #6b4a1f;color:#f0c987;font-size:13px;padding:8px 16px;text-align:center}
+.chart{display:flex;gap:8px;align-items:flex-end;height:130px;margin:14px 0 6px;padding:0 2px}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0}
+.chart .bar2{width:100%;max-width:34px;background:var(--blue);border-radius:4px 4px 0 0;min-height:3px}
+.chart .bar2.sim90{background:var(--a)}.chart .bar2.full180{background:var(--ok)}.chart .bar2.arch{background:var(--blue)}.chart .bar2.quiz{background:#5a6270}
+.chart .cap{font-size:10.5px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.chart .val{font-size:11px;color:var(--t);font-family:Consolas,monospace}
+.goal{position:relative;height:8px;background:#22262f;border-radius:4px;margin:14px 0 22px}
+.goal i{display:block;height:100%;background:var(--a);border-radius:4px}
+.goal .mk{position:absolute;top:-4px;width:1px;height:16px;background:#3d4454}
+.goal .lb{position:absolute;top:14px;font-size:10.5px;color:var(--m);transform:translateX(-50%)}
+.arch{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--b);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--s2);cursor:pointer}
+.arch .bx{width:22px;height:22px;min-width:22px;border-radius:6px;border:1.5px solid #3d4454;display:flex;align-items:center;justify-content:center;font-size:13px;color:#0f1115;margin-top:2px}
+.arch.on{border-color:#2a4a46;background:rgba(79,176,165,.08)}
+.arch.on .bx{background:var(--ok);border-color:var(--ok)}
+.arch .nm{font-size:14px;font-weight:600}
+.arch .tp{font-size:12px;color:var(--m);line-height:1.6}
+.arch .pt{margin-left:auto;font-size:12px;color:var(--a);white-space:nowrap;font-family:Consolas,monospace}
+.note{background:#1a1f27;border-left:3px solid var(--blue);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:13px;color:#c3cbd6;line-height:1.85}
+.note b{color:var(--blue)}
+.badbox{background:#231615;border-left:3px solid var(--bad);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:13.5px}
+.okbox{background:#12211f;border-left:3px solid var(--ok);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:13.5px;color:#a8ded7}
+.w{font-size:13px;color:var(--m);margin-top:3px}
+label.lnk{color:var(--blue);cursor:pointer;font-size:12.5px;text-decoration:underline}
+@media(max-width:480px){
+  #app{padding:12px 12px 70px}
+  .hd{padding:8px 12px;gap:8px}
+  .nav a{padding:4px 9px;font-size:12.5px}
+  .big{font-size:32px}
+}
+</style></head><body>
+<div id="ls-warn" class="warn" style="display:none">浏览器禁用了 localStorage：本轮成绩只在当前页面有效，建议用 <b>python3 -m http.server</b> 打开。</div>
+<header><div class="hd">
+  <div class="brand">云计算备赛 <span>· 刷题 / 模拟考</span></div>
+  <nav class="nav" id="nav">
+    <a data-tab="quiz">刷题</a><a data-tab="exam">模拟考</a><a data-tab="wrong">错题本</a><a data-tab="stat">成绩</a>
+    <a class="back" href="start.html">总入口</a>
+  </nav>
+</div></header>
+<main id="app"></main>
+<script src="bank.js"></script>
+<script>
+(function(){
+'use strict';
+/* ================= 基础工具 ================= */
+const $=id=>document.getElementById(id);
+const NOW=()=>Date.now();
+const pad=n=>String(n).padStart(2,'0');
+const mmss=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000);return pad(Math.floor(s/60))+':'+pad(s%60)};
+const dur=sec=>{sec=Math.max(0,Math.round(sec));if(sec<60)return sec+' 秒';const m=Math.floor(sec/60);if(m<60)return m+' 分 '+pad(sec%60)+' 秒';return Math.floor(m/60)+' 小时 '+pad(m%60)+' 分'};
+const dayStr=ts=>{const d=ts?new Date(ts):new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const stamp=ts=>{const d=new Date(ts);return pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const eq=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every(x=>b.indexOf(x)>-1);
+const today=()=>dayStr();
+
+let LSOK=true;
+function get(k,d){try{const r=localStorage.getItem(k);return r===null?d:JSON.parse(r)}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){LSOK=false;const w=$('ls-warn');if(w)w.style.display='block';return false}}
+try{localStorage.setItem('__cce_t','1');localStorage.removeItem('__cce_t')}catch(e){LSOK=false}
+
+/* ================= bank.js 存在性检查（P0-1 空态） ================= */
+const BANKOK=typeof BANK!=='undefined'&&Array.isArray(BANK)&&BANK.length>0;
+if(!BANKOK){
+  $('app').innerHTML='<div class="card"><h2 class="stem">题库文件没找到（bank.js）</h2>'+
+    '<p class="mut">请确认 bank.js 与 index.html 在同一个目录，然后用浏览器重新打开本页。</p>'+
+    '<div class="btns"><button class="p" id="reload">重新加载</button></div></div>';
+  $('reload').onclick=()=>location.reload();
+  return;
+}
+const TYPE_NAME_=typeof TYPE_NAME!=='undefined'?TYPE_NAME:{single:'单选',multi:'多选',tf:'判断'};
+const SECS_=typeof SECS!=='undefined'?SECS:['全部'];
+const ARCH_OK=typeof ARCH_ITEMS!=='undefined'&&Array.isArray(ARCH_ITEMS);
+const ARCH_MAX_=ARCH_OK?ARCH_ITEMS.reduce((s,i)=>s+i.max,0):9;
+
+/* ================= 存储层（旧键不动，新键并存） ================= */
+let STAT=get('cce_stat_v1',{})||{};
+let WR=get('cce_wrong_v2',null);
+let EXAM=get('cce_exam_v1',{sessions:[]})||{sessions:[]};
+let STREAK=get('cce_streak_v1',{days:{},best:0})||{days:{},best:0};
+let DRAFT=get('cce_exam_draft',null);
+let ARCH=get('cce_arch_v1',null);
+let RESUME=get('cce_resume_v1',null);
+if(!EXAM.sessions)EXAM.sessions=[];
+if(!STREAK.days)STREAK.days={};
+
+/* 旧 cce_wrong（下标数组）首次读取自动迁移到 cce_wrong_v2（按 qid） */
+if(!WR||typeof WR!=='object'){
+  WR={};
+  const old=get('cce_wrong',[]);
+  if(Array.isArray(old))old.forEach(i=>{
+    const q=BANK[i];
+    if(q&&!WR[q.qid])WR[q.qid]={n:1,lastAt:NOW(),lastPick:[],correct:q.answer.slice(),mastered:false,rightStreak:0,src:'bank',sec:q.sec};
+  });
+  set('cce_wrong_v2',WR);
+}
+/* 已掌握且 7 天未再错的条目彻底移出 */
+(function cleanMastered(){
+  let changed=false;const t=NOW();
+  Object.keys(WR).forEach(k=>{const w=WR[k];if(w&&w.mastered&&w.lastAt&&t-w.lastAt>7*86400000){delete WR[k];changed=true}});
+  if(changed)set('cce_wrong_v2',WR);
+})();
+
+/* ================= 页面状态 ================= */
+let TAB='quiz';
+let HOME={sec:'全部',sh:false,pri:''};
+let QZ=null;              // 当前刷题会话
+let QDONE=null;           // 本轮结果
+let CARD=false;           // 答题卡展开
+let ARCHD=null;           // 架构自评勾选草稿
+let ARCHRES=null;         // 架构自评刚提交的结果
+let NOTE='';              // 顶部提示
+const SIM_TOTAL={net:11,build:7,scale:5,trouble:14};
+const SIM_KEYS=['net','build','scale','trouble'];
+const SIM_NAME={net:'① 网络资源划分',build:'② 服务功能搭建',scale:'③ 集群自动伸缩',trouble:'④ 故障排除'};
+const PAPER={sim90:'实操卷（90 分钟）',full180:'全真压缩卷（180 分钟）',arch:'架构自评卷',quiz:'题库练习'};
+
+/* ================= 统计 / 错题 / 打卡 写入 ================= */
+function bumpStat(q,ok){
+  const s=STAT[q.qid]||(STAT[q.qid]={seen:0,right:0,wrong:0,lastAt:0});
+  s.seen++;s.lastAt=NOW();
+  if(ok)s.right++;else s.wrong++;
+  set('cce_stat_v1',STAT);
+}
+function bumpStreak(ok,n){
+  n=n||1;const d=today();
+  const e=STREAK.days[d]||(STREAK.days[d]={q:0,right:0,learn:false,sim:false});
+  e.q+=n;e.right=(e.right||0)+(ok?n:0);
+  /* 学 / 练 信号由其他页面写入时间戳，这里顺手补齐，避免必须先开首页 */
+  if(!e.learn){const la=get('cc_learn_at',0);if(la&&dayStr(la)===d)e.learn=true}
+  if(!e.sim){
+    const cs=get('ccsim_v1',{}),la=get('cce_lab_at',0);
+    if((cs.at&&dayStr(cs.at)===d)||(la&&dayStr(la)===d))e.sim=true;
+  }
+  set('cce_streak_v1',STREAK);
+}
+function markWrong(q,picked){
+  const w=WR[q.qid]||(WR[q.qid]={n:0,rightStreak:0,src:'bank',sec:q.sec});
+  w.n++;w.lastAt=NOW();w.lastPick=(picked||[]).slice();w.correct=q.answer.slice();
+  w.mastered=false;w.rightStreak=0;w.sec=q.sec;w.src='bank';
+  WR[q.qid]=w;set('cce_wrong_v2',WR);
+}
+function markRight(q){
+  const w=WR[q.qid];
+  if(!w||w.mastered)return;
+  w.rightStreak=(w.rightStreak||0)+1;w.lastAt=NOW();
+  if(w.rightStreak>=2){w.mastered=true;w.masteredAt=NOW()}
+  set('cce_wrong_v2',WR);
+}
+function wrongBankKeys(){return Object.keys(WR).filter(k=>WR[k]&&!WR[k].mastered&&WR[k].src!=='sim')}
+function wrongSimKeys(){return Object.keys(WR).filter(k=>WR[k]&&!WR[k].mastered&&WR[k].src==='sim')}
+function qIndexOfQid(qid){for(let i=0;i<BANK.length;i++)if(BANK[i].qid===qid)return i;return -1}
+function qidOfIndex(i){return BANK[i]?BANK[i].qid:''}
+
+/* ================= 刷题 ================= */
+function buildPool(){
+  const arr=[];
+  BANK.forEach((q,i)=>{
+    if(HOME.sec!=='全部'&&q.sec!==HOME.sec)return;
+    if(HOME.pri&&q.priority!==HOME.pri)return;
+    arr.push(i);
+  });
+  if(HOME.sh){for(let i=arr.length-1;i>0;i--){const j=Math.random()*(i+1)|0;const t=arr[i];arr[i]=arr[j];arr[j]=t}}
+  return arr;
+}
+function saveResume(){
+  if(!QZ){set('cce_resume_v1',null);return}
+  set('cce_resume_v1',{v:1,mode:QZ.mode,sec:QZ.sec,sh:QZ.sh,pri:QZ.pri,list:QZ.list,i:QZ.i,
+    ans:QZ.ans,pick:QZ.pick,lock:QZ.lock,t0:QZ.t0,at:NOW()});
+}
+function startQuiz(mode,list,opt){
+  opt=opt||{};
+  QZ={mode:mode,list:list.slice(),i:0,ans:{},pick:{},lock:{},t0:NOW(),
+      sec:opt.sec||'全部',sh:!!opt.sh,pri:opt.pri||'',banner:opt.banner||''};
+  QDONE=null;CARD=false;
+  saveResume();TAB='quiz';render();
+}
+function lockAnswer(idx){
+  if(!QZ||QZ.lock[idx])return;
+  const q=BANK[idx];
+  if(!QZ.ans[idx])QZ.ans[idx]=(QZ.pick[idx]||[]).slice();
+  QZ.lock[idx]=1;
+  const ok=eq(QZ.ans[idx],q.answer);
+  bumpStat(q,ok);bumpStreak(ok,1);
+  if(ok)markRight(q);else markWrong(q,QZ.ans[idx]);
+  saveResume();
+}
+function finishQuiz(skipConfirm){
+  if(!QZ)return;
+  const total=QZ.list.length;
+  let right=0,answered=0;const wrongIdx=[];
+  QZ.list.forEach(idx=>{
+    if(QZ.lock[idx]){answered++;if(eq(QZ.ans[idx],BANK[idx].answer))right++;else wrongIdx.push(idx)}
+  });
+  if(!skipConfirm&&answered<total&&!confirm('还有 '+(total-answered)+' 题没答，确定交卷？'))return;
+  const s={id:'s'+NOW(),paper:'quiz',mode:QZ.mode,startAt:QZ.t0,endAt:NOW(),limitSec:0,
+    usedSec:Math.round((NOW()-QZ.t0)/1000),score:total?Math.round(right/total*100):0,
+    right:right,total:total,answered:answered,panel:null,arch:null,items:[],archItems:[]};
+  if(answered>0)saveSession(s);
+  QDONE={right:right,total:total,answered:answered,usedSec:s.usedSec,wrongIdx:wrongIdx,list:QZ.list.slice(),
+    mode:QZ.mode,sec:QZ.sec,sh:QZ.sh,pri:QZ.pri};
+  QZ=null;set('cce_resume_v1',null);
+  render();
+}
+
+/* ================= 模拟考 ================= */
+function saveSession(s){
+  EXAM.sessions.push(s);
+  if(EXAM.sessions.length>80)EXAM.sessions=EXAM.sessions.slice(-80);
+  set('cce_exam_v1',EXAM);
+}
+function sessionsDesc(){return EXAM.sessions.slice().sort((a,b)=>(b.startAt||0)-(a.startAt||0))}
+function maxOf(s){return s.paper==='arch'?40:100}
+function simRaw(){
+  const d=get('ccsim_v1',{})||{};
+  return {net:Math.min(d.net||0,SIM_TOTAL.net),build:Math.min(d.build||0,SIM_TOTAL.build),
+    scale:Math.min(d.scale||0,SIM_TOTAL.scale),trouble:Math.min(Object.keys(d.trouble||{}).length,SIM_TOTAL.trouble)};
+}
+function simProgress(){
+  const raw=simRaw();
+  const modules=SIM_KEYS.map(k=>({key:k,name:SIM_NAME[k],passed:raw[k],total:SIM_TOTAL[k],
+    score:Math.round(raw[k]/SIM_TOTAL[k]*25)}));
+  const passed=SIM_KEYS.reduce((s,k)=>s+raw[k],0);
+  return {passed:passed,total:37,modules:modules,raw:raw};
+}
+function draftLeft(){
+  if(!DRAFT||!DRAFT.startAt||!DRAFT.limitSec)return 0;
+  return DRAFT.startAt+DRAFT.limitSec*1000-NOW();
+}
+function startExam(paper){
+  if(draftLeft()>0){alert('已有未交的卷，请先交卷或放弃。');return}
+  const p=simProgress();
+  if(p.passed>0&&!confirm('开始考场模式会把仿真台进度清零并重新计时（当前已通过 '+p.passed+'/37）。确定开始？'))return;
+  const limit=paper==='full180'?10800:5400;
+  DRAFT={paper:paper,startAt:NOW(),limitSec:limit,createdAt:NOW(),fresh:true};
+  set('cce_exam_draft',DRAFT);
+  location.href='simulator.html?exam=1';
+}
+function finalizeDraft(){
+  if(!DRAFT)return null;
+  const p=simProgress();
+  const panel=Math.round(p.passed/37*100);
+  const s={id:'s'+NOW(),paper:DRAFT.paper,startAt:DRAFT.startAt,endAt:NOW(),limitSec:DRAFT.limitSec,
+    usedSec:Math.min(DRAFT.limitSec,Math.round((NOW()-DRAFT.startAt)/1000)),
+    score:DRAFT.paper==='full180'?Math.round(panel*0.6):panel,panel:panel,arch:null,auto:true,
+    sim:{passed:p.passed,total:37,modules:p.modules},failed:[],items:[],archItems:[],
+    note:'在题库页判定：时间到自动交卷'};
+  saveSession(s);
+  DRAFT=null;set('cce_exam_draft',null);
+  return s;
+}
+function clearDraft(){DRAFT=null;set('cce_exam_draft',null)}
+function latestFullPending(){
+  const arr=sessionsDesc();
+  for(let i=0;i<arr.length;i++){
+    const s=arr[i];
+    if(s.paper==='full180'&&s.arch===null&&NOW()-(s.startAt||0)<86400000)return s;
+  }
+  return null;
+}
+function patchArch(score40,items){
+  const target=latestFullPending();
+  if(target){
+    target.arch=score40;target.archItems=items;target.archAt=NOW();
+    target.score=Math.round((target.panel||0)*0.6+score40);
+    set('cce_exam_v1',EXAM);
+    return target;
+  }
+  const s={id:'s'+NOW(),paper:'arch',startAt:NOW(),endAt:NOW(),limitSec:600,usedSec:0,
+    score:score40,panel:null,arch:score40,sim:null,failed:[],items:[],archItems:items};
+  saveSession(s);
+  return s;
+}
+function archState(){
+  if(ARCHD)return ARCHD;
+  ARCHD={};
+  if(ARCH&&ARCH.items)ARCH_ITEMS.forEach(it=>{ARCHD[it.id]=!!ARCH.items[it.id]});
+  else ARCH_ITEMS.forEach(it=>{ARCHD[it.id]=false});
+  return ARCHD;
+}
+function archGot(){const a=archState();return ARCH_ITEMS.reduce((s,it)=>s+(a[it.id]?it.max:0),0)}
+function archScore(){return Math.round(archGot()/ARCH_MAX_*40)}
+function submitArch(){
+  const a=archState();
+  const items=ARCH_ITEMS.map(it=>({id:it.id,name:it.name,max:it.max,on:!!a[it.id]}));
+  const got=archGot(),score=archScore();
+  ARCH={items:Object.assign({},a),got:got,score:score,at:NOW()};
+  set('cce_arch_v1',ARCH);
+  const s=patchArch(score,items);
+  ARCHRES={got:got,score:score,items:items,session:s,patched:!!(s&&s.paper==='full180')};
+  render();
+}
+
+/* ================= 渲染入口 ================= */
+function render(){
+  document.querySelectorAll('#nav a[data-tab]').forEach(a=>a.classList.toggle('active',a.dataset.tab===TAB));
+  if(TAB==='quiz')return QZ?renderQuestion():QDONE?renderQuizResult():renderQuizHome();
+  if(TAB==='exam')return renderExam();
+  if(TAB==='wrong')return renderWrong();
+  return renderStat();
+}
+function noteBar(){
+  if(!NOTE)return '';
+  const h='<div class="note">'+NOTE+'</div>';NOTE='';return h;
+}
+
+/* ---------- 刷题首页 ---------- */
+function renderQuizHome(){
+  const seen=Object.keys(STAT).length;
+  let right=0,all=0;
+  Object.keys(STAT).forEach(k=>{right+=STAT[k].right||0;all+=STAT[k].seen||0});
+  const acc=all?Math.round(right/all*100):0;
+  const wb=wrongBankKeys().length;
+  const d=STREAK.days[today()]||{q:0};
+  const goal=20,pc=Math.min(100,Math.round((d.q||0)/goal*100));
+  let h='<div class="hero"><div class="big">'+BANK.length+'</div><div class="mut">道题 · P0 '+BANK.filter(q=>q.priority==='P0').length+
+    ' / P1 '+BANK.filter(q=>q.priority==='P1').length+' / P2 '+BANK.filter(q=>q.priority==='P2').length+
+    '<br>已练 '+seen+' 题 · 正确率 '+acc+'% · 待消除错题 '+wb+'</div></div>';
+  h+=noteBar();
+  h+='<div class="card"><div class="rowline"><span>今日已答 <b>'+(d.q||0)+'</b> / 目标 '+goal+' 题</span><span class="mut">答对 '+(d.right||0)+' 题</span></div>'+
+    '<div class="bar'+(pc>=100?' ok':'')+'"><i style="width:'+pc+'%"></i></div>'+
+    '<div class="mut">'+(d.q>=goal?'今日题量达标，去练仿真或模拟考。':'还差 '+Math.max(0,goal-(d.q||0))+' 题达标。')+'</div></div>';
+
+  if(!seen){
+    h+='<div class="empty">还没开始。建议先做 10 题摸底，我按结果排今天。<div class="btns" style="justify-content:center"><button class="p" data-act="quick">开始摸底（10 题）</button></div></div>';
+  }
+
+  h+='<div class="sec-title">板块（括号内为题量）</div><div class="grid">';
+  SECS_.forEach(s=>{
+    const n=s==='全部'?BANK.length:BANK.filter(q=>q.sec===s).length;
+    h+='<div class="chip'+(HOME.sec===s?' on':'')+'" data-sec="'+s+'">'+s+' ('+n+')</div>';
+  });
+  h+='</div>';
+  h+='<div class="sec-title">优先级（P0 = 赛前必背 56 题）</div><div class="grid">';
+  [['','全部'],['P0','P0 必背'],['P1','P1'],['P2','P2']].forEach(p=>{
+    h+='<div class="chip'+(HOME.pri===p[0]?' on':'')+(p[0]==='P0'?' p0':'')+'" data-pri="'+p[0]+'">'+p[1]+'</div>';
+  });
+  h+='<div class="chip'+(HOME.sh?' on':'')+'" data-act="sh">乱序出题</div></div>';
+
+  h+='<div class="btns"><button class="p" data-act="start">开始刷题（'+buildPool().length+' 题）</button>';
+  h+='<button data-act="quick">摸底 10 题</button>';
+  if(wb)h+='<button data-act="redo-wrong">只练错题（'+wb+'）</button>';
+  h+='</div>';
+  h+='<p class="mut" style="margin-top:18px">单选/判断点一下即判；多选点完按“提交答案”。答题进度自动保存，刷新或关掉再开都能接着刷。</p>';
+
+  $('app').innerHTML=h;
+  const app=$('app');
+  app.querySelectorAll('[data-sec]').forEach(el=>el.onclick=()=>{HOME.sec=el.dataset.sec;render()});
+  app.querySelectorAll('[data-pri]').forEach(el=>el.onclick=()=>{HOME.pri=el.dataset.pri;render()});
+  app.querySelectorAll('[data-act]').forEach(el=>el.onclick=()=>{
+    const a=el.dataset.act;
+    if(a==='sh'){HOME.sh=!HOME.sh;render()}
+    else if(a==='start'){const p=buildPool();if(!p.length){alert('这个筛选下没有题。');return}startQuiz('sec',p,{sec:HOME.sec,sh:HOME.sh,pri:HOME.pri})}
+    else if(a==='quick'){const p=[];const idx=BANK.map((q,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.random()*(i+1)|0;const t=idx[i];idx[i]=idx[j];idx[j]=t}startQuiz('quick',idx.slice(0,10),{banner:'摸底 10 题：先看真实水平，别怕错。'})}
+    else if(a==='redo-wrong'){const list=wrongBankKeys().map(k=>qIndexOfQid(k)).filter(i=>i>=0);if(!list.length)return;startQuiz('wrong',list,{banner:'只练错题：连续答对 2 次自动移出错题本。'})}
+  });
+}
+
+/* ---------- 答题 ---------- */
+function renderQuestion(){
+  if(!QZ.list.length){QZ=null;return renderQuizHome()}
+  if(QZ.i<0)QZ.i=0;
+  if(QZ.i>=QZ.list.length)QZ.i=QZ.list.length-1;
+  const idx=QZ.list[QZ.i],q=BANK[idx],rev=!!QZ.lock[idx];
+  const sel=rev?(QZ.ans[idx]||[]):(QZ.pick[idx]||[]);
+  let h=noteBar();
+  if(QZ.banner){h+='<div class="note">'+QZ.banner+'</div>';QZ.banner=''}
+  h+='<div class="rowline" style="font-size:13px;color:var(--m)"><span>第 '+(QZ.i+1)+' / '+QZ.list.length+' 题 · 已答 '+Object.keys(QZ.lock).length+'</span>'+
+    '<span>用时 <span id="clk">'+mmss(NOW()-QZ.t0)+'</span></span></div>';
+  h+='<div class="bar"><i style="width:'+(Object.keys(QZ.lock).length/QZ.list.length*100)+'%"></i></div>';
+  h+='<div><span class="qtag">'+q.sec+'</span><span class="qtag">'+TYPE_NAME_[q.type]+'</span>'+
+    '<span class="qtag src">'+(q.source==='official'?'官方确认':'通用实践')+'</span>'+
+    '<span class="qtag p">'+q.priority+'</span><span class="qtag">'+q.qid+'</span></div>';
+  h+='<h2 class="stem">'+q.stem+'</h2>';
+
+  if(CARD){
+    h+='<div class="card flat"><div class="mut">答题卡（点数字跳题）</div><div class="acwrap">';
+    QZ.list.forEach((ix,k)=>{
+      const locked=!!QZ.lock[ix];
+      const picked=(QZ.pick[ix]||[]).length>0;
+      let cls='ac';
+      if(locked)cls+=eq(QZ.ans[ix],BANK[ix].answer)?' ok':' bad';
+      else if(picked)cls+=' picked';
+      if(k===QZ.i)cls+=' cur';
+      h+='<div class="'+cls+'" data-jump="'+k+'">'+(k+1)+'</div>';
+    });
+    h+='</div></div>';
+  }
+
+  q.options.forEach((o,k)=>{
+    let c='opt';const p=sel.indexOf(k)>-1;
+    if(p)c+=' pick';
+    if(rev&&p)c+=eq(sel,q.answer)?' ok':' no';
+    if(rev&&!p&&q.answer.indexOf(k)>-1)c+=' ok';
+    h+='<div class="'+c+'" data-k="'+k+'"><b>'+'ABCDE'[k]+'</b><span>'+o+'</span></div>';
+  });
+  if(rev){
+    const ok=eq(sel,q.answer);
+    h+='<div class="fb'+(ok?'':' bad')+'"><b>'+(ok?'✓ 答对了':'✗ 答错了')+'</b>'+q.explain+
+      (q.source==='official'?'<div class="mut" style="margin-top:6px">来源：技术工作文件可查（official）</div>':'<div class="mut" style="margin-top:6px">来源：通用最佳实践（practice），不是官方指定答案</div>')+
+      '</div>';
+  }else if(q.type==='multi'){
+    h+='<div class="btns"><button class="p" id="sub">提交答案</button><span class="mut">多选题，选完再提交</span></div>';
+  }
+  h+='<div class="btns"><button id="card">答题卡</button><button id="pv"'+(QZ.i?'':' disabled')+'>上一题</button>';
+  h+=QZ.i<QZ.list.length-1?'<button class="p" id="nx">下一题</button>':'<button class="p" id="fin">交卷</button>';
+  h+='<button id="quit">退出</button></div>';
+
+  $('app').innerHTML=h;
+  const app=$('app');
+  app.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{
+    const k=+el.dataset.k;
+    if(QZ.lock[idx])return;
+    if(q.type==='multi'){
+      const cur=(QZ.pick[idx]||[]).slice();const at=cur.indexOf(k);
+      if(at<0)cur.push(k);else cur.splice(at,1);
+      QZ.pick[idx]=cur;saveResume();render();
+    }else{
+      QZ.pick[idx]=[k];QZ.ans[idx]=[k];lockAnswer(idx);saveResume();render();
+    }
+  });
+  app.querySelectorAll('[data-jump]').forEach(el=>el.onclick=()=>{QZ.i=+el.dataset.jump;saveResume();render()});
+  const sub=$('sub');
+  if(sub)sub.onclick=()=>{if(!(QZ.pick[idx]||[]).length)return;QZ.ans[idx]=(QZ.pick[idx]||[]).slice();lockAnswer(idx);saveResume();render()};
+  $('card').onclick=()=>{CARD=!CARD;render()};
+  const pv=$('pv');if(pv&&!pv.disabled)pv.onclick=()=>{QZ.i--;saveResume();render()};
+  const nx=$('nx');if(nx)nx.onclick=()=>{QZ.i++;saveResume();render()};
+  const fin=$('fin');if(fin)fin.onclick=()=>finishQuiz(false);
+  $('quit').onclick=()=>{if(confirm('退出本轮刷题？进度已保存，下次可继续。')){QZ=null;QDONE=null;saveResume();TAB='quiz';render()}};
+  clearInterval(window.__cceClk);
+  window.__cceClk=setInterval(()=>{const c=$('clk');if(c&&QZ)c.textContent=mmss(NOW()-QZ.t0);else clearInterval(window.__cceClk)},500);
+}
+
+/* ---------- 刷题结果 ---------- */
+function renderQuizResult(){
+  const r=QDONE;
+  const acc=r.total?Math.round(r.right/r.total*100):0;
+  let h='<div class="hero"><div class="big">'+acc+'</div><div class="mut">分 · '+r.right+' / '+r.total+' 题正确<br>用时 '+dur(r.usedSec)+' · 未答 '+(r.total-r.answered)+' 题</div></div>';
+  h+='<div class="card"><div class="mut">已记录：答题统计、错题本、今日打卡题量。'+(r.wrongIdx.length?'错题 '+r.wrongIdx.length+' 道已入本。':'没有错题。')+'</div>';
+  h+='<div class="btns"><button class="p" id="again">再来一轮</button>';
+  if(r.wrongIdx.length)h+='<button id="redo">只练这 '+r.wrongIdx.length+' 道错题</button>';
+  h+='<button id="back">回刷题首页</button><button id="goexam">去模拟考</button></div></div>';
+  if(r.wrongIdx.length){
+    h+='<h2 class="stem" style="margin-top:22px">错题回顾</h2>';
+    r.wrongIdx.forEach(idx=>{
+      const q=BANK[idx];
+      h+='<div class="card"><div class="mut">'+q.sec+' · '+TYPE_NAME_[q.type]+' · '+q.qid+'</div><div style="margin:6px 0"><b>'+q.stem+'</b></div>'+
+        '<div class="mut">你的答案：'+(QZ_ans(idx,r)||'未答')+'</div>'+
+        '<div style="color:var(--ok);font-size:13.5px">正确答案：'+q.answer.map(k=>'ABCDE'[k]+'. '+q.options[k]).join('　')+'</div>'+
+        '<div class="w">'+q.explain+'</div></div>';
+    });
+  }
+  $('app').innerHTML=h;
+  $('again').onclick=()=>startQuiz(r.mode,r.list,{sec:r.sec,sh:r.sh,pri:r.pri});
+  const rd=$('redo');if(rd)rd.onclick=()=>startQuiz('wrong',r.wrongIdx,{banner:'错题重练：连对 2 次自动移出。'});
+  $('back').onclick=()=>{QDONE=null;render()};
+  $('goexam').onclick=()=>{QDONE=null;TAB='exam';render()};
+}
+function QZ_ans(idx,r){
+  // 结果页里 QZ 已清空，从错题本取用户上次选择
+  const q=BANK[idx];const w=WR[q.qid];
+  if(!w||!w.lastPick||!w.lastPick.length)return '';
+  return w.lastPick.map(k=>'ABCDE'[k]+'. '+q.options[k]).join('　');
+}
+
+/* ---------- 模拟考页 ---------- */
+function renderExam(){
+  let toast='';
+  if(DRAFT&&draftLeft()<=0){
+    if(NOW()-DRAFT.startAt>DRAFT.limitSec*1000+86400000){
+      clearDraft();
+      toast='<div class="badbox">上次未交的卷已过期，已丢弃草稿。</div>';
+    }else{
+      const s=finalizeDraft();
+      toast='<div class="okbox">时间到，已自动交卷。'+(s?'（在题库页按当前仿真进度判定）':'')+'</div>';
+    }
+  }
+  const left=DRAFT?draftLeft():0;
+  const p=simProgress();
+  let h='<h1 style="font-size:21px;margin:6px 0 2px">模拟考</h1><p class="mut" style="margin:0 0 10px">主线是实操卷（仿真 37 个判分点）+ 架构自评（40 分）。本轮比赛不考理论。</p>';
+  h+=toast;
+
+  /* 实操卷 */
+  h+='<div class="card"><div class="rowline"><b>① 实操卷（90 分钟）</b><span class="mut">100 分 · 四模块各 25</span></div>'+
+    '<div class="mut" style="margin:6px 0">37 个判分点，按官方四部分：网络划分 → 服务搭建 → 自动伸缩 → 故障排除。开始后计时，刷新不重置，到点自动交卷。</div>'+
+    '<div class="bar"><i style="width:'+(p.passed/37*100)+'%"></i></div><div class="mut">当前仿真已通过 '+p.passed+' / 37 个判分点</div>';
+  if(left>0){
+    h+='<div class="okbox">考场进行中（'+PAPER[DRAFT.paper]+'）：剩余 <b>'+mmss(left)+'</b>（'+stamp(DRAFT.startAt)+' 开始，刷新不重置）</div>'+
+      '<div class="btns"><button class="p" id="continue-exam">回到考场</button><button id="drop">放弃本卷</button></div>';
+  }else{
+    h+='<div class="btns"><button class="p" data-paper="sim90">开始实操卷</button><button data-paper="full180">全真压缩卷（180 分钟）</button></div>';
+  }
+  h+='</div>';
+
+  /* 全真卷说明 */
+  h+='<div class="card"><div class="rowline"><b>② 全真压缩卷（180 分钟）</b><span class="mut">60 + 40</span></div>'+
+    '<div class="mut">6 小时赛程按 1:2 压缩：仿真 37 点算面板覆盖分（×0.6）+ 架构自评（×0.4）。交卷后到本页补做架构自评，综合分自动合并。</div>';
+  const pend=latestFullPending();
+  if(pend)h+='<div class="badbox">上次全真卷还差架构自评（40 分）：面板已得 '+Math.round((pend.panel||0)*0.6)+' / 60，完成下方自评即出综合分。</div>';
+  h+='</div>';
+
+  /* 架构自评 */
+  const a=archState(),got=archGot(),sc=archScore();
+  h+='<div class="card" id="arch-card"><div class="rowline"><b>③ 架构自评卷（10 分钟）</b><span class="mut">样例 '+ARCH_MAX_+' 分 → 折算 40 分</span></div>'+
+    '<div class="mut" style="margin:6px 0 10px">逐项勾“达到行业标准”。权重只有 0 或 1：<b>没做尝试 = 0 分</b>，不是“做得不好扣一点”。</div>';
+  ARCH_ITEMS.forEach(it=>{
+    h+='<div class="arch'+(a[it.id]?' on':'')+'" data-arch="'+it.id+'"><div class="bx">'+(a[it.id]?'✓':'')+'</div>'+
+      '<div style="flex:1;min-width:0"><div class="nm">'+it.name+'</div><div class="tp">证据：'+it.tip+'</div></div>'+
+      '<div class="pt">'+it.max+' 分</div></div>';
+  });
+  h+='<div class="rowline" style="margin-top:10px"><span class="mut">已拿 '+got+' / '+ARCH_MAX_+' 样例分</span><b style="font-family:Consolas,monospace;color:var(--a)">'+sc+' / 40</b></div>'+
+    '<div class="btns"><button class="p" id="arch-submit">提交自评</button><button id="arch-all">全选</button><button id="arch-none">全不选</button></div>';
+  if(ARCHRES){
+    h+='<div class="'+(ARCHRES.score>0?'okbox':'badbox')+'" style="margin-top:12px">架构自评 <b>'+ARCHRES.score+' / 40</b>'+
+      (ARCHRES.got===ARCH_MAX_?'，五项齐全。':ARCHRES.got===0?'：五项都没勾，这就是“未做尝试 = 0 分”。':'，缺项：'+
+        ARCHRES.items.filter(i=>!i.on).map(i=>i.name).join('；'))+
+      (ARCHRES.patched?'（已合并进最近一次全真卷综合分）':'')+'</div>';
+  }
+  h+='</div>';
+
+  /* 口径说明（§6.2 三句话） */
+  h+='<div class="note"><b>分数怎么算，先看清楚：</b><br>'+
+    '1. 真实面板分按<b>同场选手排名</b>折算（第一名 60、最后一名 0、中位 30），本地只能给<b>绝对覆盖率</b>。<br>'+
+    '2. 架构真实子项以<b>赛场评分表</b>为准，本页五项来自技术工作文件 p9 样例（合计 '+ARCH_MAX_+' 分）。<br>'+
+    '3. 权重只有 0 或 1——<b>“没做尝试”直接 0 分</b>。<br>'+
+    '<span class="mut">本地综合分 = 已通过判分点 ÷ 37 × 60 + Σ(权重 × 子项) ÷ '+ARCH_MAX_+' × 40</span></div>';
+
+  /* 最近一次成绩 */
+  const last=sessionsDesc()[0];
+  if(last)h+=sessionBrief(last,'最近一次');
+  else h+='<div class="empty">考完第一卷，这里会出现成绩曲线。<div class="btns" style="justify-content:center"><button data-paper="sim90">开始实操卷</button></div></div>';
+
+  $('app').innerHTML=h;
+  const app=$('app');
+  app.querySelectorAll('[data-paper]').forEach(el=>el.onclick=()=>startExam(el.dataset.paper));
+  const cont=$('continue-exam');if(cont)cont.onclick=()=>location.href='simulator.html?exam=1';
+  const drop=$('drop');if(drop)drop.onclick=()=>{if(confirm('放弃本卷？仿真进度保留，但这次不计成绩。')){clearDraft();render()}};
+  app.querySelectorAll('[data-arch]').forEach(el=>el.onclick=()=>{
+    const id=el.dataset.arch,a2=archState();a2[id]=!a2[id];render();
+  });
+  $('arch-submit').onclick=submitArch;
+  $('arch-all').onclick=()=>{const a2=archState();ARCH_ITEMS.forEach(it=>a2[it.id]=true);render()};
+  $('arch-none').onclick=()=>{const a2=archState();ARCH_ITEMS.forEach(it=>a2[it.id]=false);render()};
+  const ts=app.querySelector('#to-stat');if(ts)ts.onclick=()=>{TAB='stat';render();window.scrollTo({top:0})};
+}
+
+/* ---------- 成绩单（简要卡） ---------- */
+function sessionBrief(s,title){
+  const isArch=s.paper==='arch';
+  const mods=s.sim&&s.sim.modules?s.sim.modules:[];
+  let h='<div class="card"><div class="rowline"><b>'+(title||'成绩单')+' · '+PAPER[s.paper]+'</b><span class="mut">'+stamp(s.startAt)+'</span></div>';
+  h+='<div class="hero" style="margin:8px 0"><div class="big">'+(s.score==null?'-':s.score)+'</div><div class="mut">'+
+    (isArch?'/ 40':s.paper==='full180'?(s.arch==null?'/ 60（面板部分，架构待自评）':'/ 100（综合）'):'/ 100')+
+    '<br>用时 '+dur(s.usedSec||0)+'</div></div>';
+  if(s.paper==='full180'){
+    h+='<div class="rowline"><span class="mut">面板覆盖分（×0.6）</span><b>'+Math.round((s.panel||0)*0.6)+' / 60</b></div>'+
+      '<div class="rowline"><span class="mut">架构自评分（×0.4）</span><b>'+(s.arch==null?'待自评':s.arch+' / 40')+'</b></div>';
+  }else if(s.paper==='sim90'){
+    h+='<div class="rowline"><span class="mut">面板覆盖率（绝对分，非排名）</span><b>'+(s.panel==null?'-':s.panel)+'%</b></div>';
+  }else if(s.paper==='quiz'){
+    h+='<div class="rowline"><span class="mut">答对</span><b>'+(s.right||0)+' / '+(s.total||0)+'</b></div>';
+  }
+  if(mods.length){
+    h+='<div class="tblwrap"><table><tr><th>模块</th><th>通过</th><th>得分</th></tr>';
+    mods.forEach(m=>{h+='<tr><td class="wrap">'+m.name+'</td><td>'+m.passed+' / '+m.total+'</td><td>'+m.score+' / 25</td></tr>'});
+    h+='</table></div>';
+  }
+  if(s.failed&&s.failed.length){
+    h+='<div class="mut" style="margin-top:8px">失败字段 '+s.failed.length+' 个，点开错题本可逐项重练。</div>';
+  }
+  h+='<div class="btns"><button id="to-stat">看成绩统计</button></div></div>';
+  return h;
+}
+
+/* ---------- 错题本 ---------- */
+function renderWrong(){
+  const bk=wrongBankKeys(),sk=wrongSimKeys();
+  const mastered=Object.keys(WR).filter(k=>WR[k]&&WR[k].mastered);
+  let h='<h1 style="font-size:21px;margin:6px 0 2px">错题本</h1>'+
+    '<p class="mut" style="margin:0 0 10px">答错即入本，重复错只累加次数。连续答对 2 次自动移出（7 天后彻底清除）。</p>';
+  h+=noteBar();
+  h+='<div class="statgrid"><div class="kv"><div class="n">'+(bk.length+sk.length)+'</div><div class="l">待消除</div></div>'+
+    '<div class="kv"><div class="n">'+mastered.length+'</div><div class="l">已掌握</div></div>'+
+    '<div class="kv"><div class="n">'+(sk.length)+'</div><div class="l">实操字段级</div></div></div>';
+
+  if(!bk.length&&!sk.length){
+    h+='<div class="empty">错题本是空的——要么你很强，要么还没开始。<div class="btns" style="justify-content:center">'+
+      '<button class="p" id="go-quiz">去刷题</button><button id="go-sim">去仿真</button></div></div>';
+  }else{
+    h+='<div class="btns">';
+    if(bk.length)h+='<button class="p" id="retry-all">重练全部题库错题（'+bk.length+'）</button>';
+    h+='</div>';
+  }
+
+  if(bk.length){
+    h+='<div class="sec-title">题库错题</div>';
+    bk.forEach(k=>{
+      const w=WR[k],q=BANK[qIndexOfQid(k)];
+      if(!q)return;
+      const my=(w.lastPick||[]).length?w.lastPick.map(x=>'ABCDE'[x]+'. '+(q.options[x]||'')).join('　'):'未答';
+      h+='<div class="card"><div class="mut">'+q.sec+' · '+TYPE_NAME_[q.type]+' · '+q.qid+' · 错 '+w.n+' 次 · '+stamp(w.lastAt)+'</div>'+
+        '<div style="margin:6px 0"><b>'+q.stem+'</b></div>'+
+        '<div class="mut">你的答案：'+my+'</div>'+
+        '<div style="color:var(--ok);font-size:13.5px">正确答案：'+q.answer.map(x=>'ABCDE'[x]+'. '+q.options[x]).join('　')+'</div>'+
+        '<div class="w">'+q.explain+'</div>'+
+        '<div class="btns"><button data-retry="'+q.qid+'">重练这题</button><button data-drop="'+q.qid+'">移出</button></div></div>';
+    });
+  }
+
+  if(sk.length){
+    h+='<div class="sec-title">实操错题（字段级）</div>';
+    sk.forEach(k=>{
+      const w=WR[k];
+      h+='<div class="card"><div class="mut">'+(SIM_NAME[w.tab]||w.tab)+' · 第 '+((w.idx||0)+1)+' 步 · 错 '+w.n+' 次</div>'+
+        '<div style="margin:6px 0"><b>'+(w.step||'')+'</b></div>'+
+        '<div class="mut">字段：'+(w.field||'')+'</div>'+
+        '<div class="mut">你填的：'+(w.lastPickText||'—')+'</div>'+
+        '<div style="color:var(--ok);font-size:13.5px">正确值：'+(w.correctText||'')+'</div>'+
+        '<div class="btns"><button data-simretry="'+k+'">去对应步骤重练</button><button data-drop="'+k+'">移出</button></div></div>';
+    });
+  }
+
+  if(mastered.length){
+    h+='<div class="sec-title">已掌握（'+mastered.length+'）</div><div class="card">';
+    mastered.slice(0,20).forEach(k=>{
+      const w=WR[k];const q=BANK[qIndexOfQid(k)];
+      h+='<div class="rowline" style="padding:4px 0;border-bottom:1px dashed var(--b)"><span class="mut">'+(q?q.qid+' · '+q.sec:k)+
+        '</span><span class="mut">'+stamp(w.lastAt)+' <label class="lnk" data-restore="'+k+'">恢复</label></span></div>';
+    });
+    h+='</div>';
+  }
+
+  $('app').innerHTML=h;
+  const app=$('app');
+  app.querySelectorAll('[data-retry]').forEach(el=>el.onclick=()=>{
+    const i=qIndexOfQid(el.dataset.retry);if(i>=0)startQuiz('wrong',[i],{banner:'重练单题：答对累计 2 次即移出。'});
+  });
+  app.querySelectorAll('[data-drop]').forEach(el=>el.onclick=()=>{delete WR[el.dataset.drop];set('cce_wrong_v2',WR);render()});
+  app.querySelectorAll('[data-restore]').forEach(el=>el.onclick=()=>{const w=WR[el.dataset.restore];if(w){w.mastered=false;w.rightStreak=0;set('cce_wrong_v2',WR);render()}});
+  app.querySelectorAll('[data-simretry]').forEach(el=>el.onclick=()=>{
+    const w=WR[el.dataset.simretry];if(!w)return;
+    location.href='simulator.html?tab='+encodeURIComponent(w.tab||'net')+'&step='+encodeURIComponent(w.idx||0);
+  });
+  const ra=$('retry-all');if(ra)ra.onclick=()=>{
+    const list=bk.map(k=>qIndexOfQid(k)).filter(i=>i>=0);
+    startQuiz('wrong',list,{banner:'错题重练：答对 2 次自动移出。'});
+  };
+  const gq=$('go-quiz');if(gq)gq.onclick=()=>{TAB='quiz';render()};
+  const gs=$('go-sim');if(gs)gs.onclick=()=>{location.href='simulator.html'};
+}
+
+/* ---------- 成绩统计 ---------- */
+function renderStat(){
+  const arr=sessionsDesc();
+  let h='<h1 style="font-size:21px;margin:6px 0 2px">成绩统计</h1>'+
+    '<p class="mut" style="margin:0 0 10px">本地只有绝对覆盖率，没有排名分。目标线：60 及格 / 75 稳 / 85 冲。</p>';
+
+  /* 题库正确率 */
+  let right=0,seen=0;
+  Object.keys(STAT).forEach(k=>{right+=STAT[k].right||0;seen+=STAT[k].seen||0});
+  const acc=seen?Math.round(right/seen*100):0;
+  const simBest=arr.filter(s=>s.paper==='sim90'||s.paper==='full180').reduce((m,s)=>Math.max(m,s.score||0),0);
+  const examCount=arr.filter(s=>s.paper!=='quiz').length;
+  h+='<div class="statgrid"><div class="kv"><div class="n">'+acc+'%</div><div class="l">题库正确率（'+seen+' 次作答）</div></div>'+
+    '<div class="kv"><div class="n">'+Object.keys(STAT).length+' / '+BANK.length+'</div><div class="l">题库覆盖</div></div>'+
+    '<div class="kv"><div class="n">'+examCount+'</div><div class="l">模拟考次数</div></div>'+
+    '<div class="kv"><div class="n">'+simBest+'</div><div class="l">模拟考最佳分</div></div></div>';
+
+  if(!arr.length){
+    h+='<div class="empty">考完第一卷，这里会出现成绩曲线。<div class="btns" style="justify-content:center">'+
+      '<button class="p" id="start-sim">开始实操卷</button><button id="start-quiz">先刷 10 题</button></div></div>';
+  }else{
+    /* 目标线 */
+    h+='<div class="card"><div class="rowline"><b>模拟考最佳分 vs 目标线</b><span class="mut">满分 100</span></div>'+
+      '<div class="goal"><i style="width:'+Math.min(100,simBest)+'%"></i>'+
+      '<div class="mk" style="left:60%"></div><div class="lb" style="left:60%">60</div>'+
+      '<div class="mk" style="left:75%"></div><div class="lb" style="left:75%">75</div>'+
+      '<div class="mk" style="left:85%"></div><div class="lb" style="left:85%">85</div></div></div>';
+
+    /* 最近 10 次 */
+    const recent=arr.slice(0,10).slice().reverse();
+    h+='<div class="card"><div class="rowline"><b>最近 '+recent.length+' 次</b><span class="mut">橙=实操 / 绿=全真 / 蓝=架构 / 灰=题库</span></div><div class="chart">';
+    recent.forEach(s=>{
+      const mx=maxOf(s),pct=Math.max(3,Math.round((s.score||0)/mx*100));
+      h+='<div class="col"><div class="val">'+s.score+'</div><div class="bar2 '+s.paper+'" style="height:'+pct+'px"></div>'+
+        '<div class="cap">'+(s.paper==='arch'?'架构':s.paper==='quiz'?'题库':s.paper==='full180'?'全真':'实操')+' '+
+        stamp(s.startAt).slice(0,5)+'</div></div>';
+    });
+    h+='</div></div>';
+
+    /* 与上次对比 */
+    let cmp='';
+    ['sim90','full180','quiz','arch'].forEach(p=>{
+      const list=arr.filter(s=>s.paper===p);
+      if(list.length<2)return;
+      const a=list[0],b=list[1];
+      const ds=(a.score||0)-(b.score||0),dt=(a.usedSec||0)-(b.usedSec||0);
+      cmp+='<div class="rowline" style="padding:5px 0;border-bottom:1px dashed var(--b)"><span>'+PAPER[p]+'</span>'+
+        '<span class="mut">'+b.score+' → <b style="color:'+(ds>=0?'var(--ok)':'var(--bad)')+'">'+a.score+'</b>　'+
+        (ds>=0?'+':'')+ds+' 分　用时 '+(dt<=0?'少 ':'多 ')+dur(Math.abs(dt))+'</span></div>';
+    });
+    if(cmp)h+='<div class="card"><div class="rowline"><b>本次 vs 上次（同卷型）</b></div>'+cmp+'</div>';
+
+    /* 架构五项趋势 */
+    const archItems=latestArchItems();
+    h+='<div class="card"><div class="rowline"><b>架构五项趋势</b><span class="mut">这 40 分最容易反复丢</span></div>';
+    if(!archItems){
+      h+='<div class="empty" style="margin-top:10px">先做一遍实操，再来自评这 40 分。<div class="btns" style="justify-content:center"><button class="p" id="to-arch">去自评</button></div></div>';
+    }else{
+      archItems.forEach(it=>{
+        const first=firstPass(it.id);
+        h+='<div class="rowline" style="padding:5px 0;border-bottom:1px dashed var(--b)"><span>'+(it.on?'✓':'✘')+' '+it.name+'</span>'+
+          '<span class="mut">'+(it.on?(first?'首次通过 '+stamp(first).slice(0,5):'本次通过'):'未拿分')+'　'+it.max+' 分</span></div>';
+      });
+    }
+    h+='</div>';
+  }
+
+  /* 板块正确率 */
+  const rows=SECS_.filter(s=>s!=='全部').map(s=>{
+    let r=0,n=0;
+    BANK.forEach(q=>{if(q.sec!==s)return;const st=STAT[q.qid];if(st){r+=st.right;n+=st.seen}});
+    return {sec:s,r:r,n:n,acc:n?Math.round(r/n*100):null};
+  });
+  const weak=rows.filter(x=>x.acc!==null).sort((a,b)=>a.acc-b.acc).slice(0,3);
+  h+='<div class="card"><div class="rowline"><b>板块正确率</b><span class="mut">按答题统计，P0 板块优先补</span></div>'+
+    (weak.length?'<div class="mut" style="margin:6px 0">弱项前三：'+weak.map(w=>w.sec+' '+w.acc+'%').join(' · ')+'</div>':'')+
+    '<div class="tblwrap"><table><tr><th>板块</th><th>正确/作答</th><th>正确率</th><th style="width:110px">进度</th></tr>';
+  rows.forEach(x=>{
+    h+='<tr><td class="wrap">'+x.sec+'<span class="mut">'+(typeof SEC_PRIORITY!=='undefined'&&SEC_PRIORITY[x.sec]?' · '+SEC_PRIORITY[x.sec]:'')+'</span></td>'+
+      '<td>'+x.r+' / '+x.n+'</td><td>'+(x.acc===null?'—':x.acc+'%')+'</td>'+
+      '<td><div class="bar" style="margin:0"><i style="width:'+(x.acc||0)+'%;background:'+(x.acc!==null&&x.acc<60?'var(--bad)':'var(--ok)')+'"></i></div></td></tr>';
+  });
+  h+='</table></div></div>';
+
+  $('app').innerHTML=h;
+  const ss=$('start-sim');if(ss)ss.onclick=()=>{TAB='exam';render()};
+  const sq=$('start-quiz');if(sq)sq.onclick=()=>{TAB='quiz';render()};
+  const ta=$('to-arch');if(ta)ta.onclick=()=>{TAB='exam';render();const c=$('arch-card');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})};
+}
+function latestArchItems(){
+  const arr=sessionsDesc();
+  for(let i=0;i<arr.length;i++){
+    if(arr[i].archItems&&arr[i].archItems.length)return arr[i].archItems;
+  }
+  if(ARCH&&ARCH.items)return ARCH_ITEMS.map(it=>({id:it.id,name:it.name,max:it.max,on:!!ARCH.items[it.id]}));
+  return null;
+}
+function firstPass(id){
+  const asc=EXAM.sessions.slice().sort((a,b)=>(a.startAt||0)-(b.startAt||0));
+  for(let i=0;i<asc.length;i++){
+    const items=asc[i].archItems||[];
+    for(let j=0;j<items.length;j++)if(items[j].id===id&&items[j].on)return asc[i].startAt;
+  }
+  return 0;
+}
+
+/* ================= 入口 ================= */
+function boot(){
+  if(!LSOK){const w=$('ls-warn');if(w)w.style.display='block'}
+  const qs=new URLSearchParams(location.search);
+  if(qs.get('sec'))HOME.sec=qs.get('sec');
+  if(qs.get('tab')&&['quiz','exam','wrong','stat'].indexOf(qs.get('tab'))>=0)TAB=qs.get('tab');
+  if(location.hash==='#arch')TAB='exam';
+  document.querySelectorAll('#nav a[data-tab]').forEach(a=>{
+    a.onclick=()=>{TAB=a.dataset.tab;render();window.scrollTo({top:0})};
+  });
+  if(qs.get('start')==='10'){
+    const idx=BANK.map((q,i)=>i);
+    for(let i=idx.length-1;i>0;i--){const j=Math.random()*(i+1)|0;const t=idx[i];idx[i]=idx[j];idx[j]=t}
+    startQuiz('quick',idx.slice(0,10),{banner:'摸底 10 题：先看真实水平，别怕错。'});
+    return;
+  }
+  /* 断点续刷：24 小时内的进度自动恢复（显式深链优先，不抢 tab/hash） */
+  const explicit=!!qs.get('tab')||location.hash==='#arch'||qs.get('start')==='10';
+  if(!explicit&&RESUME&&RESUME.at&&NOW()-RESUME.at<86400000&&Array.isArray(RESUME.list)&&RESUME.list.length){
+    QZ={mode:RESUME.mode||'sec',list:RESUME.list,i:RESUME.i||0,ans:RESUME.ans||{},pick:RESUME.pick||{},
+      lock:RESUME.lock||{},t0:RESUME.t0||NOW(),sec:RESUME.sec||'全部',sh:!!RESUME.sh,pri:RESUME.pri||'',
+      banner:'已恢复上次进度（第 '+((RESUME.i||0)+1)+' / '+RESUME.list.length+' 题，保存于 '+stamp(RESUME.at)+'）。'};
+    TAB='quiz';
+  }
+  render();
+}
+boot();
+})();
+</script>
+</body></html>
