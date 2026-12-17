@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>样题复现与压测 · 第三届省赛备赛站</title>
+<meta name="description" content="本地复刻 · AWS 部署 · 压测">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<div class="progress" id="prog"></div>
+<header class="topbar">
+  <a class="brand" href="./">☁️ 第三届省赛 <span>· 备赛站</span></a>
+  <nav class="topnav"><a href="01.html">01 技术文件解读</a><a href="02.html">02 零基础 12 周计划</a><a href="03.html">03 6 小时作战手册</a><a href="04.html">04 架构分 40 分自查</a><a href="05.html">05 故障排除演练库</a><a href="06.html">06 样题复现与压测</a><a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<main class="layout">
+  <aside class="toc"><b>本页目录</b><ul><li class="lvl2"><a href="#_2">一、为什么要先本地复现</a></li><li class="lvl2"><a href="#10">二、本地跑起来（10 分钟）</a></li><li class="lvl3"><a href="#21">2.1 前置</a></li><li class="lvl3"><a href="#22">2.2 一条命令</a></li><li class="lvl3"><a href="#23">2.3 验证三件事</a></li><li class="lvl2"><a href="#_3">三、代码结构</a></li><li class="lvl2"><a href="#server">四、Server 的行为规范（读代码前先看）</a></li><li class="lvl3"><a href="#41">4.1 并发模型</a></li><li class="lvl3"><a href="#42">4.2 缓存逻辑</a></li><li class="lvl3"><a href="#43">4.3 日志</a></li><li class="lvl2"><a href="#aws">五、搬到 AWS（按顺序）</a></li><li class="lvl3"><a href="#51">5.1 网络</a></li><li class="lvl3"><a href="#52">5.2 数据库</a></li><li class="lvl3"><a href="#53">5.3 应用</a></li><li class="lvl3"><a href="#54">5.4 负载与弹性</a></li><li class="lvl3"><a href="#55">5.5 压测</a></li><li class="lvl2"><a href="#score-checksh">六、评分探针模拟：score-check.sh</a></li><li class="lvl2"><a href="#_4">七、常见问题</a></li><li class="lvl2"><a href="#_5">八、训练任务清单</a></li></ul></aside>
+  <article class="doc">
+    <div class="crumb">第三届省赛 / <b>06</b> · 阅读约 11 分钟</div>
+    <h1 id="_1">第三届省赛 · 样题复现与压测</h1>
+<blockquote>
+<p>目标：在本地把你自己的「GameDay Server」跑起来，验证 <strong>5 并发 / 200 / 503 / MySQL 缓存 / EFS 日志</strong> 这套行为，再搬到 AWS 上。
+代码位置：<a href="https://github.com/taimagongjie/cloud-computing-mastery/tree/main/03-%E5%AE%9E%E6%88%98%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E7%AC%AC%E4%B8%89%E5%B1%8A%E7%9C%81%E8%B5%9B%E6%A0%B7%E9%A2%98"><code>03-实战实验室/第三届省赛样题/</code></a>
+说明：这是<strong>训练用的复刻</strong>，不是官方 Server；官方二进制赛场才给。</p>
+</blockquote>
+<hr />
+<h2 id="_2">一、为什么要先本地复现</h2>
+<p>官方样题给了三条技术细节，每一条都对应一个判分点：</p>
+<table>
+<thead>
+<tr>
+<th>官方描述</th>
+<th>背后的判分逻辑</th>
+<th>本地要验证什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server 最多处理 5 个并发，超过排队，积压过多返回 503</td>
+<td>单实例扛不住 → 必须 ASG 横向扩</td>
+<td>并发 5 时全 200；并发 50 时出现 503</td>
+</tr>
+<tr>
+<td>MySQL 存储重复请求，命中数据库可加分</td>
+<td>要做缓存/去重，不是只连库</td>
+<td>同一 id 第二次请求变快、命中</td>
+</tr>
+<tr>
+<td>可用 EFS 集中管理 log</td>
+<td>多实例日志要汇总</td>
+<td>两台「实例」写同一目录</td>
+</tr>
+</tbody>
+</table>
+<p><strong>先在本地把这三点跑通</strong>，上 AWS 后你只需要关心「网络通不通、服务起没起」，而不是「我的业务逻辑对不对」。</p>
+<hr />
+<h2 id="10">二、本地跑起来（10 分钟）</h2>
+<h3 id="21">2.1 前置</h3>
+<ul>
+<li>Docker Desktop（Windows）</li>
+<li>或者：Python 3.10+、MySQL 8.0（本机）</li>
+</ul>
+<h3 id="22">2.2 一条命令</h3>
+<pre><code class="language-bash">cd 03-实战实验室/第三届省赛样题
+docker compose up -d --build
+docker compose logs -f app
+</code></pre>
+<p>启动后：</p>
+<ul>
+<li>应用：<code>http://localhost:8080/</code></li>
+<li>健康检查：<code>http://localhost:8080/health</code></li>
+<li>MySQL：<code>localhost:3306</code>，库 <code>test</code>，表 <code>RdsKillsTest</code></li>
+<li>日志：<code>./logs/</code>（模拟 EFS）</li>
+</ul>
+<h3 id="23">2.3 验证三件事</h3>
+<p><strong>① 健康检查</strong></p>
+<pre><code class="language-bash">curl -i http://localhost:8080/health
+# HTTP/1.1 200 OK
+</code></pre>
+<p><strong>② 5 并发内全 200</strong></p>
+<pre><code class="language-bash">python loadtest.py --url http://localhost:8080/ --concurrency 5 --total 50
+# 期望：200 比例 100%，无 503
+</code></pre>
+<p><strong>③ 高并发出现 503（设计内行为）</strong></p>
+<pre><code class="language-bash">python loadtest.py --url http://localhost:8080/ --concurrency 50 --total 500
+# 期望：出现 503，且 200 仍占多数
+</code></pre>
+<p><strong>④ 缓存命中</strong></p>
+<pre><code class="language-bash">curl &quot;http://localhost:8080/?id=abc&quot;
+curl &quot;http://localhost:8080/?id=abc&quot;   # 第二次应更快，日志里 hit=1
+</code></pre>
+<hr />
+<h2 id="_3">三、代码结构</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+<th>对应比赛环节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server.py</code></td>
+<td>HTTP 服务：信号量限流、队列、503、MySQL 缓存、日志</td>
+<td>服务功能搭建</td>
+</tr>
+<tr>
+<td><code>config.yaml</code></td>
+<td>端口、并发、队列上限、DB、日志目录</td>
+<td>配置文件启动</td>
+</tr>
+<tr>
+<td><code>init.sql</code></td>
+<td>建库建表（含主键）</td>
+<td>附录 1</td>
+</tr>
+<tr>
+<td><code>docker-compose.yml</code></td>
+<td>本地 MySQL + App</td>
+<td>本地演练</td>
+</tr>
+<tr>
+<td><code>loadtest.py</code></td>
+<td>并发压测，统计 200/503/耗时</td>
+<td>验证弹性</td>
+</tr>
+<tr>
+<td><code>cloudserver.service</code></td>
+<td>systemd unit</td>
+<td>开机自启</td>
+</tr>
+<tr>
+<td><code>user-data.sh</code></td>
+<td>EC2 初始化：装依赖、挂 EFS、起服务</td>
+<td>启动模板</td>
+</tr>
+<tr>
+<td><code>vpc-create.sh</code></td>
+<td>AWS CLI 建 VPC/子网/路由/SG</td>
+<td>网络资源划分</td>
+</tr>
+<tr>
+<td><code>asg-policy.json</code></td>
+<td>目标追踪扩缩策略</td>
+<td>集群自动伸缩</td>
+</tr>
+<tr>
+<td><code>score-check.sh</code></td>
+<td>用 AWS CLI 自查架构分</td>
+<td>架构分自查</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="server">四、Server 的行为规范（读代码前先看）</h2>
+<h3 id="41">4.1 并发模型</h3>
+<pre><code class="language-python">SEM = threading.BoundedSemaphore(max_concurrent)   # 默认 5
+</code></pre>
+<ul>
+<li>每个请求先尝试 <code>acquire(blocking=False)</code>。</li>
+<li>拿到 → 处理，返回 200。</li>
+<li>拿不到 → 进队列（计数 +1），再 <code>acquire(timeout=queue_wait)</code>。</li>
+<li>队列超过 <code>queue_limit</code> → 直接 503。</li>
+</ul>
+<p><strong>关键参数</strong>（<code>config.yaml</code>）：</p>
+<pre><code class="language-yaml">server:
+  port: 8080
+  max_concurrent: 5      # 官方：最多 5 个
+  queue_limit: 20        # 积压超过就 503
+  queue_wait_seconds: 2  # 排队最多等 2 秒
+</code></pre>
+<h3 id="42">4.2 缓存逻辑</h3>
+<pre><code>请求 /?id=abc
+  → SELECT value FROM RdsKillsTest WHERE id='abc'
+      ├─ 命中 → 直接返回（快，日志 hit=1）
+      └─ 未命中 → 计算 value → INSERT ... ON DUPLICATE KEY UPDATE → 返回（慢，hit=0）
+</code></pre>
+<p><strong>为什么要主键</strong>：没有主键，<code>ON DUPLICATE KEY UPDATE</code> 永远走插入，缓存不生效。</p>
+<h3 id="43">4.3 日志</h3>
+<ul>
+<li>路径：<code>log_dir</code>（本地 <code>./logs</code>，AWS <code>/mnt/efs/logs</code>）</li>
+<li>每行：<code>时间 级别 请求ID 状态码 耗时 是否命中</code></li>
+<li>目的：多实例写同一目录，<code>tail -f</code> 能看全量。</li>
+</ul>
+<hr />
+<h2 id="aws">五、搬到 AWS（按顺序）</h2>
+<h3 id="51">5.1 网络</h3>
+<pre><code class="language-bash">export AWS_REGION=us-east-1
+bash vpc-create.sh
+# 输出：VPC ID、4 个子网 ID、2 个 SG ID、ALB 用的子网
+</code></pre>
+<p>脚本会建：</p>
+<ul>
+<li>VPC <code>10.0.0.0/16</code></li>
+<li>公有 <code>10.0.1.0/24</code>、<code>10.0.2.0/24</code></li>
+<li>私有 <code>10.0.11.0/24</code>、<code>10.0.12.0/24</code></li>
+<li>IGW + NAT + 路由表</li>
+<li><code>sg-alb</code> / <code>sg-web</code> / <code>sg-db</code> / <code>sg-efs</code></li>
+</ul>
+<h3 id="52">5.2 数据库</h3>
+<ul>
+<li>RDS MySQL 8.0，私有子网组（两个私有子网），<code>sg-db</code></li>
+<li>执行 <code>init.sql</code></li>
+<li>记下终端节点</li>
+</ul>
+<h3 id="53">5.3 应用</h3>
+<ul>
+<li>把 <code>server.py</code> + <code>config.yaml</code> + <code>requirements.txt</code> 传到 EC2 <code>/opt/app</code></li>
+<li>改 <code>config.yaml</code> 里的 <code>db.host</code></li>
+<li><code>systemctl enable --now cloudserver</code></li>
+</ul>
+<h3 id="54">5.4 负载与弹性</h3>
+<ul>
+<li>目标组 <code>tg-web</code>：HTTP 8080，健康检查 <code>/health</code></li>
+<li>ALB 跨两个公有子网</li>
+<li>启动模板：<code>user-data.sh</code>（改 EFS ID、RDS 地址）</li>
+<li>ASG：两个私有子网，min 2 / max 6</li>
+<li>策略：<code>asg-policy.json</code>（CPU 50% 目标追踪）</li>
+</ul>
+<h3 id="55">5.5 压测</h3>
+<pre><code class="language-bash">python loadtest.py --url http://&lt;alb-dns&gt;/ --concurrency 50 --total 2000
+</code></pre>
+<p>观察：</p>
+<pre><code class="language-bash">aws autoscaling describe-auto-scaling-groups \
+  --auto-scaling-group-names asg-web \
+  --query 'AutoScalingGroups[0].Instances[].[InstanceId,AvailabilityZone,LifecycleState]' \
+  --output table
+</code></pre>
+<p>期望：实例数从 2 涨到 4–6，且分布在两个 AZ。</p>
+<hr />
+<h2 id="score-checksh">六、评分探针模拟：<code>score-check.sh</code></h2>
+<p>这个脚本用 AWS CLI 把 <a href="04.html"><code>65_…架构分40分自查表.md</code></a> 里的可机检项跑一遍，输出「通过/未通过」。</p>
+<pre><code class="language-bash">bash score-check.sh
+</code></pre>
+<p>输出示例：</p>
+<pre><code>[A1] VPC 子网跨 AZ ............ PASS (2/2)
+[A2] 公有/私有子网分离 ........ PASS (2/2)
+[A3] 私有子网路由指向 NAT ..... FAIL (0/2)
+...
+总分：34 / 40
+</code></pre>
+<p><strong>用途</strong>：</p>
+<ul>
+<li>每周日跑一次，看分数曲线。</li>
+<li>赛前最后 25 分钟，按 FAIL 项补。</li>
+</ul>
+<blockquote>
+<p>注意：脚本只覆盖「能用 API 查到的项」；Tag、命名、架构图这些要靠人看。</p>
+</blockquote>
+<hr />
+<h2 id="_4">七、常见问题</h2>
+<p><strong>Q1：本地压测没出现 503？</strong>
+A：<code>max_concurrent</code> 调小到 2，或 <code>queue_limit</code> 调到 5；也确认压测并发 &gt; 5。</p>
+<p><strong>Q2：缓存一直不命中？</strong>
+A：看表有没有主键；看 <code>config.yaml</code> 的 <code>db</code> 配置；看日志里 <code>hit=0/1</code>。</p>
+<p><strong>Q3：EFS 挂载失败？</strong>
+A：<code>sg-efs</code> 放行 2049；挂载目标覆盖两个私有子网；用 <code>fs-xxxx.efs.&lt;region&gt;.amazonaws.com:/</code>。</p>
+<p><strong>Q4：ASG 扩了但目标组还是 2 台？</strong>
+A：新实例没进目标组——ASG 要勾「附加到现有负载均衡器」，或手动注册。</p>
+<p><strong>Q5：官方 Server 和我复刻的不一样？</strong>
+A：正常。复刻的目的是<strong>理解行为</strong>（限流、队列、缓存、日志），不是字节级还原。赛场按题目给的二进制和配置来。</p>
+<hr />
+<h2 id="_5">八、训练任务清单</h2>
+<ul>
+<li class="task"><span class="cb"></span>本地 <code>docker compose up</code> 跑通</li>
+<li class="task"><span class="cb"></span>5 并发 100% 200</li>
+<li class="task"><span class="cb"></span>50 并发出现 503，且服务不崩</li>
+<li class="task"><span class="cb"></span>同一 id 第二次请求命中缓存</li>
+<li class="task"><span class="cb"></span>两台「实例」（两个容器）写同一日志目录</li>
+<li class="task"><span class="cb"></span>AWS 上 <code>vpc-create.sh</code> 跑通</li>
+<li class="task"><span class="cb"></span>ALB 返回 200</li>
+<li class="task"><span class="cb"></span>ASG 压测扩容</li>
+<li class="task"><span class="cb"></span><code>score-check.sh</code> ≥ 34 分</li>
+<li class="task"><span class="cb"></span>6 小时内从零到「ALB 200 + ASG 双 AZ + RDS 可连 + EFS 有日志」</li>
+</ul>
+    <div class="pager"><a href="05.html"><small>← 上一篇</small>故障排除演练库</a></div>
+  </article>
+</main>
+<footer>
+  <a href="./">← 返回备赛站首页</a> ·
+  <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">仓库源码</a> ·
+  依据《第三届山东省职业技能大赛 云计算项目技术工作文件》(2026-12)
+  <script src="assets/site.js"></script>
+</footer>
+</body></html>

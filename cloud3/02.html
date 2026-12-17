@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>零基础 12 周计划 · 第三届省赛备赛站</title>
+<meta name="description" content="每周任务 · 验收标准 · 30 天压缩版">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<div class="progress" id="prog"></div>
+<header class="topbar">
+  <a class="brand" href="./">☁️ 第三届省赛 <span>· 备赛站</span></a>
+  <nav class="topnav"><a href="01.html">01 技术文件解读</a><a href="02.html">02 零基础 12 周计划</a><a href="03.html">03 6 小时作战手册</a><a href="04.html">04 架构分 40 分自查</a><a href="05.html">05 故障排除演练库</a><a href="06.html">06 样题复现与压测</a><a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<main class="layout">
+  <aside class="toc"><b>本页目录</b><ul><li class="lvl2"><a href="#_1">怎么用这份计划</a></li><li class="lvl2"><a href="#0-30-12">第 0 周 · 摸底自测（30 分钟，不计入 12 周）</a></li><li class="lvl2"><a href="#12_1">阶段一 · 地基（第 1–2 周）</a></li><li class="lvl3"><a href="#1-linux">第 1 周 · Linux 生存包</a></li><li class="lvl3"><a href="#2-ssh">第 2 周 · 网络与 SSH</a></li><li class="lvl2"><a href="#aws-34">阶段二 · AWS 核心（第 3–4 周）</a></li><li class="lvl3"><a href="#3-iamvpcec2">第 3 周 · 账号、IAM、VPC、EC2</a></li><li class="lvl3"><a href="#4-s3clicloudwatch">第 4 周 · S3、CLI、CloudWatch</a></li><li class="lvl2"><a href="#56">阶段三 · 高可用四件套（第 5–6 周）</a></li><li class="lvl3"><a href="#5-elb">第 5 周 · ELB + 目标组</a></li><li class="lvl3"><a href="#6-asg">第 6 周 · ASG + 启动模板</a></li><li class="lvl3"><a href="#7-rds">第 7 周 · RDS</a></li><li class="lvl3"><a href="#8-efs">第 8 周 · EFS + 监控 + 第一次全真模拟</a></li><li class="lvl2"><a href="#910">阶段四 · 故障排除（第 9–10 周）</a></li><li class="lvl3"><a href="#9-20">第 9 周 · 20 个故障场景</a></li><li class="lvl3"><a href="#10">第 10 周 · 盲排 + 速度</a></li><li class="lvl2"><a href="#1112">阶段五 · 冲刺（第 11–12 周）</a></li><li class="lvl3"><a href="#11">第 11 周 · 补弱 + 提速</a></li><li class="lvl3"><a href="#12-7">第 12 周 · 赛前 7 天</a></li><li class="lvl2"><a href="#30-6">30 天压缩版（每天 6 小时）</a></li><li class="lvl2"><a href="#3">每日 3 小时怎么切</a></li><li class="lvl2"><a href="#_2">学习资源（仓库内优先）</a></li><li class="lvl2"><a href="#_3">每周打卡表（打印出来贴墙上）</a></li></ul></aside>
+  <article class="doc">
+    <div class="crumb">第三届省赛 / <b>02</b> · 阅读约 18 分钟</div>
+    <h1 id="12">第三届省赛 · 零基础 12 周训练计划</h1>
+<blockquote>
+<p>目标：从「没碰过 AWS」到「6 小时独立交出一个双 AZ 高可用架构」。
+节奏：工作日每天 3 小时，周末每天 6 小时，合计约 <strong>25 小时/周</strong>，12 周约 300 小时。
+适用：第三届山东省职业技能大赛云计算项目（单人赛，6 小时 GameDay）。
+前置阅读：<a href="01.html"><code>62_第三届省赛·AWS-GameDay技术文件深度解读.md</code></a></p>
+</blockquote>
+<hr />
+<h2 id="_1">怎么用这份计划</h2>
+<ol>
+<li><strong>先做一次摸底</strong>（30 分钟）：把下面的「第 0 周自测」做了，记录分数。12 周后再做一次。</li>
+<li><strong>每周只追三个东西</strong>：一个核心服务、一个架构模式、一个故障场景。贪多必崩。</li>
+<li><strong>每周日晚上 30 分钟复盘</strong>：用 <a href="04.html"><code>65_第三届省赛·架构分40分自查表.md</code></a> 打分，把没打勾的项写进下周。</li>
+<li><strong>每 4 周做一次 6 小时全真模拟</strong>，严格按 8:30–14:30，午餐计入。</li>
+</ol>
+<blockquote>
+<p>如果你只有 30 天：直接跳到文末「30 天压缩版」。</p>
+</blockquote>
+<hr />
+<h2 id="0-30-12">第 0 周 · 摸底自测（30 分钟，不计入 12 周）</h2>
+<p>不查资料，凭直觉回答，每题 1 分：</p>
+<ul>
+<li class="task"><span class="cb"></span>能说出 Region / AZ / VPC / 子网 / 路由表 / 安全组 的区别</li>
+<li class="task"><span class="cb"></span>能手算 <code>10.0.0.0/16</code> 切成 4 个 <code>/24</code>，说出每个的首尾可用 IP</li>
+<li class="task"><span class="cb"></span>能在 Linux 里用 10 条命令完成：看端口、看进程、看日志、改权限、启服务</li>
+<li class="task"><span class="cb"></span>知道 SSH 用 <code>.pem</code> 登录 AWS EC2 的完整命令</li>
+<li class="task"><span class="cb"></span>知道安全组和网络 ACL 的区别</li>
+<li class="task"><span class="cb"></span>知道 ALB 和 NLB 的区别</li>
+<li class="task"><span class="cb"></span>知道 ASG 的「启动模板 / 最小最大容量 / 扩缩策略」分别是什么</li>
+<li class="task"><span class="cb"></span>知道 RDS 的「子网组 / 参数组 / 多 AZ」分别是什么</li>
+<li class="task"><span class="cb"></span>知道 EFS 挂载需要放行哪个端口</li>
+<li class="task"><span class="cb"></span>知道 IAM 角色和 IAM 用户的区别</li>
+</ul>
+<p><strong>0–3 分</strong>：标准零基础，按 12 周走。
+<strong>4–7 分</strong>：有基础，可压缩到 8 周（跳过第 1–2 周的一半）。
+<strong>8–10 分</strong>：直接做第 8 周的全真模拟，用模拟结果倒推补强。</p>
+<hr />
+<h2 id="12_1">阶段一 · 地基（第 1–2 周）</h2>
+<blockquote>
+<p>这两周不碰 AWS 控制台，只在 Linux + 网络里泡着。地基不牢，后面全是玄学。</p>
+</blockquote>
+<h3 id="1-linux">第 1 周 · Linux 生存包</h3>
+<p><strong>目标</strong>：不查手册，敲出 30 条命令。</p>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>内容</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>文件与目录：<code>pwd ls cd mkdir -p cp mv rm</code></td>
+<td>能在 1 分钟内建出 <code>~/lab/{a,b,c}</code> 并删掉 b</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>查看与编辑：<code>cat less head tail grep vim</code></td>
+<td>用 <code>grep</code> 从 1000 行日志里捞出 ERROR</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>权限：<code>chmod chown umask</code>、<code>rwx</code> 含义</td>
+<td>把一个文件改成 644、目录 755，并解释为什么</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>进程与端口：<code>ps top ss -lntp kill -9</code></td>
+<td>能查出谁占了 80 端口并杀掉</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>服务：<code>systemctl start/stop/enable/status</code>、<code>journalctl -u</code></td>
+<td>写一个 systemd unit 让脚本开机自启</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>网络：<code>ip a route ping curl dig ss</code></td>
+<td>能判断「是 DNS 问题还是端口不通」</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>综合：装一个 Nginx，改端口，开机自启，用 curl 验证</td>
+<td>浏览器能访问，<code>systemctl status</code> 是 active</td>
+</tr>
+</tbody>
+</table>
+<p><strong>产出</strong>：一份自己的「30 条命令速查」（手写，因为赛场不能带 U 盘）。</p>
+<h3 id="2-ssh">第 2 周 · 网络与 SSH</h3>
+<p><strong>目标</strong>：能在纸上画出「一个请求从公网到 EC2 的完整路径」。</p>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>内容</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>CIDR 与子网划分</td>
+<td>手算 <code>10.0.0.0/16</code> → 4 个 <code>/24</code>，写出每个的可用 IP 范围</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>公有/私有 IP、NAT 原理</td>
+<td>说清「为什么私有子网要 NAT 才能出网」</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>路由表：最长前缀匹配</td>
+<td>给定 3 条路由，判断一个包走哪条</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>DNS：A / CNAME / TTL、<code>dig</code></td>
+<td>用 <code>dig</code> 查一个域名，说出解析链路</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>SSH：密钥对、<code>ssh -i</code>、<code>ssh-add</code>、端口转发</td>
+<td>用 <code>.pem</code> 登录一台 Linux（本地虚机即可）</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>安全组 vs 网络 ACL</td>
+<td>画表对比：状态化、允许/拒绝、作用对象</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>综合：本地两台虚机组内网，一台做 NAT</td>
+<td>A 能 ping 通 B，B 不能主动访问外网</td>
+</tr>
+</tbody>
+</table>
+<p><strong>产出</strong>：一张手绘的「VPC 数据流图」——这是后面所有架构题的底稿。</p>
+<hr />
+<h2 id="aws-34">阶段二 · AWS 核心（第 3–4 周）</h2>
+<blockquote>
+<p>从这里开始进控制台。<strong>每个服务都按「控制台做一遍 → CLI 做一遍 → 说出原理」三步走。</strong></p>
+</blockquote>
+<h3 id="3-iamvpcec2">第 3 周 · 账号、IAM、VPC、EC2</h3>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>内容</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>账号与区域：Region / AZ、根账号保护、MFA</td>
+<td>开启 MFA，建一个管理员子用户</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>IAM：用户 / 组 / 角色 / 策略 JSON</td>
+<td>建一个「只能读 S3」的用户，验证「读得到、建不了」</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>VPC：建 <code>10.0.0.0/16</code>，2 公有 + 2 私有子网（跨 2 AZ）</td>
+<td>控制台完成，截图</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>路由：IGW、NAT GW、路由表关联</td>
+<td>公有子网能出网，私有子网经 NAT 出网</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>安全组：ALB-SG / Web-SG / DB-SG 三层</td>
+<td>三层只放行必要端口，画出依赖关系</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>EC2：启动实例、密钥对、用户数据、弹性 IP</td>
+<td>用 user-data 自动装好 Nginx</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>综合：私有子网起一台 EC2，经跳板机 SSH 上去</td>
+<td>能登录，能 <code>curl</code> 外网</td>
+</tr>
+</tbody>
+</table>
+<p><strong>产出</strong>：一个可复用的「VPC 搭建清单」（子网 CIDR、AZ、路由、SG 规则）。</p>
+<h3 id="4-s3clicloudwatch">第 4 周 · S3、CLI、CloudWatch</h3>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>内容</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>S3：桶、对象、权限、静态网站托管</td>
+<td>传一个 <code>index.html</code>，开静态托管能访问</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>S3 安全：Block Public Access、桶策略、预签名 URL</td>
+<td>说清「什么情况下才该公开」</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>AWS CLI v2：安装、<code>configure</code>、<code>--query</code>、<code>--output</code></td>
+<td><code>aws sts get-caller-identity</code> 通</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>CLI 管 EC2：<code>describe-instances</code>、<code>start/stop</code>、过滤器</td>
+<td>用一条命令列出所有 running 实例的 ID</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>CloudWatch：指标、日志组、告警</td>
+<td>给 CPU 建一个 &gt;70% 告警</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>成本：预算告警、免费额度、按需 vs Spot</td>
+<td>建一个 1 美元预算告警</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>综合：用 CLI 把「建 VPC + 起 EC2 + 建告警」写成脚本</td>
+<td>一条命令跑完，可重复执行</td>
+</tr>
+</tbody>
+</table>
+<p><strong>产出</strong>：<code>vpc-create.sh</code>（仓库里 <a href="https://github.com/taimagongjie/cloud-computing-mastery/blob/main/03-%E5%AE%9E%E6%88%98%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E7%AC%AC%E4%B8%89%E5%B1%8A%E7%9C%81%E8%B5%9B%E6%A0%B7%E9%A2%98/vpc-create.sh"><code>03-实战实验室/第三届省赛样题/vpc-create.sh</code></a> 有参考实现）。</p>
+<hr />
+<h2 id="56">阶段三 · 高可用四件套（第 5–6 周）</h2>
+<blockquote>
+<p>这四周是<strong>拿分主战场</strong>：ELB、ASG、RDS、EFS。架构分 40 分里至少 20 分在这。</p>
+</blockquote>
+<h3 id="5-elb">第 5 周 · ELB + 目标组</h3>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>内容</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>ALB vs NLB vs CLB：七层 vs 四层</td>
+<td>说清「什么时候必须用 NLB」</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>建 ALB：跨 2 公有子网、安全组、监听 80</td>
+<td>浏览器能访问后端</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>目标组：注册实例、健康检查路径/阈值/超时</td>
+<td>故意把路径写错，观察 unhealthy</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>健康检查排障：SG、路径、端口、返回码</td>
+<td>5 分钟内定位「为什么全红」</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>多目标组 + 路径路由（<code>/api/*</code>）</td>
+<td>两条路径打到不同后端</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>粘性会话、跨 AZ 负载均衡</td>
+<td>说清「什么时候需要粘性」</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>综合：ALB + 2 台 EC2（双 AZ），压测 5 分钟</td>
+<td>两台都有流量，无 5XX</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-asg">第 6 周 · ASG + 启动模板</h3>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>内容</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>启动模板：AMI、实例类型、SG、user-data、IAM 角色</td>
+<td>用模板起一台，服务自动就绪</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>ASG：min/max/desired、双 AZ 子网</td>
+<td>起 2 台，分布在不同 AZ</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>扩缩策略：目标追踪（CPU 50%）、步进、计划</td>
+<td>压测时自动扩到 4 台</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>冷却时间、健康检查类型（EC2 vs ELB）</td>
+<td>说清「为什么健康检查要选 ELB」</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>生命周期钩子、终止保护</td>
+<td>扩容时新实例先初始化再进目标组</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>压测：<code>hey</code> / <code>ab</code> / 自写脚本</td>
+<td>观察 <code>GroupDesiredCapacity</code> 变化</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>综合：ALB + ASG + 压测，服务不中断</td>
+<td>扩容期间 5XX &lt; 1%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键理解</strong>：ASG 不是「多开几台」，而是「<strong>按指标自动保持容量</strong>」。目标追踪策略是首选，因为它自带「扩也扩、缩也缩」。</p>
+<h3 id="7-rds">第 7 周 · RDS</h3>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>内容</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>RDS 概念：实例、子网组、参数组、安全组</td>
+<td>建一个 MySQL 8.0 免费层实例</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>初始化：<code>test</code> 库、<code>RdsKillsTest</code> 表</td>
+<td>用 MySQL 客户端连上并建表</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>多 AZ：主备切换原理</td>
+<td>开启多 AZ，模拟故障转移</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>备份与恢复：自动备份、快照、时间点恢复</td>
+<td>删表后用快照恢复</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>连接排障：SG、子网组、DNS、SSL</td>
+<td>5 分钟内定位「为什么连不上」</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>性能：索引、慢查询、连接池</td>
+<td>给 <code>id</code> 加主键，对比查询耗时</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>综合：EC2 上的应用连 RDS，压测下无连接泄漏</td>
+<td>100 并发下错误率 &lt; 1%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="8-efs">第 8 周 · EFS + 监控 + 第一次全真模拟</h3>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>内容</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>EFS：创建、挂载目标、安全组 2049</td>
+<td>两台 EC2 挂同一个 EFS，互相能看到文件</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>挂载：<code>mount -t nfs4</code>、<code>/etc/fstab</code>、权限</td>
+<td>重启后自动挂载</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>日志集中：应用写 EFS，<code>tail -f</code> 看两台</td>
+<td>两台日志出现在同一目录</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>CloudWatch：自定义指标、日志洞察</td>
+<td>能查出「过去 1 小时 5XX 次数」</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>告警联动：SNS → 邮件</td>
+<td>告警能发出来</td>
+</tr>
+<tr>
+<td>D6</td>
+<td><strong>全真模拟 1</strong>：8:30–14:30，按样题做一遍</td>
+<td>记录每个阶段实际耗时</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>复盘：对照 40 分自查表逐项打分</td>
+<td>列出 5 个最大失分点</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="910">阶段四 · 故障排除（第 9–10 周）</h2>
+<blockquote>
+<p>官方样题明确写「识别并修复预设的系统异常」。这部分是<strong>面板分的分水岭</strong>。</p>
+</blockquote>
+<h3 id="9-20">第 9 周 · 20 个故障场景</h3>
+<p>按 <a href="05.html"><code>66_第三届省赛·故障排除演练库.md</code></a> 一个一个练，每个场景：</p>
+<ol>
+<li>先看现象（30 秒）</li>
+<li>说出 3 个可能原因（1 分钟）</li>
+<li>用命令验证（3 分钟）</li>
+<li>修复并验证（2 分钟）</li>
+</ol>
+<p><strong>每天 3 个场景，7 天练完 20 个。</strong></p>
+<h3 id="10">第 10 周 · 盲排 + 速度</h3>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1–D3</td>
+<td>让别人（或脚本）随机注入故障，你盲排，计时</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>把 20 个场景的「定位命令」压缩成一页纸</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>练「一边排障一边不影响评分」：改配置前先备份</td>
+</tr>
+<tr>
+<td>D6</td>
+<td><strong>全真模拟 2</strong>：加入 3 个人为故障</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>复盘：排障平均耗时从多少降到多少</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1112">阶段五 · 冲刺（第 11–12 周）</h2>
+<h3 id="11">第 11 周 · 补弱 + 提速</h3>
+<ul>
+<li>把前 10 周所有「没打勾」的自查项列出来，只补这些。</li>
+<li>练「CLI 脚本化」：把重复动作写成脚本（建 SG、查健康状态、打 Tag）。</li>
+<li>练「5 分钟画架构图」：看到题就能画出 VPC/ALB/ASG/RDS/EFS 的相对位置。</li>
+<li>练「时间盒」：每 50 分钟抬头看一次表，检查进度。</li>
+</ul>
+<h3 id="12-7">第 12 周 · 赛前 7 天</h3>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-7</td>
+<td>全真模拟 3（最后一次），严格计时</td>
+</tr>
+<tr>
+<td>D-6</td>
+<td>复盘模拟 3，只修「必拿分」的漏洞</td>
+</tr>
+<tr>
+<td>D-5</td>
+<td>把 40 分自查表背下来，能默写</td>
+</tr>
+<tr>
+<td>D-4</td>
+<td>把 20 个故障场景的定位命令背下来</td>
+</tr>
+<tr>
+<td>D-3</td>
+<td>轻量练习：控制台点一遍 VPC/EC2/ALB/ASG/RDS/EFS，找手感</td>
+</tr>
+<tr>
+<td>D-2</td>
+<td>休息。看一遍作战手册，早睡</td>
+</tr>
+<tr>
+<td>D-1</td>
+<td>报到、看场地、检查设备；晚上只看 <a href="03.html"><code>64_第三届省赛·6小时作战手册.md</code></a></td>
+</tr>
+<tr>
+<td>比赛日</td>
+<td>7:40 到场，8:00 检录</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="30-6">30 天压缩版（每天 6 小时）</h2>
+<p>适合「报名了但只剩一个月」的人。原则：<strong>只学能拿分的，放弃一切加分项</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>内容</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1–D2</td>
+<td>Linux 30 命令 + 端口/进程/日志</td>
+<td>不查手册敲出来</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>CIDR + 路由 + 安全组</td>
+<td>手算子网，画数据流</td>
+</tr>
+<tr>
+<td>D4–D5</td>
+<td>VPC 双 AZ + 公有/私有子网 + NAT</td>
+<td>控制台搭通</td>
+</tr>
+<tr>
+<td>D6–D7</td>
+<td>EC2 + user-data + systemd + SSH</td>
+<td>服务自启</td>
+</tr>
+<tr>
+<td>D8–D9</td>
+<td>ALB + 目标组 + 健康检查</td>
+<td>返回 200</td>
+</tr>
+<tr>
+<td>D10–D11</td>
+<td>启动模板 + ASG + 目标追踪</td>
+<td>压测自动扩容</td>
+</tr>
+<tr>
+<td>D12–D13</td>
+<td>RDS + 初始化 + 连接排障</td>
+<td>应用连上</td>
+</tr>
+<tr>
+<td>D14</td>
+<td>EFS + 日志</td>
+<td>两台共享日志</td>
+</tr>
+<tr>
+<td>D15</td>
+<td>CloudWatch 告警</td>
+<td>告警能触发</td>
+</tr>
+<tr>
+<td>D16</td>
+<td>全真模拟 1</td>
+<td>记录耗时</td>
+</tr>
+<tr>
+<td>D17</td>
+<td>复盘 + 补弱</td>
+<td>列出 5 个洞</td>
+</tr>
+<tr>
+<td>D18–D22</td>
+<td>20 个故障场景（每天 4 个）</td>
+<td>5 分钟内定位</td>
+</tr>
+<tr>
+<td>D23</td>
+<td>架构分补分专项（Tag/命名/加密/备份）</td>
+<td>40 分表打勾 30+</td>
+</tr>
+<tr>
+<td>D24</td>
+<td>全真模拟 2</td>
+<td>比第一次快 30 分钟</td>
+</tr>
+<tr>
+<td>D25</td>
+<td>复盘 + 只修必拿分</td>
+<td>—</td>
+</tr>
+<tr>
+<td>D26</td>
+<td>CLI 脚本化 + 提速</td>
+<td>常用命令不查</td>
+</tr>
+<tr>
+<td>D27</td>
+<td>全真模拟 3</td>
+<td>稳定在 5.5 小时内完成</td>
+</tr>
+<tr>
+<td>D28</td>
+<td>背 40 分表和故障命令</td>
+<td>默写</td>
+</tr>
+<tr>
+<td>D29</td>
+<td>休息 + 看作战手册</td>
+<td>—</td>
+</tr>
+<tr>
+<td>D30</td>
+<td>比赛</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3">每日 3 小时怎么切</h2>
+<table>
+<thead>
+<tr>
+<th>时段</th>
+<th>时长</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>热身</td>
+<td>15 min</td>
+<td>复习昨天的一条命令 / 一个概念</td>
+</tr>
+<tr>
+<td>主线</td>
+<td>90 min</td>
+<td>当天的新内容（控制台 + CLI）</td>
+</tr>
+<tr>
+<td>动手</td>
+<td>45 min</td>
+<td>不看教程，自己搭一遍</td>
+</tr>
+<tr>
+<td>复盘</td>
+<td>30 min</td>
+<td>写「今天学会了什么、卡在哪、明天补什么」</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不要</strong>：看视频 2 小时、动手 10 分钟。<strong>要</strong>：看 20 分钟、动手 100 分钟、讲给自己听 20 分钟。</p>
+<hr />
+<h2 id="_2">学习资源（仓库内优先）</h2>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>去哪看</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS 免费资源与练习路径</td>
+<td><a href="https://github.com/taimagongjie/cloud-computing-mastery/blob/main/05-%E9%A2%98%E5%BA%93%E4%B8%8E%E6%A8%A1%E6%8B%9F%E8%80%83/%E5%85%AC%E5%BC%80%E8%B5%9B%E9%A2%98%E5%BD%92%E6%A1%A3/AWS%E5%85%8D%E8%B4%B9%E8%B5%84%E6%BA%90%E4%B8%8E%E7%BB%83%E4%B9%A0%E8%B7%AF%E5%BE%84.md"><code>05-题库与模拟考/公开赛题归档/AWS免费资源与练习路径.md</code></a></td>
+</tr>
+<tr>
+<td>零基础第一周</td>
+<td><a href="https://github.com/taimagongjie/cloud-computing-mastery/blob/main/05-%E9%A2%98%E5%BA%93%E4%B8%8E%E6%A8%A1%E6%8B%9F%E8%80%83/%E5%85%AC%E5%BC%80%E8%B5%9B%E9%A2%98%E5%BD%92%E6%A1%A3/%E9%9B%B6%E5%9F%BA%E7%A1%80%E7%AC%AC%E4%B8%80%E5%91%A8%E6%89%8B%E6%8A%8A%E6%89%8B.md"><code>05-题库与模拟考/公开赛题归档/零基础第一周手把手.md</code></a></td>
+</tr>
+<tr>
+<td>省赛模块拆解</td>
+<td><a href="https://github.com/taimagongjie/cloud-computing-mastery/blob/main/02-%E5%85%A8%E9%A2%86%E5%9F%9F%E8%AF%BE%E7%A8%8B/09-%E7%AB%9E%E8%B5%9B%E4%B8%93%E9%A2%98/57_%E7%9C%81%E8%B5%9B%E6%A8%A1%E5%9D%97%E9%80%90%E9%A1%B9%E6%94%BB%E5%85%B3%E6%89%8B%E5%86%8C.md"><code>57_省赛模块逐项攻关手册.md</code></a>（注意：那条是教育口 OpenStack 线，只借鉴方法）</td>
+</tr>
+<tr>
+<td>考场速查</td>
+<td><a href="https://github.com/taimagongjie/cloud-computing-mastery/blob/main/02-%E5%85%A8%E9%A2%86%E5%9F%9F%E8%AF%BE%E7%A8%8B/09-%E7%AB%9E%E8%B5%9B%E4%B8%93%E9%A2%98/%E8%80%83%E5%9C%BA%E9%80%9F%E6%9F%A5%E5%8D%A1.md"><code>考场速查卡.md</code></a></td>
+</tr>
+<tr>
+<td>本地实验</td>
+<td><a href="https://github.com/taimagongjie/cloud-computing-mastery/tree/main/03-%E5%AE%9E%E6%88%98%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E7%AC%AC%E4%B8%89%E5%B1%8A%E7%9C%81%E8%B5%9B%E6%A0%B7%E9%A2%98"><code>03-实战实验室/第三届省赛样题/</code></a></td>
+</tr>
+<tr>
+<td>AWS 官方文档</td>
+<td>赛场外随便看；赛场内不能联网查资料时靠记忆</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_3">每周打卡表（打印出来贴墙上）</h2>
+<table>
+<thead>
+<tr>
+<th>周</th>
+<th>主题</th>
+<th>完成</th>
+<th>自评（1–5）</th>
+<th>最大卡点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Linux 生存包</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>网络与 SSH</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>IAM / VPC / EC2</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>S3 / CLI / CloudWatch</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>ELB</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>ASG</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>RDS</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>EFS + 模拟 1</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>20 个故障</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>盲排 + 模拟 2</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>补弱 + 提速</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>赛前 7 天</td>
+<td>☐</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p>最后一句：<strong>这份计划的价值不在「读完」，在「每周日打分」</strong>。没有验收的训练，只是把教程看了一遍。</p>
+</blockquote>
+    <div class="pager"><a href="01.html"><small>← 上一篇</small>技术文件解读</a><a class="next" href="03.html"><small>下一篇 →</small>6 小时作战手册</a></div>
+  </article>
+</main>
+<footer>
+  <a href="./">← 返回备赛站首页</a> ·
+  <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">仓库源码</a> ·
+  依据《第三届山东省职业技能大赛 云计算项目技术工作文件》(2026-12)
+  <script src="assets/site.js"></script>
+</footer>
+</body></html>

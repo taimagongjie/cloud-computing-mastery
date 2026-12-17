@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>架构分 40 分自查 · 第三届省赛备赛站</title>
+<meta name="description" content="逐项拆解 · 裁判视角 · 勾选版">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<div class="progress" id="prog"></div>
+<header class="topbar">
+  <a class="brand" href="./">☁️ 第三届省赛 <span>· 备赛站</span></a>
+  <nav class="topnav"><a href="01.html">01 技术文件解读</a><a href="02.html">02 零基础 12 周计划</a><a href="03.html">03 6 小时作战手册</a><a href="04.html">04 架构分 40 分自查</a><a href="05.html">05 故障排除演练库</a><a href="06.html">06 样题复现与压测</a><a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<main class="layout">
+  <aside class="toc"><b>本页目录</b><ul><li class="lvl2"><a href="#_1">一、先理解裁判怎么打分</a></li><li class="lvl2"><a href="#40_1">二、40 分拆解（训练版）</a></li><li class="lvl3"><a href="#a-9">A. 网络与隔离（9 分）</a></li><li class="lvl3"><a href="#b-7">B. 计算（7 分）</a></li><li class="lvl3"><a href="#c-9">C. 弹性与负载均衡（9 分）</a></li><li class="lvl3"><a href="#d-7">D. 数据与存储（7 分）</a></li><li class="lvl3"><a href="#e-4">E. 安全与身份（4 分）</a></li><li class="lvl3"><a href="#f-2">F. 可观测与运维（2 分）</a></li><li class="lvl3"><a href="#g-2">G. 架构表达（2 分）</a></li><li class="lvl2"><a href="#_2">三、可打印勾选版（赛前每天默写）</a></li><li class="lvl2"><a href="#3">四、裁判视角：3 分钟能看完什么</a></li><li class="lvl2"><a href="#_3">五、自评记录表</a></li><li class="lvl2"><a href="#5">六、最容易丢的 5 分（血泪榜）</a></li></ul></aside>
+  <article class="doc">
+    <div class="crumb">第三届省赛 / <b>04</b> · 阅读约 13 分钟</div>
+    <h1 id="40">第三届省赛 · 架构分 40 分自查表</h1>
+<blockquote>
+<p>依据：技术工作文件 表 2-4「架构评分表样例」+ 表 2-3「权重分值说明」。
+<strong>重要说明</strong>：官方只公布了 5 条样例（VPC 双 AZ 2 分、EC2 标签 1 分、ELB 2 分、ASG 双 AZ 2 分、RDS 2 分），<strong>完整的 40 分评分表赛前密封</strong>。下面这张表是按「样例 + 世赛通行架构标准」复原的<strong>训练用自查表</strong>，不是官方评分表；赛场以裁判手里的表为准。
+用法：每周日给自己打一次分；赛前 7 天每天默写一遍。</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、先理解裁判怎么打分</h2>
+<p>文件原文：</p>
+<ul>
+<li>权重只有两档：<strong>0 分</strong>（未做尝试 / 低于行业标准）、<strong>1 分</strong>（达到行业标准）。</li>
+<li><strong>至少 3 名裁判</strong>独立打分，取<strong>平均权重分</strong>，再乘子项分值。</li>
+<li>裁判在<strong>你的账号里看资源</strong>，不看你的嘴。</li>
+</ul>
+<p><strong>三条推论</strong>：</p>
+<ol>
+<li><strong>「做了」比「做得好」重要</strong>。0/1 制意味着「双 AZ 但只有 2 台」也算达标，不需要做到完美。</li>
+<li><strong>「看得见」比「做了」更重要</strong>。资源名是 <code>i-0abc123</code> 还是 <code>prod-web-1a</code>，裁判的判断成本完全不同。</li>
+<li><strong>「行业标准」= 有证据</strong>。截图、Tag、命名、说明文档，都是证据。</li>
+</ol>
+<hr />
+<h2 id="40_1">二、40 分拆解（训练版）</h2>
+<h3 id="a-9">A. 网络与隔离（9 分）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>检查点</th>
+<th>分值</th>
+<th>裁判看什么</th>
+<th>怎么做</th>
+<th>怎么验证</th>
+<th>常见丢分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>VPC 至少双可用区创建</td>
+<td>2</td>
+<td>VPC 下子网是否跨 ≥2 AZ</td>
+<td>建 4 个子网，2 个 AZ</td>
+<td>子网列表看 AZ 列</td>
+<td>4 个子网全在 1a</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>公有/私有子网分离且均衡</td>
+<td>2</td>
+<td>是否有公有+私有，是否每 AZ 各一套</td>
+<td><code>10.0.1/2/11/12.0/24</code></td>
+<td>路由表关联正确</td>
+<td>全放公有子网</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>路由表 / IGW / NAT 正确</td>
+<td>2</td>
+<td>公有 <code>0/0→IGW</code>，私有 <code>0/0→NAT</code></td>
+<td>建 IGW、NAT、两张路由表</td>
+<td><code>curl ifconfig.me</code> 在私有子网返回 NAT IP</td>
+<td>私有子网没路由，出不了网</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>安全组最小权限</td>
+<td>2</td>
+<td>是否三层引用、是否 <code>0.0.0.0/0</code> 全开</td>
+<td><code>sg-alb → sg-web → sg-db</code></td>
+<td>入站规则截图</td>
+<td>22/3306 对全网开放</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>网络资源命名与 Tag</td>
+<td>1</td>
+<td>名称是否可读、是否有 Tag</td>
+<td><code>prod-vpc</code> / <code>prod-public-1a</code></td>
+<td>控制台看名字</td>
+<td>全是默认名</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b-7">B. 计算（7 分）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>检查点</th>
+<th>分值</th>
+<th>裁判看什么</th>
+<th>怎么做</th>
+<th>怎么验证</th>
+<th>常见丢分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>EC2 实例全部创建标签</td>
+<td>1</td>
+<td>每台实例是否有 Tag</td>
+<td><code>Project/Env/Owner</code></td>
+<td>实例列表看标签列</td>
+<td>只给一台打</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>启动模板（或 AMI）规范</td>
+<td>1</td>
+<td>是否有模板、是否带 user-data</td>
+<td>建 <code>lt-web</code></td>
+<td>模板详情</td>
+<td>直接克隆实例</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Server 二进制 + 配置文件正确</td>
+<td>2</td>
+<td>服务是否真的在跑、配置是否对</td>
+<td>WinSCP 上传 + <code>config.yaml</code></td>
+<td><code>systemctl status</code>、<code>curl localhost</code></td>
+<td>只上传没启动</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>systemd 托管与开机自启</td>
+<td>1</td>
+<td><code>is-enabled</code> 是否 enabled</td>
+<td>写 unit + <code>enable --now</code></td>
+<td><code>systemctl is-enabled cloudserver</code></td>
+<td>手动 <code>nohup</code> 起的</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>实例分布在双 AZ</td>
+<td>1</td>
+<td>两台是否不同 AZ</td>
+<td>ASG 选两个子网</td>
+<td>实例详情看 AZ</td>
+<td>全在 1a</td>
+</tr>
+<tr>
+<td>B6</td>
+<td>实例规格合理</td>
+<td>1</td>
+<td>是否选了对的类型</td>
+<td><code>t3.micro</code> / 题目指定</td>
+<td>实例类型</td>
+<td>选了超大规格（成本项扣分）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c-9">C. 弹性与负载均衡（9 分）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>检查点</th>
+<th>分值</th>
+<th>裁判看什么</th>
+<th>怎么做</th>
+<th>怎么验证</th>
+<th>常见丢分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>创建并使用负载均衡器</td>
+<td>2</td>
+<td>是否有 ALB 且挂着目标</td>
+<td>建 ALB + 监听 80</td>
+<td>浏览器访问 ALB DNS</td>
+<td>建了没挂目标组</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>目标组健康检查正确</td>
+<td>1</td>
+<td>Healthy 数是否 ≥1</td>
+<td>路径 <code>/health</code> 或 <code>/</code></td>
+<td>目标组状态</td>
+<td>路径 404、端口错</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>ASG 使用至少双可用区</td>
+<td>2</td>
+<td>ASG 子网是否 2 个 AZ</td>
+<td>选两个私有子网</td>
+<td>ASG 详情</td>
+<td>只选一个子网</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>扩缩策略绑定正确指标</td>
+<td>2</td>
+<td>是否有策略、指标是否合理</td>
+<td>目标追踪 CPU 50%</td>
+<td>ASG 活动记录</td>
+<td>只设固定容量</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>容量与冷却时间合理</td>
+<td>1</td>
+<td>min/max/desired、宽限期</td>
+<td>2/6/2，宽限 120s</td>
+<td>ASG 详情</td>
+<td>min=1（单点）</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>跨 AZ 负载均衡</td>
+<td>1</td>
+<td>ALB 是否跨 2 公有子网</td>
+<td>建 ALB 时选 2 子网</td>
+<td>ALB 可用区列表</td>
+<td>只选一个</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d-7">D. 数据与存储（7 分）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>检查点</th>
+<th>分值</th>
+<th>裁判看什么</th>
+<th>怎么做</th>
+<th>怎么验证</th>
+<th>常见丢分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>创建 RDS 数据库</td>
+<td>2</td>
+<td>是否有 RDS 且可连</td>
+<td>MySQL 8.0，私有子网组</td>
+<td><code>mysql -h ... -e "select 1"</code></td>
+<td>建了连不上</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>RDS 多 AZ</td>
+<td>1</td>
+<td>是否开启多 AZ</td>
+<td>创建时勾选</td>
+<td>RDS 配置页</td>
+<td>单 AZ</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>数据库初始化</td>
+<td>1</td>
+<td><code>test.RdsKillsTest</code> 是否存在</td>
+<td>执行附录 SQL</td>
+<td><code>show tables</code></td>
+<td>只建库没建表</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>EFS 创建并挂载</td>
+<td>1</td>
+<td>是否挂到 EC2、日志是否集中</td>
+<td>挂载目标 + <code>mount -t nfs4</code></td>
+<td><code>df -h</code></td>
+<td>建了没挂</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>存储加密</td>
+<td>1</td>
+<td>EBS/RDS/EFS 是否加密</td>
+<td>创建时勾选</td>
+<td>配置页</td>
+<td>全明文</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>备份 / 快照策略</td>
+<td>1</td>
+<td>RDS 自动备份是否开</td>
+<td>备份保留 7 天</td>
+<td>维护与备份页</td>
+<td>保留 0 天</td>
+</tr>
+</tbody>
+</table>
+<h3 id="e-4">E. 安全与身份（4 分）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>检查点</th>
+<th>分值</th>
+<th>裁判看什么</th>
+<th>怎么做</th>
+<th>怎么验证</th>
+<th>常见丢分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>IAM 角色代替密钥</td>
+<td>1</td>
+<td>EC2 是否挂实例配置文件</td>
+<td>建角色 + 挂到实例</td>
+<td>实例安全页</td>
+<td>代码里写 AK/SK</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>最小权限策略</td>
+<td>1</td>
+<td>策略是否只给必要动作</td>
+<td>自定义策略</td>
+<td>IAM 策略文档</td>
+<td><code>Action: *</code></td>
+</tr>
+<tr>
+<td>E3</td>
+<td>端口暴露审查</td>
+<td>1</td>
+<td>22/3306 是否对全网</td>
+<td>改成你的 IP / SG 引用</td>
+<td>安全组入站</td>
+<td><code>0.0.0.0/0:22</code></td>
+</tr>
+<tr>
+<td>E4</td>
+<td>日志与审计</td>
+<td>1</td>
+<td>CloudTrail / VPC Flow Logs</td>
+<td>开一个</td>
+<td>控制台</td>
+<td>全没开</td>
+</tr>
+</tbody>
+</table>
+<h3 id="f-2">F. 可观测与运维（2 分）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>检查点</th>
+<th>分值</th>
+<th>裁判看什么</th>
+<th>怎么做</th>
+<th>怎么验证</th>
+<th>常见丢分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>CloudWatch 告警</td>
+<td>1</td>
+<td>是否有告警、是否绑 SNS</td>
+<td>CPU&gt;70% 或 5XX&gt;5</td>
+<td>告警列表</td>
+<td>只有指标没告警</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>日志集中</td>
+<td>1</td>
+<td>是否进 EFS / CloudWatch Logs</td>
+<td>应用写 <code>/mnt/efs/logs</code></td>
+<td><code>tail -f</code></td>
+<td>日志在本地</td>
+</tr>
+</tbody>
+</table>
+<h3 id="g-2">G. 架构表达（2 分）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>检查点</th>
+<th>分值</th>
+<th>裁判看什么</th>
+<th>怎么做</th>
+<th>怎么验证</th>
+<th>常见丢分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>架构图 / 说明</td>
+<td>1</td>
+<td>有没有、是否对得上</td>
+<td>手画或 PPT，10 行说明</td>
+<td>交给裁判</td>
+<td>没准备</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>命名规范统一</td>
+<td>1</td>
+<td>是否一眼能看懂</td>
+<td><code>prod-&lt;组件&gt;-&lt;AZ&gt;</code></td>
+<td>资源列表</td>
+<td>中英混用、无规则</td>
+</tr>
+</tbody>
+</table>
+<p><strong>合计：9 + 7 + 9 + 7 + 4 + 2 + 2 = 40 分</strong></p>
+<hr />
+<h2 id="_2">三、可打印勾选版（赛前每天默写）</h2>
+<pre><code>A 网络 9
+[ ] A1 VPC 双 AZ                 2
+[ ] A2 公有/私有子网分离          2
+[ ] A3 路由/IGW/NAT              2
+[ ] A4 安全组三层引用             2
+[ ] A5 网络命名与 Tag            1
+
+B 计算 7
+[ ] B1 EC2 全部打 Tag            1
+[ ] B2 启动模板规范              1
+[ ] B3 Server + 配置正确         2
+[ ] B4 systemd 开机自启          1
+[ ] B5 实例双 AZ                 1
+[ ] B6 规格合理                  1
+
+C 弹性 9
+[ ] C1 ALB 创建并使用            2
+[ ] C2 目标组健康检查            1
+[ ] C3 ASG 双 AZ                 2
+[ ] C4 扩缩策略                  2
+[ ] C5 容量/冷却合理             1
+[ ] C6 跨 AZ 负载                1
+
+D 数据 7
+[ ] D1 RDS 创建                  2
+[ ] D2 RDS 多 AZ                 1
+[ ] D3 初始化 test.RdsKillsTest  1
+[ ] D4 EFS 挂载                  1
+[ ] D5 存储加密                  1
+[ ] D6 备份策略                  1
+
+E 安全 4
+[ ] E1 IAM 角色                  1
+[ ] E2 最小权限                  1
+[ ] E3 端口暴露审查              1
+[ ] E4 审计日志                  1
+
+F 可观测 2
+[ ] F1 CloudWatch 告警           1
+[ ] F2 日志集中                  1
+
+G 表达 2
+[ ] G1 架构图/说明               1
+[ ] G2 命名统一                  1
+</code></pre>
+<hr />
+<h2 id="3">四、裁判视角：3 分钟能看完什么</h2>
+<p>假设你是裁判，走到一个工位，只有 3 分钟。你会看：</p>
+<ol>
+<li><strong>EC2 列表</strong>：几台？在哪些 AZ？有没有名字和 Tag？→ 30 秒</li>
+<li><strong>目标组</strong>：Healthy 几台？→ 15 秒</li>
+<li><strong>ASG</strong>：子网是不是 2 个？容量多少？有没有策略？→ 30 秒</li>
+<li><strong>RDS</strong>：有没有？多 AZ？能不能连？→ 45 秒</li>
+<li><strong>VPC</strong>：子网几个？路由对不对？→ 30 秒</li>
+<li><strong>安全组</strong>：有没有 <code>0.0.0.0/0</code>？→ 30 秒</li>
+</ol>
+<p><strong>这 3 分钟决定了 40 分里的 30 分。</strong> 所以：</p>
+<ul>
+<li>资源<strong>必须命名</strong>，让裁判不用点进去猜。</li>
+<li>关键页面<strong>提前打开</strong>（如果允许），减少裁判寻找时间。</li>
+<li>如果有纸质说明，放在桌角，第一行写「架构总览」。</li>
+</ul>
+<hr />
+<h2 id="_3">五、自评记录表</h2>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+<th>G</th>
+<th>总分</th>
+<th>本周补什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>/9</td>
+<td>/7</td>
+<td>/9</td>
+<td>/7</td>
+<td>/4</td>
+<td>/2</td>
+<td>/2</td>
+<td>/40</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>目标：赛前一周稳定在 <strong>34 分以上</strong>；比赛当天冲 <strong>38+</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="5">六、最容易丢的 5 分（血泪榜）</h2>
+<ol>
+<li><strong>EC2 没打 Tag</strong>（1 分）—— 建实例时忘了，最后 25 分钟才补。</li>
+<li><strong>ASG 只选了一个子网</strong>（2 分）—— 创建时默认全选，没注意。</li>
+<li><strong>安全组 22 对 <code>0.0.0.0/0</code></strong>（1 分）—— 图方便，忘了收。</li>
+<li><strong>RDS 没开多 AZ</strong>（1 分）—— 免费层默认单 AZ，创建时没勾。</li>
+<li><strong>没有告警</strong>（1 分）—— 觉得「监控是加分项」，其实是必拿分。</li>
+</ol>
+<p><strong>这 5 分，全是「知道就能拿到」的分。</strong> 比赛当天，先把这 5 分拿到手，再谈别的。</p>
+    <div class="pager"><a href="03.html"><small>← 上一篇</small>6 小时作战手册</a><a class="next" href="05.html"><small>下一篇 →</small>故障排除演练库</a></div>
+  </article>
+</main>
+<footer>
+  <a href="./">← 返回备赛站首页</a> ·
+  <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">仓库源码</a> ·
+  依据《第三届山东省职业技能大赛 云计算项目技术工作文件》(2026-12)
+  <script src="assets/site.js"></script>
+</footer>
+</body></html>

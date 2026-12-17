@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6 小时作战手册 · 第三届省赛备赛站</title>
+<meta name="description" content="分段时间盒 · 命令 · 取舍表">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<div class="progress" id="prog"></div>
+<header class="topbar">
+  <a class="brand" href="./">☁️ 第三届省赛 <span>· 备赛站</span></a>
+  <nav class="topnav"><a href="01.html">01 技术文件解读</a><a href="02.html">02 零基础 12 周计划</a><a href="03.html">03 6 小时作战手册</a><a href="04.html">04 架构分 40 分自查</a><a href="05.html">05 故障排除演练库</a><a href="06.html">06 样题复现与压测</a><a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<main class="layout">
+  <aside class="toc"><b>本页目录</b><ul><li class="lvl2"><a href="#0-10-820830">0. 开赛前 10 分钟（8:20–8:30）</a></li><li class="lvl2"><a href="#1-830840-10">1. 8:30–8:40 · 只读题，不动手（10 分钟）</a></li><li class="lvl2"><a href="#2-840930-50">2. 8:40–9:30 · 网络骨架（50 分钟）</a></li><li class="lvl3"><a href="#21">2.1 目标</a></li><li class="lvl3"><a href="#22">2.2 参数先定死（写在纸上）</a></li><li class="lvl3"><a href="#23">2.3 控制台顺序（照抄）</a></li><li class="lvl3"><a href="#24-2">2.4 验收（必须做，2 分钟）</a></li><li class="lvl2"><a href="#3-9301040-70">3. 9:30–10:40 · 计算与数据（70 分钟）</a></li><li class="lvl3"><a href="#31-ec2-asg">3.1 先起一台「能跑的」EC2（不要一上来就搞 ASG）</a></li><li class="lvl3"><a href="#32-rds30">3.2 RDS（30 分钟）</a></li><li class="lvl3"><a href="#33">3.3 验收</a></li><li class="lvl2"><a href="#4-10401120-40">4. 10:40–11:20 · 负载均衡（40 分钟）</a></li><li class="lvl2"><a href="#5-11201140-efs-20">5. 11:20–11:40 · EFS 与日志（20 分钟）</a></li><li class="lvl2"><a href="#6-11401210">6. 11:40–12:10 · 午餐（机器不许停）</a></li><li class="lvl2"><a href="#7-12101310-60">7. 12:10–13:10 · 弹性（60 分钟，核心得分区）</a></li><li class="lvl2"><a href="#8-13101350-40">8. 13:10–13:50 · 故障排除（40 分钟）</a></li><li class="lvl2"><a href="#9-13501415-25">9. 13:50–14:15 · 架构分补分（25 分钟，白捡的分）</a></li><li class="lvl2"><a href="#10-14151430-15">10. 14:15–14:30 · 交卷检查（15 分钟）</a></li><li class="lvl2"><a href="#11">11. 时间不够时的取舍表</a></li><li class="lvl2"><a href="#12">12. 三条红线</a></li><li class="lvl2"><a href="#13">13. 一页纸速查（可打印）</a></li></ul></aside>
+  <article class="doc">
+    <div class="crumb">第三届省赛 / <b>03</b> · 阅读约 19 分钟</div>
+    <h1 id="6-sop">第三届省赛 · 6 小时作战手册（SOP）</h1>
+<blockquote>
+<p>赛场：8:30–14:30，午餐 11:40–12:10 <strong>计入时间</strong>。
+目标：在 6 小时内交出一个「面板分尽量高 + 架构分拿满」的双 AZ 架构。
+配套：<a href="01.html"><code>62_…技术文件深度解读.md</code></a> · <a href="04.html"><code>65_…架构分40分自查表.md</code></a> · <a href="05.html"><code>66_…故障排除演练库.md</code></a></p>
+</blockquote>
+<hr />
+<h2 id="0-10-820830">0. 开赛前 10 分钟（8:20–8:30）</h2>
+<ul>
+<li class="task"><span class="cb"></span>检查键盘鼠标、浏览器（Chrome）、PuTTY / Xshell、WinSCP 是否可用</li>
+<li class="task"><span class="cb"></span>打开 AWS 控制台，确认<strong>登录的是给你的账号</strong>（右上角账号名/区域）</li>
+<li class="task"><span class="cb"></span>确认<strong>区域</strong>（Region）——题目会指定，通常是 <code>us-east-1</code> 或 <code>ap-northeast-1</code>；<strong>全程不要换区域</strong></li>
+<li class="task"><span class="cb"></span>把浏览器缩放调到 80%，一屏能看更多</li>
+<li class="task"><span class="cb"></span>桌面新建一个文本文件，用来记「已做 / 待做 / 密码 / 资源 ID」</li>
+</ul>
+<hr />
+<h2 id="1-830840-10">1. 8:30–8:40 · 只读题，不动手（10 分钟）</h2>
+<p><strong>这 10 分钟是整场 ROI 最高的时间。</strong></p>
+<p>做四件事：</p>
+<ol>
+<li><strong>通读题面 2 遍</strong>，把动词圈出来（创建 / 配置 / 部署 / 修复 / 验证）。</li>
+<li><strong>画一张手写架构图</strong>：VPC、2 个 AZ、公有/私有子网、ALB、ASG、EC2、RDS、EFS 的相对位置。</li>
+<li><strong>列检查点清单</strong>：按「网络 → 计算 → 负载 → 数据 → 弹性 → 安全 → 可观测」七组，每组写 3–5 条。</li>
+<li><strong>标优先级</strong>：每条后面写 <code>P0</code>（不做就交不出）/ <code>P1</code>（影响面板分）/ <code>P2</code>（架构分加分）。</li>
+</ol>
+<p><strong>不要在这 10 分钟里点任何「创建」按钮。</strong> 手一快，CIDR 就撞了，后面全返工。</p>
+<hr />
+<h2 id="2-840930-50">2. 8:40–9:30 · 网络骨架（50 分钟）</h2>
+<h3 id="21">2.1 目标</h3>
+<p>一个 <strong>VPC + 2 公有子网 + 2 私有子网 + IGW + NAT + 3 个安全组</strong>，跨 2 个 AZ。</p>
+<h3 id="22">2.2 参数先定死（写在纸上）</h3>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VPC CIDR</td>
+<td><code>10.0.0.0/16</code></td>
+</tr>
+<tr>
+<td>公有子网 1a</td>
+<td><code>10.0.1.0/24</code></td>
+</tr>
+<tr>
+<td>公有子网 1b</td>
+<td><code>10.0.2.0/24</code></td>
+</tr>
+<tr>
+<td>私有子网 1a</td>
+<td><code>10.0.11.0/24</code></td>
+</tr>
+<tr>
+<td>私有子网 1b</td>
+<td><code>10.0.12.0/24</code></td>
+</tr>
+<tr>
+<td>AZ</td>
+<td>用区域里的前两个 AZ（如 <code>us-east-1a</code> / <code>us-east-1b</code>）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>不要用 <code>10.0.0.0/24</code> 这种小网段</strong>，后面加子网会不够。<code>/16</code> 最稳。</p>
+</blockquote>
+<h3 id="23">2.3 控制台顺序（照抄）</h3>
+<ol>
+<li>VPC → 创建 VPC → 选「VPC 等」→ 名称 <code>prod-vpc</code>，CIDR <code>10.0.0.0/16</code>，<strong>租户默认</strong>。</li>
+<li>子网 → 建 4 个，<strong>每个都绑定 AZ</strong>，<strong>开启自动分配公有 IP 只给公有子网</strong>。</li>
+<li>互联网网关 → 建 <code>prod-igw</code> → 附加到 <code>prod-vpc</code>。</li>
+<li>NAT 网关 → 建 <code>prod-nat-1a</code>，<strong>放在公有子网 1a</strong>，分配弹性 IP。
+   - 预算够就再建一个 <code>prod-nat-1b</code>（双 AZ 更稳，架构分可能加分）。</li>
+<li>路由表：
+   - <code>prod-rt-public</code>：<code>0.0.0.0/0 → prod-igw</code>，关联 2 个公有子网。
+   - <code>prod-rt-private-1a</code>：<code>0.0.0.0/0 → prod-nat-1a</code>，关联私有子网 1a。
+   - <code>prod-rt-private-1b</code>：<code>0.0.0.0/0 → prod-nat-1b</code>（或复用 1a 的 NAT），关联私有子网 1b。</li>
+<li>安全组（<strong>三层，互相引用，不要写 IP</strong>）：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>入站</th>
+<th>出站</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sg-alb</code></td>
+<td>80、443 ← <code>0.0.0.0/0</code></td>
+<td>全部</td>
+</tr>
+<tr>
+<td><code>sg-web</code></td>
+<td>80 ← <code>sg-alb</code>；22 ← 跳板机/你的 IP</td>
+<td>全部</td>
+</tr>
+<tr>
+<td><code>sg-db</code></td>
+<td>3306 ← <code>sg-web</code></td>
+<td>全部</td>
+</tr>
+<tr>
+<td><code>sg-efs</code></td>
+<td>2049 ← <code>sg-web</code></td>
+<td>全部</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-2">2.4 验收（必须做，2 分钟）</h3>
+<ul>
+<li class="task"><span class="cb"></span>4 个子网分布在 <strong>2 个不同 AZ</strong>（控制台子网列表能看出 AZ 列）</li>
+<li class="task"><span class="cb"></span>公有子网路由表有 <code>0.0.0.0/0 → igw</code></li>
+<li class="task"><span class="cb"></span>私有子网路由表有 <code>0.0.0.0/0 → nat</code></li>
+<li class="task"><span class="cb"></span>安全组是<strong>引用关系</strong>（<code>sg-web</code> 的源是 <code>sg-alb</code>，不是 <code>0.0.0.0/0</code>）</li>
+</ul>
+<blockquote>
+<p><strong>常见坑</strong>：子网建完忘了「自动分配公有 IP」，后面 EC2 拿不到公网 IP；NAT 建在私有子网里，永远不通。</p>
+</blockquote>
+<hr />
+<h2 id="3-9301040-70">3. 9:30–10:40 · 计算与数据（70 分钟）</h2>
+<h3 id="31-ec2-asg">3.1 先起一台「能跑的」EC2（不要一上来就搞 ASG）</h3>
+<ol>
+<li>EC2 → 启动实例：
+   - AMI：Amazon Linux 2023（或题目指定）
+   - 类型：<code>t3.micro</code> / <code>t2.micro</code>
+   - 网络：<code>prod-vpc</code>，<strong>私有子网 1a</strong>
+   - 安全组：<code>sg-web</code>
+   - 密钥对：选题目给的，或新建并<strong>立刻下载 <code>.pem</code></strong>
+   - 高级 → 用户数据：粘贴下面脚本</li>
+<li>通过<strong>跳板机</strong>或 <strong>EC2 Instance Connect / Session Manager</strong> 登录。</li>
+</ol>
+<blockquote>
+<p>没有跳板机怎么办：临时给这台 EC2 一个公网 IP + <code>sg-web</code> 放行你的 IP 的 22，<strong>部署完再关掉</strong>。这是权宜之计，架构分可能扣「安全」项，所以最后要收尾。</p>
+</blockquote>
+<p><strong>user-data 模板</strong>（Amazon Linux 2023）：</p>
+<pre><code class="language-bash">#!/bin/bash
+set -euxo pipefail
+dnf update -y
+dnf install -y python3 python3-pip nfs-utils mariadb105
+
+# 挂 EFS（把 fs-xxxx 换成你的）
+mkdir -p /mnt/efs
+echo &quot;fs-xxxxxxxx.efs.us-east-1.amazonaws.com:/ /mnt/efs nfs4 defaults,_netdev 0 0&quot; &gt;&gt; /etc/fstab
+mount -a || true
+
+# 应用目录
+mkdir -p /opt/app /mnt/efs/logs
+chmod 777 /mnt/efs/logs
+
+# 放 Server 与配置（WinSCP 上传到 /opt/app）
+# systemd
+cat &gt;/etc/systemd/system/cloudserver.service &lt;&lt;'EOF'
+[Unit]
+Description=GameDay Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/app
+ExecStart=/opt/app/server --config /opt/app/config.yaml
+Restart=always
+RestartSec=3
+StandardOutput=append:/mnt/efs/logs/server.log
+StandardError=append:/mnt/efs/logs/server.err
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+systemctl enable --now cloudserver || true
+</code></pre>
+<h3 id="32-rds30">3.2 RDS（30 分钟）</h3>
+<ol>
+<li>RDS → 创建数据库 → MySQL 8.0 → 免费层/题目指定规格。</li>
+<li><strong>子网组</strong>：包含两个私有子网（跨 2 AZ）。</li>
+<li><strong>公开访问</strong>：否。</li>
+<li><strong>安全组</strong>：<code>sg-db</code>。</li>
+<li><strong>多 AZ</strong>：开启（如果题目/预算允许）。</li>
+<li>初始库名 <code>test</code>，记下用户名/密码/终端节点。</li>
+</ol>
+<p>初始化 SQL（用 MySQL 客户端或 DBeaver）：</p>
+<pre><code class="language-sql">create database if not exists test;
+use test;
+create table if not exists RdsKillsTest(
+  id varchar(255) primary key,
+  value varchar(255)
+);
+</code></pre>
+<blockquote>
+<p><strong>加分点</strong>：官方附录没写主键，你自己加上。这样 <code>INSERT ... ON DUPLICATE KEY UPDATE</code> 才生效，缓存/去重才成立。</p>
+</blockquote>
+<h3 id="33">3.3 验收</h3>
+<ul>
+<li class="task"><span class="cb"></span>EC2 上 <code>curl http://localhost:8080/</code> 返回 200</li>
+<li class="task"><span class="cb"></span><code>systemctl status cloudserver</code> 是 <code>active (running)</code></li>
+<li class="task"><span class="cb"></span>EC2 能连 RDS：<code>mysql -h &lt;rds-endpoint&gt; -u admin -p -e "select 1"</code></li>
+<li class="task"><span class="cb"></span><code>ls /mnt/efs</code> 能看到目录</li>
+</ul>
+<hr />
+<h2 id="4-10401120-40">4. 10:40–11:20 · 负载均衡（40 分钟）</h2>
+<ol>
+<li>目标组 <code>tg-web</code>：HTTP / 8080 / <code>prod-vpc</code> / 健康检查路径 <code>/health</code>（没有就用 <code>/</code>）。
+   - 健康阈值 2，不健康阈值 2，超时 5s，间隔 15s。</li>
+<li>注册那台 EC2，等状态变 <code>healthy</code>。</li>
+<li>ALB <code>alb-web</code>：Internet-facing，跨 <strong>2 个公有子网</strong>，安全组 <code>sg-alb</code>。</li>
+<li>监听 80 → 转发到 <code>tg-web</code>。</li>
+<li>用 ALB 的 DNS 名访问，确认 200。</li>
+</ol>
+<p><strong>验收</strong>：</p>
+<ul>
+<li class="task"><span class="cb"></span>目标组 <code>Healthy</code> 数量 ≥ 1</li>
+<li class="task"><span class="cb"></span>浏览器打开 <code>http://&lt;alb-dns&gt;/</code> 返回 200</li>
+<li class="task"><span class="cb"></span><code>curl -I http://&lt;alb-dns&gt;/</code> 看到 <code>HTTP/1.1 200</code></li>
+</ul>
+<blockquote>
+<p><strong>常见坑</strong>：目标组端口写成 80 但应用监听 8080；健康检查路径返回 302（要配 <code>matcher 200-399</code>）；EC2 安全组没放行「来自 ALB 安全组」的 8080。</p>
+</blockquote>
+<hr />
+<h2 id="5-11201140-efs-20">5. 11:20–11:40 · EFS 与日志（20 分钟）</h2>
+<ol>
+<li>EFS → 创建文件系统 → <code>prod-efs</code> → 挂载目标选 <strong>两个私有子网</strong> → 安全组 <code>sg-efs</code>。</li>
+<li>EC2 上：</li>
+</ol>
+<pre><code class="language-bash">dnf install -y nfs-utils
+mkdir -p /mnt/efs
+mount -t nfs4 -o nfsvers=4.1 fs-xxxxxxxx.efs.us-east-1.amazonaws.com:/ /mnt/efs
+echo &quot;fs-xxxxxxxx.efs.us-east-1.amazonaws.com:/ /mnt/efs nfs4 defaults,_netdev 0 0&quot; &gt;&gt; /etc/fstab
+ls -la /mnt/efs
+</code></pre>
+<ol start="3">
+<li>确认应用日志写进 <code>/mnt/efs/logs/</code>，<code>tail -f</code> 能看到。</li>
+</ol>
+<p><strong>验收</strong>：</p>
+<ul>
+<li class="task"><span class="cb"></span><code>df -h | grep efs</code> 有输出</li>
+<li class="task"><span class="cb"></span><code>/mnt/efs/logs/</code> 下有日志文件</li>
+<li class="task"><span class="cb"></span>重启实例后仍自动挂载（<code>mount -a</code> 不报错）</li>
+</ul>
+<hr />
+<h2 id="6-11401210">6. 11:40–12:10 · 午餐（机器不许停）</h2>
+<ul>
+<li>挂一个压测在跑：<code>hey -z 10m -c 20 http://&lt;alb-dns&gt;/</code></li>
+<li>如果 ASG 还没建，就先手动再起一台 EC2（同模板），保证「至少 2 台」</li>
+<li>吃饭时想清楚：<strong>下午的 2 小时 20 分钟怎么分</strong></li>
+</ul>
+<blockquote>
+<p>午餐是「让系统自己证明可用性」的最佳窗口。回来看到 ASG 扩了、5XX 为 0，就是最好的证据。</p>
+</blockquote>
+<hr />
+<h2 id="7-12101310-60">7. 12:10–13:10 · 弹性（60 分钟，核心得分区）</h2>
+<ol>
+<li>用刚才那台 EC2 创建<strong>启动模板</strong> <code>lt-web</code>：
+   - AMI、<code>t3.micro</code>、<code>sg-web</code>、<code>sg-efs</code>（如果可以多选）
+   - <strong>用户数据</strong>：和 3.1 一样（确保新实例自动装好、挂 EFS、起服务）
+   - <strong>IAM 实例配置文件</strong>：如果有 <code>CloudWatchAgentServerPolicy</code> 之类，挂上</li>
+<li>创建 ASG <code>asg-web</code>：
+   - 启动模板 <code>lt-web</code>
+   - 子网：<strong>两个私有子网</strong>（双 AZ）
+   - 最小 2 / 最大 6 / 期望 2
+   - 健康检查：<strong>ELB</strong>
+   - 宽限期 120 秒</li>
+<li>把 ASG 注册到目标组 <code>tg-web</code>（或在 ASG 里选「附加到现有负载均衡器」）。</li>
+<li>扩缩策略（至少一条）：
+   - <strong>目标追踪</strong>：<code>ASGAverageCPUUtilization</code> 目标 50%
+   - 或 <code>ALBRequestCountPerTarget</code> 目标 100/台</li>
+<li>等 ASG 起满 2 台、目标组 2 台 healthy。</li>
+<li>压测验证：</li>
+</ol>
+<pre><code class="language-bash">hey -z 5m -c 50 http://&lt;alb-dns&gt;/
+</code></pre>
+<p>观察：<code>EC2 → Auto Scaling Groups → 活动</code> 里出现 <code>Launching a new EC2 instance</code>。</p>
+<p><strong>验收</strong>：</p>
+<ul>
+<li class="task"><span class="cb"></span>ASG 的 2 台实例在<strong>不同 AZ</strong></li>
+<li class="task"><span class="cb"></span>压测时 <code>Desired capacity</code> 上升</li>
+<li class="task"><span class="cb"></span>压测结束后 10 分钟内回落</li>
+<li class="task"><span class="cb"></span>全程 5XX &lt; 1%</li>
+</ul>
+<blockquote>
+<p><strong>常见坑</strong>：启动模板里没写 user-data，新实例起来是空的，健康检查全红；ASG 健康检查选 EC2 而不是 ELB，应用挂了也不换；目标追踪策略的指标选错（比如选了 <code>CPUUtilization</code> 但没开详细监控）。</p>
+</blockquote>
+<hr />
+<h2 id="8-13101350-40">8. 13:10–13:50 · 故障排除（40 分钟）</h2>
+<p>官方样题第四部分：「识别并修复预设的系统异常」。</p>
+<p><strong>流程</strong>：</p>
+<ol>
+<li>先把「现象」写下来：哪个 URL、什么状态码、哪台实例、什么日志。</li>
+<li>按层排查：<strong>DNS → 安全组 → 路由 → 服务 → 数据库 → 磁盘</strong>。</li>
+<li>每次只改一个变量，改完立刻验证。</li>
+<li>改之前<strong>备份配置</strong>：<code>cp config.yaml config.yaml.bak.$(date +%s)</code>。</li>
+</ol>
+<p><strong>高频故障</strong>（详见 <a href="05.html"><code>66_…故障排除演练库.md</code></a>）：</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>最可能原因</th>
+<th>一眼定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALB 502</td>
+<td>后端没起 / 端口不对</td>
+<td><code>ss -lntp</code>、<code>journalctl -u cloudserver</code></td>
+</tr>
+<tr>
+<td>ALB 503</td>
+<td>没有健康目标 / 全部不健康</td>
+<td>目标组 <code>Healthy</code> 数</td>
+</tr>
+<tr>
+<td>ALB 504</td>
+<td>安全组不通 / 应用卡死</td>
+<td><code>curl -v</code> 从 EC2 打自己</td>
+</tr>
+<tr>
+<td>数据库连不上</td>
+<td><code>sg-db</code> 没放行 <code>sg-web</code></td>
+<td>RDS 安全组入站规则</td>
+</tr>
+<tr>
+<td>EFS 挂不上</td>
+<td>2049 没放行 / 挂载目标不在同 VPC</td>
+<td><code>showmount -e</code>、安全组</td>
+</tr>
+<tr>
+<td>磁盘满</td>
+<td>日志写本地没写 EFS</td>
+<td><code>df -h</code>、<code>du -sh /var/log</code></td>
+</tr>
+<tr>
+<td>时间不对</td>
+<td>实例时钟漂移</td>
+<td><code>date</code>、<code>chronyc sources</code></td>
+</tr>
+<tr>
+<td>服务开机不自启</td>
+<td>没 <code>systemctl enable</code></td>
+<td><code>systemctl is-enabled</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-13501415-25">9. 13:50–14:15 · 架构分补分（25 分钟，白捡的分）</h2>
+<p><strong>这 25 分钟只做「低风险、高确定」的动作</strong>：</p>
+<ul>
+<li class="task"><span class="cb"></span>给<strong>所有</strong>资源打 Tag：<code>Project=GameDay</code>、<code>Env=prod</code>、<code>Owner=&lt;你的抽签号&gt;</code></li>
+<li class="task"><span class="cb"></span>资源改名：<code>prod-vpc</code>、<code>prod-public-1a</code>、<code>prod-asg-web</code>、<code>prod-rds-mysql</code></li>
+<li class="task"><span class="cb"></span>确认 RDS 多 AZ、自动备份 7 天</li>
+<li class="task"><span class="cb"></span>确认 EBS/RDS/EFS 加密（如果题目允许）</li>
+<li class="task"><span class="cb"></span>建一个 CloudWatch 告警：<code>UnHealthyHostCount &gt; 0</code> 或 <code>5XX &gt; 5</code></li>
+<li class="task"><span class="cb"></span>关掉临时的「22 端口对 0.0.0.0/0」</li>
+<li class="task"><span class="cb"></span>如果允许交说明：写 10 行架构说明（组件、数据流、可用性设计）</li>
+</ul>
+<blockquote>
+<p>架构分是<strong>绝对分</strong>：做一项得一项，不看你比别人强多少。这 25 分钟可能值 5–8 分，比再刷一个面板检查点划算。</p>
+</blockquote>
+<hr />
+<h2 id="10-14151430-15">10. 14:15–14:30 · 交卷检查（15 分钟）</h2>
+<ul>
+<li class="task"><span class="cb"></span>所有服务 <code>active (running)</code></li>
+<li class="task"><span class="cb"></span>ALB 返回 200</li>
+<li class="task"><span class="cb"></span>目标组 healthy ≥ 2</li>
+<li class="task"><span class="cb"></span>ASG 期望容量 ≥ 2</li>
+<li class="task"><span class="cb"></span>没有正在进行的「删除/重建」操作</li>
+<li class="task"><span class="cb"></span><strong>退出登录</strong>（浏览器、SSH 会话）</li>
+<li class="task"><span class="cb"></span><strong>不要关机、不要拔线</strong></li>
+</ul>
+<hr />
+<h2 id="11">11. 时间不够时的取舍表</h2>
+<table>
+<thead>
+<tr>
+<th>剩余时间</th>
+<th>优先做什么</th>
+<th>放弃什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 小时</td>
+<td>VPC → EC2 → ALB → ASG</td>
+<td>EFS、监控、加密</td>
+</tr>
+<tr>
+<td>2 小时</td>
+<td>先保证 ALB 200 + 双 AZ ASG</td>
+<td>故障排除只做最明显的</td>
+</tr>
+<tr>
+<td>1 小时</td>
+<td>补 Tag/命名 + 确认交卷状态</td>
+<td>任何新建资源</td>
+</tr>
+<tr>
+<td>30 分钟</td>
+<td>补架构分（Tag、命名、关临时端口）</td>
+<td>面板分</td>
+</tr>
+<tr>
+<td>10 分钟</td>
+<td>交卷检查</td>
+<td>一切</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判断依据</strong>：面板分是相对分，<strong>「交不出完整架构」直接掉到最后一名区间（0 分档）</strong>；而架构分是绝对分，补一项得一项。所以<strong>时间不够时，先保「完整」，再保「加分」</strong>。</p>
+<hr />
+<h2 id="12">12. 三条红线</h2>
+<ol>
+<li><strong>不要删别人/平台预置的资源</strong>。评分探针可能依赖它们。</li>
+<li><strong>不要改题目给的账号密码、不要关实例</strong>（交卷要求设备保持运行）。</li>
+<li><strong>不要用 AI、不要开聊天工具</strong>。文件明确禁止，抓到即取消资格。</li>
+</ol>
+<hr />
+<h2 id="13">13. 一页纸速查（可打印）</h2>
+<pre><code>时间   任务                     验收
+08:30  读题画图列清单            一张图 + P0/P1/P2
+08:40  VPC/子网/路由/SG         双AZ、私网走NAT
+09:30  EC2+Server+RDS           本机200、能连库
+10:40  ALB+目标组                目标组healthy
+11:20  EFS+日志                  df能看到
+11:40  午餐（压测跑着）           ASG自己扩
+12:10  启动模板+ASG+策略         双AZ、压测扩容
+13:10  故障排除                  现象→层→单变量
+13:50  补Tag/命名/告警/加密       40分表打勾
+14:15  交卷检查                  退出登录不关机
+</code></pre>
+    <div class="pager"><a href="02.html"><small>← 上一篇</small>零基础 12 周计划</a><a class="next" href="04.html"><small>下一篇 →</small>架构分 40 分自查</a></div>
+  </article>
+</main>
+<footer>
+  <a href="./">← 返回备赛站首页</a> ·
+  <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">仓库源码</a> ·
+  依据《第三届山东省职业技能大赛 云计算项目技术工作文件》(2026-12)
+  <script src="assets/site.js"></script>
+</footer>
+</body></html>

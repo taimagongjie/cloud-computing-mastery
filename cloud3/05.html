@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>故障排除演练库 · 第三届省赛备赛站</title>
+<meta name="description" content="20 个场景 · 5 分钟定位">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<div class="progress" id="prog"></div>
+<header class="topbar">
+  <a class="brand" href="./">☁️ 第三届省赛 <span>· 备赛站</span></a>
+  <nav class="topnav"><a href="01.html">01 技术文件解读</a><a href="02.html">02 零基础 12 周计划</a><a href="03.html">03 6 小时作战手册</a><a href="04.html">04 架构分 40 分自查</a><a href="05.html">05 故障排除演练库</a><a href="06.html">06 样题复现与压测</a><a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<main class="layout">
+  <aside class="toc"><b>本页目录</b><ul><li class="lvl2"><a href="#_1">排障总纲：先分层，再动手</a></li><li class="lvl2"><a href="#a-5">A. 网络层（5 个）</a></li><li class="lvl3"><a href="#a1-alb-503">A1. ALB 返回 503，但实例在跑</a></li><li class="lvl3"><a href="#a2-ec2">A2. 私有子网 EC2 无法访问外网</a></li><li class="lvl3"><a href="#a3">A3. 安全组「互相引用」后仍然不通</a></li><li class="lvl3"><a href="#a4-cidr">A4. 两个子网 CIDR 冲突</a></li><li class="lvl3"><a href="#a5-ec2">A5. 跳板机连不上私有子网 EC2</a></li><li class="lvl2"><a href="#b-4">B. 计算层（4 个）</a></li><li class="lvl3"><a href="#b1-status203exec">B1. 服务起不来：status=203/EXEC</a></li><li class="lvl3"><a href="#b2-address-already-in-use">B2. 端口被占用：Address already in use</a></li><li class="lvl3"><a href="#b3-500">B3. 健康检查通过但业务 500</a></li><li class="lvl3"><a href="#b4">B4. 磁盘满了</a></li><li class="lvl2"><a href="#c-4">C. 负载与弹性（4 个）</a></li><li class="lvl3"><a href="#c1-alb-502-bad-gateway">C1. ALB 502 Bad Gateway</a></li><li class="lvl3"><a href="#c2-alb-504-gateway-timeout">C2. ALB 504 Gateway Timeout</a></li><li class="lvl3"><a href="#c3-asg">C3. ASG 不扩容</a></li><li class="lvl3"><a href="#c4-unhealthy">C4. 新实例起来就是 unhealthy</a></li><li class="lvl2"><a href="#d-4">D. 数据层（4 个）</a></li><li class="lvl3"><a href="#d1-rdscant-connect-to-mysql-server">D1. 连不上 RDS：Can&#x27;t connect to MySQL server</a></li><li class="lvl3"><a href="#d2">D2. 表不存在 / 初始化没跑</a></li><li class="lvl3"><a href="#d3">D3. 写入报主键冲突 / 缓存不生效</a></li><li class="lvl3"><a href="#d4-efs-mountnfs4-access-denied">D4. EFS 挂载失败：mount.nfs4: access denied</a></li><li class="lvl2"><a href="#e-3">E. 安全与权限（3 个）</a></li><li class="lvl3"><a href="#e1-aws">E1. 应用拿不到 AWS 凭证</a></li><li class="lvl3"><a href="#e2-s3-accessdenied">E2. S3 访问被拒：AccessDenied</a></li><li class="lvl3"><a href="#e3-22">E3. 22 端口对全网开放（自己埋的雷）</a></li><li class="lvl2"><a href="#_2">附：一页纸排障速查</a></li><li class="lvl2"><a href="#_3">训练方法</a></li></ul></aside>
+  <article class="doc">
+    <div class="crumb">第三届省赛 / <b>05</b> · 阅读约 15 分钟</div>
+    <h1 id="20">第三届省赛 · 故障排除演练库（20 个场景）</h1>
+<blockquote>
+<p>官方样题第四部分：「识别并修复预设的系统异常」。
+用法：让同伴或脚本按场景注入故障，你在 <strong>5 分钟内</strong>完成「现象 → 定位 → 根因 → 修复 → 验证」。
+配套：<a href="03.html"><code>64_…6小时作战手册.md</code></a> 第 8 节。</p>
+</blockquote>
+<hr />
+<h2 id="_1">排障总纲：先分层，再动手</h2>
+<pre><code>用户/评分探针
+   │  ① DNS / 域名解析
+   ▼
+ALB（监听 / 安全组 / 目标组 / 健康检查）
+   │  ② 负载层
+   ▼
+EC2（服务进程 / 端口 / systemd / 磁盘）
+   │  ③ 计算层
+   ▼
+RDS / EFS（安全组 / 子网组 / 挂载 / 权限）
+   │  ④ 数据层
+   ▼
+VPC（路由 / NAT / SG / NACL）
+      ⑤ 网络层
+</code></pre>
+<p><strong>四步法</strong>：</p>
+<ol>
+<li><strong>定边界</strong>：从外到内，一条命令确认「这一层通不通」。</li>
+<li><strong>看日志</strong>：<code>journalctl -u &lt;svc&gt; -n 50</code>、<code>tail -f /mnt/efs/logs/*.log</code>。</li>
+<li><strong>单变量</strong>：一次只改一个东西，改完立刻验证。</li>
+<li><strong>留证据</strong>：改之前备份，改之后记录。</li>
+</ol>
+<hr />
+<h2 id="a-5">A. 网络层（5 个）</h2>
+<h3 id="a1-alb-503">A1. ALB 返回 503，但实例在跑</h3>
+<p><strong>现象</strong>：<code>curl -I http://&lt;alb-dns&gt;/</code> 返回 <code>503 Service Temporarily Unavailable</code>。</p>
+<p><strong>定位</strong>：</p>
+<pre><code class="language-bash"># 1. 看目标组健康状态
+aws elbv2 describe-target-health --target-group-arn &lt;tg-arn&gt; \
+  --query 'TargetHealthDescriptions[].TargetHealth.State'
+# 2. 从 ALB 所在子网打后端
+curl -v http://&lt;ec2-private-ip&gt;:8080/
+</code></pre>
+<p><strong>根因</strong>：目标组里没有 healthy 目标 → 健康检查失败（路径 404 / 端口错 / 安全组不通）。</p>
+<p><strong>修复</strong>：改健康检查路径为 <code>/health</code> 或 <code>/</code>；确认 <code>sg-web</code> 放行「来自 <code>sg-alb</code>」的 8080。</p>
+<p><strong>验证</strong>：目标组 <code>Healthy</code> ≥ 1，<code>curl</code> 返回 200。</p>
+<hr />
+<h3 id="a2-ec2">A2. 私有子网 EC2 无法访问外网</h3>
+<p><strong>现象</strong>：<code>curl https://aws.amazon.com</code> 超时；<code>ping 8.8.8.8</code> 不通。</p>
+<p><strong>定位</strong>：</p>
+<pre><code class="language-bash">ip route                 # 默认路由是否指向 NAT 的私有 IP
+curl -v --max-time 5 http://169.254.169.254/latest/meta-data/   # 元数据通不通
+</code></pre>
+<p>再看 VPC 路由表：私有子网是否关联了 <code>0.0.0.0/0 → nat-xxxx</code>。</p>
+<p><strong>根因</strong>：私有子网没绑路由表，或 NAT 建在私有子网里。</p>
+<p><strong>修复</strong>：NAT 必须放<strong>公有子网</strong>，私有路由指向它。</p>
+<p><strong>验证</strong>：<code>curl -s ifconfig.me</code> 返回 NAT 的弹性 IP。</p>
+<hr />
+<h3 id="a3">A3. 安全组「互相引用」后仍然不通</h3>
+<p><strong>现象</strong>：<code>sg-web</code> 入站写了「源 = <code>sg-alb</code>」，但 ALB 打后端超时。</p>
+<p><strong>定位</strong>：看 <code>sg-web</code> 入站的<strong>端口</strong>是不是应用端口（8080），而不是 80。</p>
+<p><strong>根因</strong>：引用对了，端口写错。</p>
+<p><strong>修复</strong>：<code>sg-web</code> 入站加 <code>8080 ← sg-alb</code>。</p>
+<p><strong>验证</strong>：<code>curl</code> ALB 返回 200。</p>
+<hr />
+<h3 id="a4-cidr">A4. 两个子网 CIDR 冲突</h3>
+<p><strong>现象</strong>：创建子网时报 <code>CIDR block overlaps with existing subnet</code>。</p>
+<p><strong>定位</strong>：VPC → 子网列表，逐条看 IPv4 CIDR。</p>
+<p><strong>根因</strong>：复制粘贴时没改第三段（<code>10.0.1.0/24</code> 和 <code>10.0.11.0/24</code> 写成一样）。</p>
+<p><strong>修复</strong>：改成不重叠的网段，重新创建。</p>
+<p><strong>验证</strong>：4 个子网 CIDR 互不重叠。</p>
+<hr />
+<h3 id="a5-ec2">A5. 跳板机连不上私有子网 EC2</h3>
+<p><strong>现象</strong>：PuTTY 连接超时。</p>
+<p><strong>定位</strong>：</p>
+<ul>
+<li>跳板机安全组是否放行你的公网 IP 的 22？</li>
+<li>目标 EC2 的 <code>sg-web</code> 是否放行「来自跳板机 SG」的 22？</li>
+<li>目标 EC2 是否有私有 IP？路由是否通？</li>
+</ul>
+<p><strong>根因</strong>：常见是 <code>sg-web</code> 只放行了 ALB 的 8080，没放行跳板机的 22。</p>
+<p><strong>修复</strong>：加一条 <code>22 ← sg-bastion</code>。</p>
+<p><strong>验证</strong>：<code>ssh -J</code> 或 PuTTY 隧道能登录。</p>
+<hr />
+<h2 id="b-4">B. 计算层（4 个）</h2>
+<h3 id="b1-status203exec">B1. 服务起不来：<code>status=203/EXEC</code></h3>
+<p><strong>现象</strong>：<code>systemctl status cloudserver</code> 显示 <code>Failed at step EXEC</code>。</p>
+<p><strong>定位</strong>：</p>
+<pre><code class="language-bash">ls -l /opt/app/server          # 有没有执行权限
+file /opt/app/server           # 是不是 x86-64 ELF
+journalctl -u cloudserver -n 30
+</code></pre>
+<p><strong>根因</strong>：二进制没有 <code>+x</code>，或架构不对（ARM 二进制跑在 x86），或路径写错。</p>
+<p><strong>修复</strong>：<code>chmod +x /opt/app/server</code>；确认 <code>ExecStart</code> 是绝对路径。</p>
+<p><strong>验证</strong>：<code>systemctl status</code> 是 <code>active (running)</code>。</p>
+<hr />
+<h3 id="b2-address-already-in-use">B2. 端口被占用：<code>Address already in use</code></h3>
+<p><strong>现象</strong>：日志里 <code>OSError: [Errno 98] Address already in use</code>。</p>
+<p><strong>定位</strong>：</p>
+<pre><code class="language-bash">ss -lntp | grep 8080
+ps -fp &lt;pid&gt;
+</code></pre>
+<p><strong>根因</strong>：上一次的进程没退干净（手动 <code>nohup</code> 起的），或配置端口和别的服务冲突。</p>
+<p><strong>修复</strong>：<code>kill -9 &lt;pid&gt;</code>，然后 <code>systemctl restart cloudserver</code>；确保只用 systemd 管理。</p>
+<p><strong>验证</strong>：<code>ss -lntp</code> 只有 systemd 起的那个进程。</p>
+<hr />
+<h3 id="b3-500">B3. 健康检查通过但业务 500</h3>
+<p><strong>现象</strong>：<code>/health</code> 返回 200，<code>/</code> 返回 500。</p>
+<p><strong>定位</strong>：</p>
+<pre><code class="language-bash">curl -v http://localhost:8080/
+tail -n 50 /mnt/efs/logs/server.log
+</code></pre>
+<p><strong>根因</strong>：健康检查只查进程，不查依赖；业务路径依赖数据库/EFS，依赖挂了。</p>
+<p><strong>修复</strong>：修依赖（见 C1/C2），或让 <code>/health</code> 也检查 DB（<code>SELECT 1</code>）。</p>
+<p><strong>验证</strong>：<code>/</code> 返回 200。</p>
+<hr />
+<h3 id="b4">B4. 磁盘满了</h3>
+<p><strong>现象</strong>：写日志报 <code>No space left on device</code>；服务随机崩。</p>
+<p><strong>定位</strong>：</p>
+<pre><code class="language-bash">df -h
+du -sh /var/log/* | sort -h | tail
+</code></pre>
+<p><strong>根因</strong>：日志写本地，没写 EFS；或 journal 无限增长。</p>
+<p><strong>修复</strong>：日志改写到 <code>/mnt/efs/logs</code>；<code>journalctl --vacuum-size=200M</code>。</p>
+<p><strong>验证</strong>：<code>df -h /</code> 使用率 &lt; 80%。</p>
+<hr />
+<h2 id="c-4">C. 负载与弹性（4 个）</h2>
+<h3 id="c1-alb-502-bad-gateway">C1. ALB 502 Bad Gateway</h3>
+<p><strong>现象</strong>：ALB 返回 502。</p>
+<p><strong>定位</strong>：</p>
+<pre><code class="language-bash"># 后端实例上
+ss -lntp | grep 8080
+curl -v http://localhost:8080/
+journalctl -u cloudserver -n 50
+</code></pre>
+<p><strong>根因</strong>：应用没起、端口不对、应用崩了。</p>
+<p><strong>修复</strong>：起服务、改目标组端口、看日志修 bug。</p>
+<p><strong>验证</strong>：ALB 200。</p>
+<hr />
+<h3 id="c2-alb-504-gateway-timeout">C2. ALB 504 Gateway Timeout</h3>
+<p><strong>现象</strong>：请求 30 秒后 504。</p>
+<p><strong>定位</strong>：后端 <code>curl</code> 自己是否也慢；RDS 是否卡住；安全组是否丢包。</p>
+<p><strong>根因</strong>：应用连数据库超时（SG 不通会表现为超时而不是拒绝），或应用死锁。</p>
+<p><strong>修复</strong>：修 <code>sg-db</code>；加连接超时；重启服务。</p>
+<p><strong>验证</strong>：P95 &lt; 1s。</p>
+<hr />
+<h3 id="c3-asg">C3. ASG 不扩容</h3>
+<p><strong>现象</strong>：压测 CPU 90%，实例数还是 2。</p>
+<p><strong>定位</strong>：</p>
+<ul>
+<li>ASG 活动记录有没有 <code>Launching</code>？</li>
+<li>扩缩策略绑的指标是不是 <code>CPUUtilization</code>？有没有开<strong>详细监控</strong>（1 分钟）？</li>
+<li>是否触发了冷却时间？</li>
+</ul>
+<p><strong>根因</strong>：策略指标选错；没开详细监控；min/max 设成 2/2。</p>
+<p><strong>修复</strong>：改目标追踪指标；开详细监控；max 调到 6。</p>
+<p><strong>验证</strong>：<code>Desired capacity</code> 上升。</p>
+<hr />
+<h3 id="c4-unhealthy">C4. 新实例起来就是 unhealthy</h3>
+<p><strong>现象</strong>：ASG 扩出来的实例，目标组一直 unhealthy。</p>
+<p><strong>定位</strong>：</p>
+<pre><code class="language-bash"># 在实例上看 user-data 有没有跑完
+cat /var/log/cloud-init-output.log
+systemctl status cloudserver
+ls /mnt/efs
+</code></pre>
+<p><strong>根因</strong>：启动模板没带 user-data；user-data 里 EFS 挂载失败导致 <code>set -e</code> 退出；安全组没放行。</p>
+<p><strong>修复</strong>：模板补 user-data；把 <code>set -e</code> 改成容错；确认 <code>sg-web</code>。</p>
+<p><strong>验证</strong>：新实例 2 分钟内 healthy。</p>
+<hr />
+<h2 id="d-4">D. 数据层（4 个）</h2>
+<h3 id="d1-rdscant-connect-to-mysql-server">D1. 连不上 RDS：<code>Can't connect to MySQL server</code></h3>
+<p><strong>现象</strong>：EC2 上 <code>mysql -h &lt;rds&gt;</code> 超时。</p>
+<p><strong>定位</strong>：</p>
+<pre><code class="language-bash">nc -zv &lt;rds-endpoint&gt; 3306
+</code></pre>
+<ul>
+<li>超时 → 安全组/路由问题</li>
+<li>拒绝 → 端口/实例状态问题</li>
+</ul>
+<p><strong>根因</strong>：<code>sg-db</code> 没放行 <code>sg-web</code>；RDS 在公有子网组但 EC2 在另一个 VPC；RDS 还在创建中。</p>
+<p><strong>修复</strong>：加 <code>3306 ← sg-web</code>；确认同一 VPC；等状态 <code>available</code>。</p>
+<p><strong>验证</strong>：<code>mysql -e "select 1"</code> 返回 1。</p>
+<hr />
+<h3 id="d2">D2. 表不存在 / 初始化没跑</h3>
+<p><strong>现象</strong>：应用报 <code>Table 'test.RdsKillsTest' doesn't exist</code>。</p>
+<p><strong>定位</strong>：</p>
+<pre><code class="language-sql">show databases; use test; show tables;
+</code></pre>
+<p><strong>根因</strong>：只建了库，没建表；或连到了另一个库。</p>
+<p><strong>修复</strong>：执行附录 SQL；确认连接串里的库名是 <code>test</code>。</p>
+<p><strong>验证</strong>：<code>show tables</code> 有 <code>RdsKillsTest</code>。</p>
+<hr />
+<h3 id="d3">D3. 写入报主键冲突 / 缓存不生效</h3>
+<p><strong>现象</strong>：<code>Duplicate entry</code> 或每次都重新计算。</p>
+<p><strong>定位</strong>：看表结构有没有主键；看 SQL 是 <code>INSERT</code> 还是 <code>INSERT ... ON DUPLICATE KEY UPDATE</code>。</p>
+<p><strong>根因</strong>：没有主键，<code>ON DUPLICATE</code> 不生效。</p>
+<p><strong>修复</strong>：</p>
+<pre><code class="language-sql">ALTER TABLE RdsKillsTest ADD PRIMARY KEY (id);
+</code></pre>
+<p><strong>验证</strong>：同一请求第二次命中，响应时间明显下降。</p>
+<hr />
+<h3 id="d4-efs-mountnfs4-access-denied">D4. EFS 挂载失败：<code>mount.nfs4: access denied</code></h3>
+<p><strong>现象</strong>：<code>mount -t nfs4</code> 报超时或拒绝。</p>
+<p><strong>定位</strong>：</p>
+<pre><code class="language-bash">nc -zv &lt;efs-dns&gt; 2049
+showmount -e &lt;efs-dns&gt;
+</code></pre>
+<p><strong>根因</strong>：<code>sg-efs</code> 没放行 2049；挂载目标不在 EC2 所在子网；DNS 解析不到。</p>
+<p><strong>修复</strong>：加 <code>2049 ← sg-web</code>；给两个私有子网都建挂载目标；用完整 DNS。</p>
+<p><strong>验证</strong>：<code>df -h | grep efs</code>。</p>
+<hr />
+<h2 id="e-3">E. 安全与权限（3 个）</h2>
+<h3 id="e1-aws">E1. 应用拿不到 AWS 凭证</h3>
+<p><strong>现象</strong>：<code>Unable to locate credentials</code>。</p>
+<p><strong>定位</strong>：EC2 → 安全 → IAM 角色，是否为空。</p>
+<p><strong>根因</strong>：实例没挂实例配置文件。</p>
+<p><strong>修复</strong>：建角色（如 <code>CloudWatchAgentServerPolicy</code>），挂到实例。</p>
+<p><strong>验证</strong>：<code>aws sts get-caller-identity</code> 返回角色 ARN。</p>
+<hr />
+<h3 id="e2-s3-accessdenied">E2. S3 访问被拒：<code>AccessDenied</code></h3>
+<p><strong>现象</strong>：应用读 S3 报 403。</p>
+<p><strong>定位</strong>：看桶策略、Block Public Access、角色策略。</p>
+<p><strong>根因</strong>：桶策略没给角色权限；或对象属于别人。</p>
+<p><strong>修复</strong>：给角色 <code>s3:GetObject</code>；确认桶名/区域。</p>
+<p><strong>验证</strong>：<code>aws s3 ls s3://&lt;bucket&gt;</code>。</p>
+<hr />
+<h3 id="e3-22">E3. 22 端口对全网开放（自己埋的雷）</h3>
+<p><strong>现象</strong>：不是故障，是<strong>扣分项</strong>。</p>
+<p><strong>定位</strong>：安全组入站规则里 <code>0.0.0.0/0:22</code>。</p>
+<p><strong>修复</strong>：改成你的公网 IP <code>/32</code>，或只允许跳板机 SG。</p>
+<p><strong>验证</strong>：入站规则截图。</p>
+<hr />
+<h2 id="_2">附：一页纸排障速查</h2>
+<pre><code>502 → 后端没起/端口错        ss -lntp; curl localhost
+503 → 没健康目标             describe-target-health
+504 → 后端超时/卡死          curl -v; 看 DB
+连不上库 → SG/子网组          nc -zv host 3306
+挂不上 EFS → 2049/挂载目标    nc -zv host 2049
+服务不自启 → 没 enable        systemctl is-enabled
+磁盘满 → 日志写本地           df -h; du -sh
+新实例不健康 → user-data 失败  cloud-init-output.log
+</code></pre>
+<hr />
+<h2 id="_3">训练方法</h2>
+<ol>
+<li><strong>第 1 遍</strong>：看着答案做，理解每步为什么。</li>
+<li><strong>第 2 遍</strong>：只看「现象」，自己写定位命令。</li>
+<li><strong>第 3 遍</strong>：同伴随机注入，计时 5 分钟。</li>
+<li><strong>第 4 遍</strong>：在 6 小时全真模拟里，把这些故障混进去。</li>
+</ol>
+<blockquote>
+<p>目标不是「记住 20 个答案」，而是形成条件反射：<strong>看到 502 先 <code>ss -lntp</code>，看到 503 先看 healthy 数</strong>。</p>
+</blockquote>
+    <div class="pager"><a href="04.html"><small>← 上一篇</small>架构分 40 分自查</a><a class="next" href="06.html"><small>下一篇 →</small>样题复现与压测</a></div>
+  </article>
+</main>
+<footer>
+  <a href="./">← 返回备赛站首页</a> ·
+  <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">仓库源码</a> ·
+  依据《第三届山东省职业技能大赛 云计算项目技术工作文件》(2026-12)
+  <script src="assets/site.js"></script>
+</footer>
+</body></html>

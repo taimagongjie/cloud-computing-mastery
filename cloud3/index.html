@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第三届省赛 · AWS GameDay 备赛站</title>
+<meta name="description" content="第三届山东省职业技能大赛云计算项目备赛站：赛制解读、12 周计划、6 小时作战手册、架构分自查、故障库、样题实验室。">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="topbar">
+  <a class="brand" href="./">☁️ 第三届省赛 <span>· 备赛站</span></a>
+  <nav class="topnav">
+    <a class="on" href="./">总览</a>
+    <a href="01.html">解读</a><a href="02.html">计划</a><a href="03.html">手册</a>
+    <a href="04.html">自查</a><a href="05.html">排障</a><a href="06.html">样题</a>
+    <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="kicker">山东省职业技能大赛 · 云计算项目 · 第三届</div>
+  <h1>6 小时，一个人，<br>把一套 AWS 架构从 0 搭到能评分</h1>
+  <p>官方技术文件已确认：<b>GameDay 平台实操，面板分 60 + 架构分 40</b>。这里把赛制、训练路线、当天 SOP、40 分自查、20 个故障场景和可运行的样题实验室，全部整理成可以在线直接学的页面。</p>
+  <div class="cta">
+    <a class="primary" href="02.html">从 12 周计划开始 →</a>
+    <a class="ghost" href="01.html">先看赛制解读</a>
+    <a class="ghost" href="03.html">比赛当天怎么打</a>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="fact"><b>6 h</b><span>8:30–14:30，午餐计入</span></div>
+  <div class="fact"><b>60 + 40</b><span>面板分 + 架构分</span></div>
+  <div class="fact"><b>1 人</b><span>单人赛，16 个工位</span></div>
+  <div class="fact"><b>5 并发</b><span>Server 上限，超了 503</span></div>
+  <div class="fact"><b>2 AZ</b><span>VPC / ASG / RDS 都要跨</span></div>
+</div>
+
+<section class="section">
+  <h2>六个模块，按顺序学</h2>
+  <p class="sub">每个页面都能直接看，不需要下载；代码在仓库里，点 GitHub 链接即可。</p>
+  <div class="cards">
+    <a class="card" href="01.html"><span class="num">01</span><span class="arrow">↗</span><b>技术文件解读</b><em>赛制事实卡、7 项能力权重、面板分折算数学、样题逐句拆解、与旧判断的冲突。</em></a>
+    <a class="card" href="02.html"><span class="num">02</span><span class="arrow">↗</span><b>零基础 12 周计划</b><em>每周一个核心服务 + 一个架构模式 + 一个故障场景，带验收标准和 30 天压缩版。</em></a>
+    <a class="card" href="03.html"><span class="num">03</span><span class="arrow">↗</span><b>6 小时作战手册</b><em>8:30–14:30 分段时间盒、每段命令、时间不够时的取舍表、三条红线。</em></a>
+    <a class="card" href="04.html"><span class="num">04</span><span class="arrow">↗</span><b>架构分 40 分自查</b><em>按官方样表复原的 40 分拆解，逐项「裁判看什么/怎么做/怎么验证」。</em></a>
+    <a class="card" href="05.html"><span class="num">05</span><span class="arrow">↗</span><b>故障排除演练库</b><em>20 个场景：现象 → 定位命令 → 根因 → 修复，目标 5 分钟定位。</em></a>
+    <a class="card" href="06.html"><span class="num">06</span><span class="arrow">↗</span><b>样题复现与压测</b><em>本地复刻 5 并发/503/MySQL 缓存/EFS 日志，再搬到 AWS 验证。</em></a>
+  </div>
+</section>
+
+<section class="section">
+  <h2>一条主线：先能跑，再能扛，最后能讲</h2>
+  <div class="path">
+    <div><b>第 1 阶段 · 地基</b><span>Linux 30 命令 / CIDR / SSH / systemd</span></div>
+    <div><b>第 2 阶段 · 核心</b><span>IAM / VPC / EC2 / S3 / CLI</span></div>
+    <div><b>第 3 阶段 · 高可用</b><span>ALB / ASG / RDS / EFS 双 AZ</span></div>
+    <div><b>第 4 阶段 · 排障</b><span>20 个场景盲排，5 分钟定位</span></div>
+    <div><b>第 5 阶段 · 冲刺</b><span>3 次全真模拟 + 40 分自查</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>配套实验室（代码在仓库，可直接跑）</h2>
+  <div class="lab">
+    <ul>
+      <li><code>server.py</code> — 复刻 5 并发 / 队列 / 503 / MySQL 缓存 / EFS 日志</li>
+      <li><code>loadtest.py</code> — 并发压测，统计 200/503 与 P50/P95/P99</li>
+      <li><code>vpc-create.sh</code> — 一键建 VPC / 4 子网 / IGW / NAT / 4 安全组</li>
+      <li><code>score-check.sh</code> — 用 AWS CLI 自查架构分（只读）</li>
+      <li><code>user-data.sh</code> · <code>cloudserver.service</code> — 启动模板与开机自启</li>
+    </ul>
+    <div class="cta">
+      <a class="ghost" href="https://github.com/taimagongjie/cloud-computing-mastery/tree/main/03-%E5%AE%9E%E6%88%98%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E7%AC%AC%E4%B8%89%E5%B1%8A%E7%9C%81%E8%B5%9B%E6%A0%B7%E9%A2%98" target="_blank" rel="noopener">打开实验室目录 ↗</a>
+      <a class="ghost" href="https://github.com/taimagongjie/cloud-computing-mastery/blob/main/05-%E9%A2%98%E5%BA%93%E4%B8%8E%E6%A8%A1%E6%8B%9F%E8%80%83/%E5%85%AC%E5%BC%80%E8%B5%9B%E9%A2%98%E5%BD%92%E6%A1%A3/02_%E5%B1%B1%E4%B8%9C%E7%9C%81%E8%B5%9B/%E7%AC%AC%E4%B8%89%E5%B1%8A%E5%B1%B1%E4%B8%9C%E7%9C%81%E8%81%8C%E4%B8%9A%E6%8A%80%E8%83%BD%E5%A4%A7%E8%B5%9B_%E4%BA%91%E8%AE%A1%E7%AE%97%E9%A1%B9%E7%9B%AE%E6%8A%80%E6%9C%AF%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B6.pdf" target="_blank" rel="noopener">官方技术文件 PDF ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  第三届山东省职业技能大赛 · 云计算项目 · 备赛站 ·
+  <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a> ·
+  内容依据官方技术工作文件（2026-12），训练站点非官方。
+</footer>
+</body></html>
