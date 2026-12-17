@@ -1,34 +1,30 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-fs="m"><head>
+<html lang="zh-CN" data-theme="paper" data-fs="m"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>技术工作文件解读 · 云计算项目备赛资料</title>
 <meta name="description" content="赛制、能力权重、面板分折算、样题逐条拆解">
 <link rel="stylesheet" href="assets/site.css">
 </head><body>
 <div class="rail" id="rail"></div>
 <header class="site-head"><div class="head-in">
-  <a class="wordmark" href="./">云计算项目备赛资料<span>第三届山东省职业技能大赛</span></a>
-  <nav class="chapters"><a class="on" href="01.html"><b>01</b>解读</a><a href="02.html"><b>02</b>计划</a><a href="03.html"><b>03</b>手册</a><a href="04.html"><b>04</b>自查</a><a href="05.html"><b>05</b>排障</a><a href="06.html"><b>06</b>样题</a></nav>
+  <a class="brand" href="./"><b>云计算项目备赛资料</b><span>SD-CLOUD-2026</span></a>
+  <nav class="chapters"><a class="on" href="01.html" aria-label="01 解读"><b>01</b>解读</a><a href="02.html" aria-label="02 计划"><b>02</b>计划</a><a href="03.html" aria-label="03 手册"><b>03</b>手册</a><a href="04.html" aria-label="04 自查"><b>04</b>自查</a><a href="05.html" aria-label="05 排障"><b>05</b>排障</a><a href="06.html" aria-label="06 样题"><b>06</b>样题</a></nav>
   <div class="tools">
-    <div class="fs"><span>字号</span>
-      <button data-fs="s" title="小号字">小</button>
-      <button data-fs="m" title="中号字">中</button>
-      <button data-fs="l" title="大号字">大</button>
-    </div>
-    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub</a>
+    <div class="fs"><button data-fs="s" title="小号字">小</button><button data-fs="m" title="中号字">中</button><button data-fs="l" title="大号字">大</button></div>
+    <div class="theme"><button data-theme="paper" title="纸色主题">纸</button><button data-theme="ink" title="墨色主题">墨</button></div>
+    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GITHUB</a>
   </div>
 </div></header>
 
 <div class="shell">
-  <aside class="toc"><p class="toc-h">目录</p><ul><li class="s2"><a href="#_1">〇、先纠正一个仓库里过时的判断</a></li><li class="s2"><a href="#_2">一、赛制事实卡（背下来）</a></li><li class="s2"><a href="#_3">二、能力权重：官方告诉你分值在哪</a></li><li class="s2"><a href="#_4">三、评分机制：面板分是「相对分」，架构分是「绝对分」</a></li><li class="s3"><a href="#31-60">3.1 面板分（60 分）：你不是在跟题斗，是在跟人斗</a></li><li class="s3"><a href="#32-40">3.2 架构分（40 分）：裁判按表打勾，打勾要看「证据」</a></li><li class="s2"><a href="#_5">四、样题解构：这道题到底要你干什么</a></li><li class="s3"><a href="#41">4.1 业务背景</a></li><li class="s3"><a href="#42">4.2 四项任务</a></li><li class="s3"><a href="#43">4.3 三条技术细节，句句是分</a></li><li class="s3"><a href="#44-1">4.4 附录 1：数据库初始化脚本（原样背下来）</a></li><li class="s3"><a href="#45-2">4.5 附录 2：初始网络拓扑图</a></li><li class="s2"><a href="#6">五、6 小时怎么分：官方时间表 + 我的建议</a></li><li class="s2"><a href="#_6">六、这份文件里没写、但一定会考的东西</a></li><li class="s2"><a href="#_7">七、赛场规则里容易踩的坑</a></li><li class="s2"><a href="#_8">八、能力 → 训练 → 验收：一张总表</a></li><li class="s2"><a href="#_9">九、下一步</a></li><li class="s2"><a href="#_10">附：文件原文关键页索引</a></li></ul></aside>
+  <aside class="toc"><p class="toc-h">目录 / CONTENTS</p><ul><li class="s2"><a href="#_1">〇、先纠正一个仓库里过时的判断</a></li><li class="s2"><a href="#_2">一、赛制事实卡</a></li><li class="s2"><a href="#_3">二、能力权重：官方告诉你分值在哪</a></li><li class="s2"><a href="#_4">三、评分机制：面板分是「相对分」，架构分是「绝对分」</a></li><li class="s3"><a href="#31-60">3.1 面板分（60 分）：你不是在跟题斗，是在跟人斗</a></li><li class="s3"><a href="#32-40">3.2 架构分（40 分）：裁判按表打勾，打勾要看「证据」</a></li><li class="s2"><a href="#_5">四、样题解构：这道题到底要你干什么</a></li><li class="s3"><a href="#41">4.1 业务背景</a></li><li class="s3"><a href="#42">4.2 四项任务</a></li><li class="s3"><a href="#43">4.3 三条技术细节，句句是分</a></li><li class="s3"><a href="#44-1">4.4 附录 1：数据库初始化脚本</a></li><li class="s3"><a href="#45-2">4.5 附录 2：初始网络拓扑图</a></li><li class="s2"><a href="#6">五、6 小时怎么分：官方时间表 + 我的建议</a></li><li class="s2"><a href="#_6">六、这份文件里没写、但一定会考的东西</a></li><li class="s2"><a href="#_7">七、赛场规则里容易踩的坑</a></li><li class="s2"><a href="#_8">八、能力 → 训练 → 验收：一张总表</a></li><li class="s2"><a href="#_9">九、下一步</a></li><li class="s2"><a href="#_10">附：文件原文关键页索引</a></li></ul></aside>
   <main class="article">
-    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#_1">〇、先纠正一个仓库里过时的判断</a></li><li class="s2"><a href="#_2">一、赛制事实卡（背下来）</a></li><li class="s2"><a href="#_3">二、能力权重：官方告诉你分值在哪</a></li><li class="s2"><a href="#_4">三、评分机制：面板分是「相对分」，架构分是「绝对分」</a></li><li class="s3"><a href="#31-60">3.1 面板分（60 分）：你不是在跟题斗，是在跟人斗</a></li><li class="s3"><a href="#32-40">3.2 架构分（40 分）：裁判按表打勾，打勾要看「证据」</a></li><li class="s2"><a href="#_5">四、样题解构：这道题到底要你干什么</a></li><li class="s3"><a href="#41">4.1 业务背景</a></li><li class="s3"><a href="#42">4.2 四项任务</a></li><li class="s3"><a href="#43">4.3 三条技术细节，句句是分</a></li><li class="s3"><a href="#44-1">4.4 附录 1：数据库初始化脚本（原样背下来）</a></li><li class="s3"><a href="#45-2">4.5 附录 2：初始网络拓扑图</a></li><li class="s2"><a href="#6">五、6 小时怎么分：官方时间表 + 我的建议</a></li><li class="s2"><a href="#_6">六、这份文件里没写、但一定会考的东西</a></li><li class="s2"><a href="#_7">七、赛场规则里容易踩的坑</a></li><li class="s2"><a href="#_8">八、能力 → 训练 → 验收：一张总表</a></li><li class="s2"><a href="#_9">九、下一步</a></li><li class="s2"><a href="#_10">附：文件原文关键页索引</a></li></ul></details>
-    <header class="article-head">
-      <p class="eyebrow">第 01 篇 · 赛制</p>
-      <h1>技术工作文件解读</h1>
-      <p class="deck">赛制、能力权重、面板分折算、样题逐条拆解</p>
-      <p class="meta">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 23 分钟</p>
-    </header>
+    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#_1">〇、先纠正一个仓库里过时的判断</a></li><li class="s2"><a href="#_2">一、赛制事实卡</a></li><li class="s2"><a href="#_3">二、能力权重：官方告诉你分值在哪</a></li><li class="s2"><a href="#_4">三、评分机制：面板分是「相对分」，架构分是「绝对分」</a></li><li class="s3"><a href="#31-60">3.1 面板分（60 分）：你不是在跟题斗，是在跟人斗</a></li><li class="s3"><a href="#32-40">3.2 架构分（40 分）：裁判按表打勾，打勾要看「证据」</a></li><li class="s2"><a href="#_5">四、样题解构：这道题到底要你干什么</a></li><li class="s3"><a href="#41">4.1 业务背景</a></li><li class="s3"><a href="#42">4.2 四项任务</a></li><li class="s3"><a href="#43">4.3 三条技术细节，句句是分</a></li><li class="s3"><a href="#44-1">4.4 附录 1：数据库初始化脚本</a></li><li class="s3"><a href="#45-2">4.5 附录 2：初始网络拓扑图</a></li><li class="s2"><a href="#6">五、6 小时怎么分：官方时间表 + 我的建议</a></li><li class="s2"><a href="#_6">六、这份文件里没写、但一定会考的东西</a></li><li class="s2"><a href="#_7">七、赛场规则里容易踩的坑</a></li><li class="s2"><a href="#_8">八、能力 → 训练 → 验收：一张总表</a></li><li class="s2"><a href="#_9">九、下一步</a></li><li class="s2"><a href="#_10">附：文件原文关键页索引</a></li></ul></details>
+    <p class="doc-id">SD-CLOUD-2026 · <b>01</b> / 06 &nbsp;·&nbsp; 赛制</p>
+    <h1>技术工作文件解读</h1>
+    <p class="deck">赛制、能力权重、面板分折算、样题逐条拆解</p>
+    <p class="byline">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 23 分钟</p>
     <div class="prose"><blockquote class="note">
 <p>依据：<code>05-题库与模拟考/公开赛题归档/02_山东省赛/第三届山东省职业技能大赛_云计算项目技术工作文件.pdf</code>（第三届山东省职业技能大赛组委会办公室技术工作组，2026 年 12 月）
 适用：山东省职业技能大赛「云计算项目」单人赛（人社口）
@@ -329,7 +325,7 @@
 <li><strong>架构图 / 说明</strong>放在明面（如果赛场允许交说明）</li>
 </ul>
 <blockquote class="note">
-<p>详细到可勾选的版本见 <a href="04.html"><code>65_第三届省赛·架构分40分自查表.md</code></a>。</p>
+<p>详细到可勾选的版本见 <a href="04.html"><a href="04.html"><code>65_第三届省赛·架构分40分自查表</code></a></a>。</p>
 </blockquote>
 <hr />
 <h2 id="_5">四、样题解构：这道题到底要你干什么</h2>
@@ -491,7 +487,7 @@ create table RdsKillsTest(
 </tr>
 </tbody>
 </table></div>
-<p><strong>我的建议分配</strong>（详细 SOP 见 <a href="03.html"><code>64_第三届省赛·6小时作战手册.md</code></a>）：</p>
+<p><strong>我的建议分配</strong>（详细 SOP 见 <a href="03.html"><a href="03.html"><code>64_第三届省赛·6小时作战手册</code></a></a>）：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -714,10 +710,10 @@ create table RdsKillsTest(
 <hr />
 <h2 id="_9">九、下一步</h2>
 <ol>
-<li>先看 <a href="02.html"><code>63_第三届省赛·零基础12周训练计划.md</code></a>，把 12 周排进日历。</li>
-<li>按 <a href="06.html"><code>67_第三届省赛·样题复现与压测.md</code></a> 在本地把 Server 跑起来，<strong>先不碰 AWS</strong>。</li>
-<li>每周日用 <a href="04.html"><code>65_第三届省赛·架构分40分自查表.md</code></a> 给自己打一次分。</li>
-<li>赛前 7 天，只看 <a href="03.html"><code>64_第三届省赛·6小时作战手册.md</code></a> 和 <a href="05.html"><code>66_第三届省赛·故障排除演练库.md</code></a>。</li>
+<li>先看 <a href="02.html"><a href="02.html"><code>63_第三届省赛·零基础12周训练计划</code></a></a>，把 12 周排进日历。</li>
+<li>按 <a href="06.html"><a href="06.html"><code>67_第三届省赛·样题复现与压测</code></a></a> 在本地把 Server 跑起来，<strong>先不碰 AWS</strong>。</li>
+<li>每周日用 <a href="04.html"><a href="04.html"><code>65_第三届省赛·架构分40分自查表</code></a></a> 给自己打一次分。</li>
+<li>赛前 7 天，只看 <a href="03.html"><a href="03.html"><code>64_第三届省赛·6小时作战手册</code></a></a> 和 <a href="05.html"><a href="05.html"><code>66_第三届省赛·故障排除演练库</code></a></a>。</li>
 </ol>
 <hr />
 <h2 id="_10">附：文件原文关键页索引</h2>
@@ -777,7 +773,7 @@ create table RdsKillsTest(
 
 <footer class="site-foot">
   <span>学习整理，非官方材料；评分细则以赛场裁判表为准。</span>
-  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a></span>
+  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a> · 2026-12</span>
 </footer>
 <script src="assets/site.js"></script>
 </body></html>

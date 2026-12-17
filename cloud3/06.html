@@ -1,34 +1,30 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-fs="m"><head>
+<html lang="zh-CN" data-theme="paper" data-fs="m"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>样题复现与压测 · 云计算项目备赛资料</title>
 <meta name="description" content="本地复刻服务行为，再搬到 AWS 验证">
 <link rel="stylesheet" href="assets/site.css">
 </head><body>
 <div class="rail" id="rail"></div>
 <header class="site-head"><div class="head-in">
-  <a class="wordmark" href="./">云计算项目备赛资料<span>第三届山东省职业技能大赛</span></a>
-  <nav class="chapters"><a href="01.html"><b>01</b>解读</a><a href="02.html"><b>02</b>计划</a><a href="03.html"><b>03</b>手册</a><a href="04.html"><b>04</b>自查</a><a href="05.html"><b>05</b>排障</a><a class="on" href="06.html"><b>06</b>样题</a></nav>
+  <a class="brand" href="./"><b>云计算项目备赛资料</b><span>SD-CLOUD-2026</span></a>
+  <nav class="chapters"><a href="01.html" aria-label="01 解读"><b>01</b>解读</a><a href="02.html" aria-label="02 计划"><b>02</b>计划</a><a href="03.html" aria-label="03 手册"><b>03</b>手册</a><a href="04.html" aria-label="04 自查"><b>04</b>自查</a><a href="05.html" aria-label="05 排障"><b>05</b>排障</a><a class="on" href="06.html" aria-label="06 样题"><b>06</b>样题</a></nav>
   <div class="tools">
-    <div class="fs"><span>字号</span>
-      <button data-fs="s" title="小号字">小</button>
-      <button data-fs="m" title="中号字">中</button>
-      <button data-fs="l" title="大号字">大</button>
-    </div>
-    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub</a>
+    <div class="fs"><button data-fs="s" title="小号字">小</button><button data-fs="m" title="中号字">中</button><button data-fs="l" title="大号字">大</button></div>
+    <div class="theme"><button data-theme="paper" title="纸色主题">纸</button><button data-theme="ink" title="墨色主题">墨</button></div>
+    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GITHUB</a>
   </div>
 </div></header>
 
 <div class="shell">
-  <aside class="toc"><p class="toc-h">目录</p><ul><li class="s2"><a href="#_1">一、为什么要先本地复现</a></li><li class="s2"><a href="#10">二、本地跑起来（10 分钟）</a></li><li class="s3"><a href="#21">2.1 前置</a></li><li class="s3"><a href="#22">2.2 一条命令</a></li><li class="s3"><a href="#23">2.3 验证三件事</a></li><li class="s2"><a href="#_2">三、代码结构</a></li><li class="s2"><a href="#server">四、Server 的行为规范（读代码前先看）</a></li><li class="s3"><a href="#41">4.1 并发模型</a></li><li class="s3"><a href="#42">4.2 缓存逻辑</a></li><li class="s3"><a href="#43">4.3 日志</a></li><li class="s2"><a href="#aws">五、搬到 AWS（按顺序）</a></li><li class="s3"><a href="#51">5.1 网络</a></li><li class="s3"><a href="#52">5.2 数据库</a></li><li class="s3"><a href="#53">5.3 应用</a></li><li class="s3"><a href="#54">5.4 负载与弹性</a></li><li class="s3"><a href="#55">5.5 压测</a></li><li class="s2"><a href="#score-checksh">六、评分探针模拟：score-check.sh</a></li><li class="s2"><a href="#_3">七、常见问题</a></li><li class="s2"><a href="#_4">八、训练任务清单</a></li></ul></aside>
+  <aside class="toc"><p class="toc-h">目录 / CONTENTS</p><ul><li class="s2"><a href="#_1">一、为什么要先本地复现</a></li><li class="s2"><a href="#10">二、本地跑起来</a></li><li class="s3"><a href="#21">2.1 前置</a></li><li class="s3"><a href="#22">2.2 一条命令</a></li><li class="s3"><a href="#23">2.3 验证三件事</a></li><li class="s2"><a href="#_2">三、代码结构</a></li><li class="s2"><a href="#server">四、Server 的行为规范</a></li><li class="s3"><a href="#41">4.1 并发模型</a></li><li class="s3"><a href="#42">4.2 缓存逻辑</a></li><li class="s3"><a href="#43">4.3 日志</a></li><li class="s2"><a href="#aws">五、搬到 AWS</a></li><li class="s3"><a href="#51">5.1 网络</a></li><li class="s3"><a href="#52">5.2 数据库</a></li><li class="s3"><a href="#53">5.3 应用</a></li><li class="s3"><a href="#54">5.4 负载与弹性</a></li><li class="s3"><a href="#55">5.5 压测</a></li><li class="s2"><a href="#score-checksh">六、评分探针模拟：score-check.sh</a></li><li class="s2"><a href="#_3">七、常见问题</a></li><li class="s2"><a href="#_4">八、训练任务清单</a></li></ul></aside>
   <main class="article">
-    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#_1">一、为什么要先本地复现</a></li><li class="s2"><a href="#10">二、本地跑起来（10 分钟）</a></li><li class="s3"><a href="#21">2.1 前置</a></li><li class="s3"><a href="#22">2.2 一条命令</a></li><li class="s3"><a href="#23">2.3 验证三件事</a></li><li class="s2"><a href="#_2">三、代码结构</a></li><li class="s2"><a href="#server">四、Server 的行为规范（读代码前先看）</a></li><li class="s3"><a href="#41">4.1 并发模型</a></li><li class="s3"><a href="#42">4.2 缓存逻辑</a></li><li class="s3"><a href="#43">4.3 日志</a></li><li class="s2"><a href="#aws">五、搬到 AWS（按顺序）</a></li><li class="s3"><a href="#51">5.1 网络</a></li><li class="s3"><a href="#52">5.2 数据库</a></li><li class="s3"><a href="#53">5.3 应用</a></li><li class="s3"><a href="#54">5.4 负载与弹性</a></li><li class="s3"><a href="#55">5.5 压测</a></li><li class="s2"><a href="#score-checksh">六、评分探针模拟：score-check.sh</a></li><li class="s2"><a href="#_3">七、常见问题</a></li><li class="s2"><a href="#_4">八、训练任务清单</a></li></ul></details>
-    <header class="article-head">
-      <p class="eyebrow">第 06 篇 · 实验</p>
-      <h1>样题复现与压测</h1>
-      <p class="deck">本地复刻服务行为，再搬到 AWS 验证</p>
-      <p class="meta">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 11 分钟</p>
-    </header>
+    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#_1">一、为什么要先本地复现</a></li><li class="s2"><a href="#10">二、本地跑起来</a></li><li class="s3"><a href="#21">2.1 前置</a></li><li class="s3"><a href="#22">2.2 一条命令</a></li><li class="s3"><a href="#23">2.3 验证三件事</a></li><li class="s2"><a href="#_2">三、代码结构</a></li><li class="s2"><a href="#server">四、Server 的行为规范</a></li><li class="s3"><a href="#41">4.1 并发模型</a></li><li class="s3"><a href="#42">4.2 缓存逻辑</a></li><li class="s3"><a href="#43">4.3 日志</a></li><li class="s2"><a href="#aws">五、搬到 AWS</a></li><li class="s3"><a href="#51">5.1 网络</a></li><li class="s3"><a href="#52">5.2 数据库</a></li><li class="s3"><a href="#53">5.3 应用</a></li><li class="s3"><a href="#54">5.4 负载与弹性</a></li><li class="s3"><a href="#55">5.5 压测</a></li><li class="s2"><a href="#score-checksh">六、评分探针模拟：score-check.sh</a></li><li class="s2"><a href="#_3">七、常见问题</a></li><li class="s2"><a href="#_4">八、训练任务清单</a></li></ul></details>
+    <p class="doc-id">SD-CLOUD-2026 · <b>06</b> / 06 &nbsp;·&nbsp; 实验</p>
+    <h1>样题复现与压测</h1>
+    <p class="deck">本地复刻服务行为，再搬到 AWS 验证</p>
+    <p class="byline">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 11 分钟</p>
     <div class="prose"><blockquote class="note">
 <p>目标：在本地把你自己的「GameDay Server」跑起来，验证 <strong>5 并发 / 200 / 503 / MySQL 缓存 / EFS 日志</strong> 这套行为，再搬到 AWS 上。
 代码位置：<a href="https://github.com/taimagongjie/cloud-computing-mastery/tree/main/03-%E5%AE%9E%E6%88%98%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E7%AC%AC%E4%B8%89%E5%B1%8A%E7%9C%81%E8%B5%9B%E6%A0%B7%E9%A2%98"><code>03-实战实验室/第三届省赛样题/</code></a>
@@ -241,7 +237,7 @@ bash vpc-create.sh
 <p>期望：实例数从 2 涨到 4–6，且分布在两个 AZ。</p>
 <hr />
 <h2 id="score-checksh">六、评分探针模拟：<code>score-check.sh</code></h2>
-<p>这个脚本用 AWS CLI 把 <a href="04.html"><code>65_…架构分40分自查表.md</code></a> 里的可机检项跑一遍，输出「通过/未通过」。</p>
+<p>这个脚本用 AWS CLI 把 <a href="04.html"><a href="04.html"><code>65_…架构分40分自查表</code></a></a> 里的可机检项跑一遍，输出「通过/未通过」。</p>
 <pre><code class="language-bash">bash score-check.sh
 </code></pre>
 <p>输出示例：</p>
@@ -291,7 +287,7 @@ A：正常。复刻的目的是<strong>理解行为</strong>（限流、队列�
 
 <footer class="site-foot">
   <span>学习整理，非官方材料；评分细则以赛场裁判表为准。</span>
-  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a></span>
+  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a> · 2026-12</span>
 </footer>
 <script src="assets/site.js"></script>
 </body></html>

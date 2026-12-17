@@ -1,34 +1,30 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-fs="m"><head>
+<html lang="zh-CN" data-theme="paper" data-fs="m"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>架构分 40 分自查表 · 云计算项目备赛资料</title>
 <meta name="description" content="逐项拆解、裁判视角与可打印勾选版">
 <link rel="stylesheet" href="assets/site.css">
 </head><body>
 <div class="rail" id="rail"></div>
 <header class="site-head"><div class="head-in">
-  <a class="wordmark" href="./">云计算项目备赛资料<span>第三届山东省职业技能大赛</span></a>
-  <nav class="chapters"><a href="01.html"><b>01</b>解读</a><a href="02.html"><b>02</b>计划</a><a href="03.html"><b>03</b>手册</a><a class="on" href="04.html"><b>04</b>自查</a><a href="05.html"><b>05</b>排障</a><a href="06.html"><b>06</b>样题</a></nav>
+  <a class="brand" href="./"><b>云计算项目备赛资料</b><span>SD-CLOUD-2026</span></a>
+  <nav class="chapters"><a href="01.html" aria-label="01 解读"><b>01</b>解读</a><a href="02.html" aria-label="02 计划"><b>02</b>计划</a><a href="03.html" aria-label="03 手册"><b>03</b>手册</a><a class="on" href="04.html" aria-label="04 自查"><b>04</b>自查</a><a href="05.html" aria-label="05 排障"><b>05</b>排障</a><a href="06.html" aria-label="06 样题"><b>06</b>样题</a></nav>
   <div class="tools">
-    <div class="fs"><span>字号</span>
-      <button data-fs="s" title="小号字">小</button>
-      <button data-fs="m" title="中号字">中</button>
-      <button data-fs="l" title="大号字">大</button>
-    </div>
-    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub</a>
+    <div class="fs"><button data-fs="s" title="小号字">小</button><button data-fs="m" title="中号字">中</button><button data-fs="l" title="大号字">大</button></div>
+    <div class="theme"><button data-theme="paper" title="纸色主题">纸</button><button data-theme="ink" title="墨色主题">墨</button></div>
+    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GITHUB</a>
   </div>
 </div></header>
 
 <div class="shell">
-  <aside class="toc"><p class="toc-h">目录</p><ul><li class="s2"><a href="#_1">一、先理解裁判怎么打分</a></li><li class="s2"><a href="#40">二、40 分拆解（训练版）</a></li><li class="s3"><a href="#a-9">A. 网络与隔离（9 分）</a></li><li class="s3"><a href="#b-7">B. 计算（7 分）</a></li><li class="s3"><a href="#c-9">C. 弹性与负载均衡（9 分）</a></li><li class="s3"><a href="#d-7">D. 数据与存储（7 分）</a></li><li class="s3"><a href="#e-4">E. 安全与身份（4 分）</a></li><li class="s3"><a href="#f-2">F. 可观测与运维（2 分）</a></li><li class="s3"><a href="#g-2">G. 架构表达（2 分）</a></li><li class="s2"><a href="#_2">三、可打印勾选版（赛前每天默写）</a></li><li class="s2"><a href="#3">四、裁判视角：3 分钟能看完什么</a></li><li class="s2"><a href="#_3">五、自评记录表</a></li><li class="s2"><a href="#5">六、最容易丢的 5 分（血泪榜）</a></li></ul></aside>
+  <aside class="toc"><p class="toc-h">目录 / CONTENTS</p><ul><li class="s2"><a href="#_1">一、先理解裁判怎么打分</a></li><li class="s2"><a href="#40">二、40 分拆解</a></li><li class="s3"><a href="#a-9">A. 网络与隔离</a></li><li class="s3"><a href="#b-7">B. 计算</a></li><li class="s3"><a href="#c-9">C. 弹性与负载均衡</a></li><li class="s3"><a href="#d-7">D. 数据与存储</a></li><li class="s3"><a href="#e-4">E. 安全与身份</a></li><li class="s3"><a href="#f-2">F. 可观测与运维</a></li><li class="s3"><a href="#g-2">G. 架构表达</a></li><li class="s2"><a href="#_2">三、可打印勾选版</a></li><li class="s2"><a href="#3">四、裁判视角：3 分钟能看完什么</a></li><li class="s2"><a href="#_3">五、自评记录表</a></li><li class="s2"><a href="#5">六、最容易丢的 5 分</a></li></ul></aside>
   <main class="article">
-    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#_1">一、先理解裁判怎么打分</a></li><li class="s2"><a href="#40">二、40 分拆解（训练版）</a></li><li class="s3"><a href="#a-9">A. 网络与隔离（9 分）</a></li><li class="s3"><a href="#b-7">B. 计算（7 分）</a></li><li class="s3"><a href="#c-9">C. 弹性与负载均衡（9 分）</a></li><li class="s3"><a href="#d-7">D. 数据与存储（7 分）</a></li><li class="s3"><a href="#e-4">E. 安全与身份（4 分）</a></li><li class="s3"><a href="#f-2">F. 可观测与运维（2 分）</a></li><li class="s3"><a href="#g-2">G. 架构表达（2 分）</a></li><li class="s2"><a href="#_2">三、可打印勾选版（赛前每天默写）</a></li><li class="s2"><a href="#3">四、裁判视角：3 分钟能看完什么</a></li><li class="s2"><a href="#_3">五、自评记录表</a></li><li class="s2"><a href="#5">六、最容易丢的 5 分（血泪榜）</a></li></ul></details>
-    <header class="article-head">
-      <p class="eyebrow">第 04 篇 · 评分</p>
-      <h1>架构分 40 分自查表</h1>
-      <p class="deck">逐项拆解、裁判视角与可打印勾选版</p>
-      <p class="meta">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 13 分钟</p>
-    </header>
+    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#_1">一、先理解裁判怎么打分</a></li><li class="s2"><a href="#40">二、40 分拆解</a></li><li class="s3"><a href="#a-9">A. 网络与隔离</a></li><li class="s3"><a href="#b-7">B. 计算</a></li><li class="s3"><a href="#c-9">C. 弹性与负载均衡</a></li><li class="s3"><a href="#d-7">D. 数据与存储</a></li><li class="s3"><a href="#e-4">E. 安全与身份</a></li><li class="s3"><a href="#f-2">F. 可观测与运维</a></li><li class="s3"><a href="#g-2">G. 架构表达</a></li><li class="s2"><a href="#_2">三、可打印勾选版</a></li><li class="s2"><a href="#3">四、裁判视角：3 分钟能看完什么</a></li><li class="s2"><a href="#_3">五、自评记录表</a></li><li class="s2"><a href="#5">六、最容易丢的 5 分</a></li></ul></details>
+    <p class="doc-id">SD-CLOUD-2026 · <b>04</b> / 06 &nbsp;·&nbsp; 评分</p>
+    <h1>架构分 40 分自查表</h1>
+    <p class="deck">逐项拆解、裁判视角与可打印勾选版</p>
+    <p class="byline">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 13 分钟</p>
     <div class="prose"><blockquote class="note">
 <p>依据：技术工作文件 表 2-4「架构评分表样例」+ 表 2-3「权重分值说明」。
 <strong>重要说明</strong>：官方只公布了 5 条样例（VPC 双 AZ 2 分、EC2 标签 1 分、ELB 2 分、ASG 双 AZ 2 分、RDS 2 分），<strong>完整的 40 分评分表赛前密封</strong>。下面这张表是按「样例 + 世赛通行架构标准」复原的<strong>训练用自查表</strong>，不是官方评分表；赛场以裁判手里的表为准。
@@ -593,7 +589,7 @@ G 表达 2
 
 <footer class="site-foot">
   <span>学习整理，非官方材料；评分细则以赛场裁判表为准。</span>
-  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a></span>
+  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a> · 2026-12</span>
 </footer>
 <script src="assets/site.js"></script>
 </body></html>

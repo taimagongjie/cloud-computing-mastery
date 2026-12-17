@@ -1,38 +1,34 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-fs="m"><head>
+<html lang="zh-CN" data-theme="paper" data-fs="m"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>六小时作战手册 · 云计算项目备赛资料</title>
 <meta name="description" content="8:30–14:30 分段时间盒、命令与取舍表">
 <link rel="stylesheet" href="assets/site.css">
 </head><body>
 <div class="rail" id="rail"></div>
 <header class="site-head"><div class="head-in">
-  <a class="wordmark" href="./">云计算项目备赛资料<span>第三届山东省职业技能大赛</span></a>
-  <nav class="chapters"><a href="01.html"><b>01</b>解读</a><a href="02.html"><b>02</b>计划</a><a class="on" href="03.html"><b>03</b>手册</a><a href="04.html"><b>04</b>自查</a><a href="05.html"><b>05</b>排障</a><a href="06.html"><b>06</b>样题</a></nav>
+  <a class="brand" href="./"><b>云计算项目备赛资料</b><span>SD-CLOUD-2026</span></a>
+  <nav class="chapters"><a href="01.html" aria-label="01 解读"><b>01</b>解读</a><a href="02.html" aria-label="02 计划"><b>02</b>计划</a><a class="on" href="03.html" aria-label="03 手册"><b>03</b>手册</a><a href="04.html" aria-label="04 自查"><b>04</b>自查</a><a href="05.html" aria-label="05 排障"><b>05</b>排障</a><a href="06.html" aria-label="06 样题"><b>06</b>样题</a></nav>
   <div class="tools">
-    <div class="fs"><span>字号</span>
-      <button data-fs="s" title="小号字">小</button>
-      <button data-fs="m" title="中号字">中</button>
-      <button data-fs="l" title="大号字">大</button>
-    </div>
-    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub</a>
+    <div class="fs"><button data-fs="s" title="小号字">小</button><button data-fs="m" title="中号字">中</button><button data-fs="l" title="大号字">大</button></div>
+    <div class="theme"><button data-theme="paper" title="纸色主题">纸</button><button data-theme="ink" title="墨色主题">墨</button></div>
+    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GITHUB</a>
   </div>
 </div></header>
 
 <div class="shell">
-  <aside class="toc"><p class="toc-h">目录</p><ul><li class="s2"><a href="#0-10-820830">0. 开赛前 10 分钟（8:20–8:30）</a></li><li class="s2"><a href="#1-830840-10">1. 8:30–8:40 · 只读题，不动手（10 分钟）</a></li><li class="s2"><a href="#2-840930-50">2. 8:40–9:30 · 网络骨架（50 分钟）</a></li><li class="s3"><a href="#21">2.1 目标</a></li><li class="s3"><a href="#22">2.2 参数先定死（写在纸上）</a></li><li class="s3"><a href="#23">2.3 控制台顺序（照抄）</a></li><li class="s3"><a href="#24-2">2.4 验收（必须做，2 分钟）</a></li><li class="s2"><a href="#3-9301040-70">3. 9:30–10:40 · 计算与数据（70 分钟）</a></li><li class="s3"><a href="#31-ec2-asg">3.1 先起一台「能跑的」EC2（不要一上来就搞 ASG）</a></li><li class="s3"><a href="#32-rds30">3.2 RDS（30 分钟）</a></li><li class="s3"><a href="#33">3.3 验收</a></li><li class="s2"><a href="#4-10401120-40">4. 10:40–11:20 · 负载均衡（40 分钟）</a></li><li class="s2"><a href="#5-11201140-efs-20">5. 11:20–11:40 · EFS 与日志（20 分钟）</a></li><li class="s2"><a href="#6-11401210">6. 11:40–12:10 · 午餐（机器不许停）</a></li><li class="s2"><a href="#7-12101310-60">7. 12:10–13:10 · 弹性（60 分钟，核心得分区）</a></li><li class="s2"><a href="#8-13101350-40">8. 13:10–13:50 · 故障排除（40 分钟）</a></li><li class="s2"><a href="#9-13501415-25">9. 13:50–14:15 · 架构分补分（25 分钟，白捡的分）</a></li><li class="s2"><a href="#10-14151430-15">10. 14:15–14:30 · 交卷检查（15 分钟）</a></li><li class="s2"><a href="#11">11. 时间不够时的取舍表</a></li><li class="s2"><a href="#12">12. 三条红线</a></li><li class="s2"><a href="#13">13. 一页纸速查（可打印）</a></li></ul></aside>
+  <aside class="toc"><p class="toc-h">目录 / CONTENTS</p><ul><li class="s2"><a href="#0-10-820830">0. 开赛前 10 分钟</a></li><li class="s2"><a href="#1-830840-10">1. 8:30–8:40 · 只读题，不动手</a></li><li class="s2"><a href="#2-840930-50">2. 8:40–9:30 · 网络骨架</a></li><li class="s3"><a href="#21">2.1 目标</a></li><li class="s3"><a href="#22">2.2 参数先定死</a></li><li class="s3"><a href="#23">2.3 控制台顺序</a></li><li class="s3"><a href="#24-2">2.4 验收</a></li><li class="s2"><a href="#3-9301040-70">3. 9:30–10:40 · 计算与数据</a></li><li class="s3"><a href="#31-ec2-asg">3.1 先起一台「能跑的」EC2</a></li><li class="s3"><a href="#32-rds30">3.2 RDS</a></li><li class="s3"><a href="#33">3.3 验收</a></li><li class="s2"><a href="#4-10401120-40">4. 10:40–11:20 · 负载均衡</a></li><li class="s2"><a href="#5-11201140-efs-20">5. 11:20–11:40 · EFS 与日志</a></li><li class="s2"><a href="#6-11401210">6. 11:40–12:10 · 午餐</a></li><li class="s2"><a href="#7-12101310-60">7. 12:10–13:10 · 弹性</a></li><li class="s2"><a href="#8-13101350-40">8. 13:10–13:50 · 故障排除</a></li><li class="s2"><a href="#9-13501415-25">9. 13:50–14:15 · 架构分补分</a></li><li class="s2"><a href="#10-14151430-15">10. 14:15–14:30 · 交卷检查</a></li><li class="s2"><a href="#11">11. 时间不够时的取舍表</a></li><li class="s2"><a href="#12">12. 三条红线</a></li><li class="s2"><a href="#13">13. 一页纸速查</a></li></ul></aside>
   <main class="article">
-    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#0-10-820830">0. 开赛前 10 分钟（8:20–8:30）</a></li><li class="s2"><a href="#1-830840-10">1. 8:30–8:40 · 只读题，不动手（10 分钟）</a></li><li class="s2"><a href="#2-840930-50">2. 8:40–9:30 · 网络骨架（50 分钟）</a></li><li class="s3"><a href="#21">2.1 目标</a></li><li class="s3"><a href="#22">2.2 参数先定死（写在纸上）</a></li><li class="s3"><a href="#23">2.3 控制台顺序（照抄）</a></li><li class="s3"><a href="#24-2">2.4 验收（必须做，2 分钟）</a></li><li class="s2"><a href="#3-9301040-70">3. 9:30–10:40 · 计算与数据（70 分钟）</a></li><li class="s3"><a href="#31-ec2-asg">3.1 先起一台「能跑的」EC2（不要一上来就搞 ASG）</a></li><li class="s3"><a href="#32-rds30">3.2 RDS（30 分钟）</a></li><li class="s3"><a href="#33">3.3 验收</a></li><li class="s2"><a href="#4-10401120-40">4. 10:40–11:20 · 负载均衡（40 分钟）</a></li><li class="s2"><a href="#5-11201140-efs-20">5. 11:20–11:40 · EFS 与日志（20 分钟）</a></li><li class="s2"><a href="#6-11401210">6. 11:40–12:10 · 午餐（机器不许停）</a></li><li class="s2"><a href="#7-12101310-60">7. 12:10–13:10 · 弹性（60 分钟，核心得分区）</a></li><li class="s2"><a href="#8-13101350-40">8. 13:10–13:50 · 故障排除（40 分钟）</a></li><li class="s2"><a href="#9-13501415-25">9. 13:50–14:15 · 架构分补分（25 分钟，白捡的分）</a></li><li class="s2"><a href="#10-14151430-15">10. 14:15–14:30 · 交卷检查（15 分钟）</a></li><li class="s2"><a href="#11">11. 时间不够时的取舍表</a></li><li class="s2"><a href="#12">12. 三条红线</a></li><li class="s2"><a href="#13">13. 一页纸速查（可打印）</a></li></ul></details>
-    <header class="article-head">
-      <p class="eyebrow">第 03 篇 · 临场</p>
-      <h1>六小时作战手册</h1>
-      <p class="deck">8:30–14:30 分段时间盒、命令与取舍表</p>
-      <p class="meta">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 19 分钟</p>
-    </header>
+    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#0-10-820830">0. 开赛前 10 分钟</a></li><li class="s2"><a href="#1-830840-10">1. 8:30–8:40 · 只读题，不动手</a></li><li class="s2"><a href="#2-840930-50">2. 8:40–9:30 · 网络骨架</a></li><li class="s3"><a href="#21">2.1 目标</a></li><li class="s3"><a href="#22">2.2 参数先定死</a></li><li class="s3"><a href="#23">2.3 控制台顺序</a></li><li class="s3"><a href="#24-2">2.4 验收</a></li><li class="s2"><a href="#3-9301040-70">3. 9:30–10:40 · 计算与数据</a></li><li class="s3"><a href="#31-ec2-asg">3.1 先起一台「能跑的」EC2</a></li><li class="s3"><a href="#32-rds30">3.2 RDS</a></li><li class="s3"><a href="#33">3.3 验收</a></li><li class="s2"><a href="#4-10401120-40">4. 10:40–11:20 · 负载均衡</a></li><li class="s2"><a href="#5-11201140-efs-20">5. 11:20–11:40 · EFS 与日志</a></li><li class="s2"><a href="#6-11401210">6. 11:40–12:10 · 午餐</a></li><li class="s2"><a href="#7-12101310-60">7. 12:10–13:10 · 弹性</a></li><li class="s2"><a href="#8-13101350-40">8. 13:10–13:50 · 故障排除</a></li><li class="s2"><a href="#9-13501415-25">9. 13:50–14:15 · 架构分补分</a></li><li class="s2"><a href="#10-14151430-15">10. 14:15–14:30 · 交卷检查</a></li><li class="s2"><a href="#11">11. 时间不够时的取舍表</a></li><li class="s2"><a href="#12">12. 三条红线</a></li><li class="s2"><a href="#13">13. 一页纸速查</a></li></ul></details>
+    <p class="doc-id">SD-CLOUD-2026 · <b>03</b> / 06 &nbsp;·&nbsp; 临场</p>
+    <h1>六小时作战手册</h1>
+    <p class="deck">8:30–14:30 分段时间盒、命令与取舍表</p>
+    <p class="byline">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 19 分钟</p>
     <div class="prose"><blockquote class="note">
 <p>赛场：8:30–14:30，午餐 11:40–12:10 <strong>计入时间</strong>。
 目标：在 6 小时内交出一个「面板分尽量高 + 架构分拿满」的双 AZ 架构。
-配套：<a href="01.html"><code>62_…技术文件深度解读.md</code></a> · <a href="04.html"><code>65_…架构分40分自查表.md</code></a> · <a href="05.html"><code>66_…故障排除演练库.md</code></a></p>
+配套：<a href="01.html"><a href="01.html"><code>62_…技术文件深度解读</code></a></a> · <a href="04.html"><a href="04.html"><code>65_…架构分40分自查表</code></a></a> · <a href="05.html"><a href="05.html"><code>66_…故障排除演练库</code></a></a></p>
 </blockquote>
 <hr />
 <h2 id="0-10-820830">0. 开赛前 10 分钟（8:20–8:30）</h2>
@@ -325,7 +321,7 @@ ls -la /mnt/efs
 <li>每次只改一个变量，改完立刻验证。</li>
 <li>改之前<strong>备份配置</strong>：<code>cp config.yaml config.yaml.bak.$(date +%s)</code>。</li>
 </ol>
-<p><strong>高频故障</strong>（详见 <a href="05.html"><code>66_…故障排除演练库.md</code></a>）：</p>
+<p><strong>高频故障</strong>（详见 <a href="05.html"><a href="05.html"><code>66_…故障排除演练库</code></a></a>）：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -469,7 +465,7 @@ ls -la /mnt/efs
 
 <footer class="site-foot">
   <span>学习整理，非官方材料；评分细则以赛场裁判表为准。</span>
-  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a></span>
+  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a> · 2026-12</span>
 </footer>
 <script src="assets/site.js"></script>
 </body></html>

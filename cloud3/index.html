@@ -1,57 +1,62 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-fs="m"><head>
+<html lang="zh-CN" data-theme="paper" data-fs="m"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>云计算项目备赛资料 · 第三届山东省职业技能大赛</title>
 <meta name="description" content="依据第三届山东省职业技能大赛云计算项目技术工作文件整理的备赛资料：赛制解读、12 周训练计划、六小时作战手册、架构分自查、故障演练与样题复现。">
 <link rel="stylesheet" href="assets/site.css">
 </head><body>
 <div class="rail" id="rail"></div>
 <header class="site-head"><div class="head-in">
-  <a class="wordmark" href="./">云计算项目备赛资料<span>第三届山东省职业技能大赛</span></a>
-  <nav class="chapters"><a href="01.html"><b>01</b>解读</a><a href="02.html"><b>02</b>计划</a><a href="03.html"><b>03</b>手册</a><a href="04.html"><b>04</b>自查</a><a href="05.html"><b>05</b>排障</a><a href="06.html"><b>06</b>样题</a></nav>
+  <a class="brand" href="./"><b>云计算项目备赛资料</b><span>SD-CLOUD-2026</span></a>
+  <nav class="chapters"><a href="01.html" aria-label="01 解读"><b>01</b>解读</a><a href="02.html" aria-label="02 计划"><b>02</b>计划</a><a href="03.html" aria-label="03 手册"><b>03</b>手册</a><a href="04.html" aria-label="04 自查"><b>04</b>自查</a><a href="05.html" aria-label="05 排障"><b>05</b>排障</a><a href="06.html" aria-label="06 样题"><b>06</b>样题</a></nav>
   <div class="tools">
-    <div class="fs"><span>字号</span>
-      <button data-fs="s" title="小号字">小</button>
-      <button data-fs="m" title="中号字">中</button>
-      <button data-fs="l" title="大号字">大</button>
-    </div>
-    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub</a>
+    <div class="fs"><button data-fs="s" title="小号字">小</button><button data-fs="m" title="中号字">中</button><button data-fs="l" title="大号字">大</button></div>
+    <div class="theme"><button data-theme="paper" title="纸色主题">纸</button><button data-theme="ink" title="墨色主题">墨</button></div>
+    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GITHUB</a>
   </div>
 </div></header>
 
 <section class="cover">
-  <p class="kicker">第三届山东省职业技能大赛 · 云计算项目</p>
+  <p class="doc-id">SD-CLOUD-2026 · <b>00</b> / 06 &nbsp;·&nbsp; 总目录</p>
   <h1>备赛资料</h1>
   <p class="lead">依据《第三届山东省职业技能大赛云计算项目技术工作文件》（2026 年 12 月）整理。赛制与评分构成、训练计划、临场手册、评分自查、故障演练和样题复现，共六部分。</p>
-  <p class="meta">6 篇<i>·</i>约 4.2 万字<i>·</i>2026 年 12 月 17 日更新<i>·</i>在线阅读，无需下载</p>
+  <p class="byline">第三届山东省职业技能大赛 · 云计算项目<i>·</i>约 4.2 万字<i>·</i>2026 年 12 月 17 日更新</p>
   <div class="start">
     <a class="primary" href="01.html">从赛制解读开始</a>
-    <a class="secondary" href="https://github.com/taimagongjie/cloud-computing-mastery/blob/main/05-%E9%A2%98%E5%BA%93%E4%B8%8E%E6%A8%A1%E6%8B%9F%E8%80%83/%E5%85%AC%E5%BC%80%E8%B5%9B%E9%A2%98%E5%BD%92%E6%A1%A3/02_%E5%B1%B1%E4%B8%9C%E7%9C%81%E8%B5%9B/%E7%AC%AC%E4%B8%89%E5%B1%8A%E5%B1%B1%E4%B8%9C%E7%9C%81%E8%81%8C%E4%B8%9A%E6%8A%80%E8%83%BD%E5%A4%A7%E8%B5%9B_%E4%BA%91%E8%AE%A1%E7%AE%97%E9%A1%B9%E7%9B%AE%E6%8A%80%E6%9C%AF%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B6.pdf" target="_blank" rel="noopener">查看官方技术文件（PDF）</a>
+    <a class="secondary" href="https://github.com/taimagongjie/cloud-computing-mastery/blob/main/05-%E9%A2%98%E5%BA%93%E4%B8%8E%E6%A8%A1%E6%8B%9F%E8%80%83/%E5%85%AC%E5%BC%80%E8%B5%9B%E9%A2%98%E5%BD%92%E6%A1%A3/02_%E5%B1%B1%E4%B8%9C%E7%9C%81%E8%B5%9B/%E7%AC%AC%E4%B8%89%E5%B1%8A%E5%B1%B1%E4%B8%9C%E7%9C%81%E8%81%8C%E4%B8%9A%E6%8A%80%E8%83%BD%E5%A4%A7%E8%B5%9B_%E4%BA%91%E8%AE%A1%E7%AE%97%E9%A1%B9%E7%9B%AE%E6%8A%80%E6%9C%AF%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B6.pdf" target="_blank" rel="noopener">官方技术文件（PDF）</a>
   </div>
 </section>
 
 <section class="facts">
   <table>
-    <tr><th>竞赛形式</th><td><b>单人赛</b>，1 人 1 工位，共 16 个工位</td></tr>
-    <tr><th>比赛时长</th><td><b>6 小时</b>（8:30–14:30，午餐 11:40–12:10 计入赛时）</td></tr>
-    <tr><th>评分构成</th><td>面板分 <b>60</b>（GameDay 平台自动）＋架构分 <b>40</b>（裁判评分）</td></tr>
+    <tr><th>形式</th><td><b>单人赛</b>，1 人 1 工位，共 16 个工位</td></tr>
+    <tr><th>时长</th><td><b>6 小时</b>（8:30–14:30，午餐 11:40–12:10 计入赛时）</td></tr>
+    <tr><th>评分</th><td>面板分 <b>60</b>（GameDay 平台自动）＋架构分 <b>40</b>（裁判评分）</td></tr>
     <tr><th>技术栈</th><td>VPC / EC2 / ELB / Auto Scaling / RDS(MySQL) / EFS</td></tr>
   </table>
 </section>
 
 <section class="index">
+  <div class="sec-h"><h2>六小时赛程</h2><span>08:30 — 14:30</span></div>
+  <div class="ruler"><svg viewBox="0 0 700 104" role="img" aria-label="六小时赛程分配"><rect x="6.0" y="40.0" width="688.0" height="18.0" fill="none" stroke="var(--line-2)" stroke-width="1"/><rect x="6.0" y="40.0" width="19.1" height="18.0" fill="var(--ink)" opacity=".10"/><line x1="6.0" y1="40.0" x2="6.0" y2="58.0" stroke="var(--line-2)" stroke-width="0.8"/><text x="6.0" y="30.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-2)" letter-spacing="0.4">08:30</text><rect x="25.1" y="40.0" width="95.6" height="18.0" fill="var(--ink)" opacity=".04"/><line x1="25.1" y1="40.0" x2="25.1" y2="58.0" stroke="var(--line-2)" stroke-width="0.8"/><text x="29.1" y="73.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)" letter-spacing="0.4">网络</text><rect x="120.7" y="40.0" width="133.8" height="18.0" fill="var(--ink)" opacity=".10"/><line x1="120.7" y1="40.0" x2="120.7" y2="58.0" stroke="var(--line-2)" stroke-width="0.8"/><text x="124.7" y="73.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)" letter-spacing="0.4">计算与数据</text><text x="120.7" y="30.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-2)" letter-spacing="0.4">09:30</text><rect x="254.4" y="40.0" width="76.4" height="18.0" fill="var(--ink)" opacity=".04"/><line x1="254.4" y1="40.0" x2="254.4" y2="58.0" stroke="var(--line-2)" stroke-width="0.8"/><text x="258.4" y="73.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)" letter-spacing="0.4">负载</text><text x="254.4" y="30.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-2)" letter-spacing="0.4">10:40</text><rect x="330.9" y="40.0" width="38.2" height="18.0" fill="var(--ink)" opacity=".10"/><line x1="330.9" y1="40.0" x2="330.9" y2="58.0" stroke="var(--line-2)" stroke-width="0.8"/><text x="334.9" y="73.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)" letter-spacing="0.4">EFS</text><rect x="369.1" y="40.0" width="57.3" height="18.0" fill="var(--ink)" opacity=".04"/><line x1="369.1" y1="40.0" x2="369.1" y2="58.0" stroke="var(--line-2)" stroke-width="0.8"/><text x="373.1" y="73.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)" letter-spacing="0.4">午餐</text><text x="369.1" y="30.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-2)" letter-spacing="0.4">11:40</text><rect x="426.4" y="40.0" width="114.7" height="18.0" fill="var(--ink)" opacity=".10"/><line x1="426.4" y1="40.0" x2="426.4" y2="58.0" stroke="var(--line-2)" stroke-width="0.8"/><text x="430.4" y="73.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)" letter-spacing="0.4">弹性</text><text x="426.4" y="30.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-2)" letter-spacing="0.4">12:10</text><rect x="541.1" y="40.0" width="76.4" height="18.0" fill="var(--ink)" opacity=".04"/><line x1="541.1" y1="40.0" x2="541.1" y2="58.0" stroke="var(--line-2)" stroke-width="0.8"/><text x="545.1" y="73.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)" letter-spacing="0.4">排障</text><text x="541.1" y="30.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-2)" letter-spacing="0.4">13:10</text><rect x="617.6" y="40.0" width="47.8" height="18.0" fill="var(--ink)" opacity=".10"/><line x1="617.6" y1="40.0" x2="617.6" y2="58.0" stroke="var(--line-2)" stroke-width="0.8"/><text x="621.6" y="73.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-3)" letter-spacing="0.4">补分</text><text x="617.6" y="30.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-2)" letter-spacing="0.4">13:50</text><rect x="665.3" y="40.0" width="28.7" height="18.0" fill="var(--ink)" opacity=".04"/><line x1="665.3" y1="40.0" x2="665.3" y2="58.0" stroke="var(--line-2)" stroke-width="0.8"/><line x1="694.0" y1="40.0" x2="694.0" y2="58.0" stroke="var(--line-2)" stroke-width="0.8"/><text x="694.0" y="30.0" font-family="var(--mono)" font-size="9.5" fill="var(--ink-2)" text-anchor="end">14:30</text><line x1="6.0" y1="58.0" x2="6.0" y2="62.0" stroke="var(--line-2)" stroke-width="0.8"/><line x1="120.7" y1="58.0" x2="120.7" y2="62.0" stroke="var(--line-2)" stroke-width="0.8"/><line x1="235.3" y1="58.0" x2="235.3" y2="62.0" stroke="var(--line-2)" stroke-width="0.8"/><line x1="350.0" y1="58.0" x2="350.0" y2="62.0" stroke="var(--line-2)" stroke-width="0.8"/><line x1="464.7" y1="58.0" x2="464.7" y2="62.0" stroke="var(--line-2)" stroke-width="0.8"/><line x1="579.3" y1="58.0" x2="579.3" y2="62.0" stroke="var(--line-2)" stroke-width="0.8"/><line x1="694.0" y1="58.0" x2="694.0" y2="62.0" stroke="var(--line-2)" stroke-width="0.8"/></svg></div>
+  <div class="ruler-cap">
+    <span>按《六小时作战手册》的训练分配绘制，官方赛程为 8:30–14:30。</span>
+    <a href="03.html">查看手册 →</a>
+  </div>
+
   <div class="sec-h"><h2>目录</h2><span>CONTENTS</span></div>
   <ol class="list">
-    <li><a href="01.html"><span class="no">01</span><span class="t">技术工作文件解读</span><span class="m">23 分钟</span><span class="d">赛制、能力权重、面板分折算、样题逐条拆解</span></a></li>
-    <li><a href="02.html"><span class="no">02</span><span class="t">零基础 12 周训练计划</span><span class="m">18 分钟</span><span class="d">每周任务、验收标准与 30 天压缩版</span></a></li>
-    <li><a href="03.html"><span class="no">03</span><span class="t">六小时作战手册</span><span class="m">19 分钟</span><span class="d">8:30–14:30 分段时间盒、命令与取舍表</span></a></li>
-    <li><a href="04.html"><span class="no">04</span><span class="t">架构分 40 分自查表</span><span class="m">13 分钟</span><span class="d">逐项拆解、裁判视角与可打印勾选版</span></a></li>
-    <li><a href="05.html"><span class="no">05</span><span class="t">故障排除演练库</span><span class="m">15 分钟</span><span class="d">20 个场景的现象、定位、根因与修复</span></a></li>
-    <li><a href="06.html"><span class="no">06</span><span class="t">样题复现与压测</span><span class="m">11 分钟</span><span class="d">本地复刻服务行为，再搬到 AWS 验证</span></a></li>
+    <li><a href="01.html"><span class="no">01</span><span class="t">技术工作文件解读</span><span class="m">23 MIN</span><span class="d">赛制、能力权重、面板分折算、样题逐条拆解</span></a></li>
+    <li><a href="02.html"><span class="no">02</span><span class="t">零基础 12 周训练计划</span><span class="m">18 MIN</span><span class="d">每周任务、验收标准与 30 天压缩版</span></a></li>
+    <li><a href="03.html"><span class="no">03</span><span class="t">六小时作战手册</span><span class="m">19 MIN</span><span class="d">8:30–14:30 分段时间盒、命令与取舍表</span></a></li>
+    <li><a href="04.html"><span class="no">04</span><span class="t">架构分 40 分自查表</span><span class="m">13 MIN</span><span class="d">逐项拆解、裁判视角与可打印勾选版</span></a></li>
+    <li><a href="05.html"><span class="no">05</span><span class="t">故障排除演练库</span><span class="m">15 MIN</span><span class="d">20 个场景的现象、定位、根因与修复</span></a></li>
+    <li><a href="06.html"><span class="no">06</span><span class="t">样题复现与压测</span><span class="m">11 MIN</span><span class="d">本地复刻服务行为，再搬到 AWS 验证</span></a></li>
   </ol>
 
   <div class="sec-h"><h2>配套实验室</h2><span>LAB</span></div>
-  <p class="sec-note">代码在仓库中，可下载运行；文档页内已给出每个脚本的用途与执行顺序。</p>
+  <p class="sec-note">代码在仓库中，可下载运行；文档页内给出每个脚本的用途与执行顺序。</p>
   <table class="lab-table">
     <tr><td>server.py</td><td>复刻 5 并发、排队、503、MySQL 缓存与 EFS 日志</td></tr>
     <tr><td>loadtest.py</td><td>并发压测，统计 200/503 与 P50/P95/P99</td></tr>

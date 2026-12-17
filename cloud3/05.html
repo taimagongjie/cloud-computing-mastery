@@ -1,38 +1,34 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-fs="m"><head>
+<html lang="zh-CN" data-theme="paper" data-fs="m"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>故障排除演练库 · 云计算项目备赛资料</title>
 <meta name="description" content="20 个场景的现象、定位、根因与修复">
 <link rel="stylesheet" href="assets/site.css">
 </head><body>
 <div class="rail" id="rail"></div>
 <header class="site-head"><div class="head-in">
-  <a class="wordmark" href="./">云计算项目备赛资料<span>第三届山东省职业技能大赛</span></a>
-  <nav class="chapters"><a href="01.html"><b>01</b>解读</a><a href="02.html"><b>02</b>计划</a><a href="03.html"><b>03</b>手册</a><a href="04.html"><b>04</b>自查</a><a class="on" href="05.html"><b>05</b>排障</a><a href="06.html"><b>06</b>样题</a></nav>
+  <a class="brand" href="./"><b>云计算项目备赛资料</b><span>SD-CLOUD-2026</span></a>
+  <nav class="chapters"><a href="01.html" aria-label="01 解读"><b>01</b>解读</a><a href="02.html" aria-label="02 计划"><b>02</b>计划</a><a href="03.html" aria-label="03 手册"><b>03</b>手册</a><a href="04.html" aria-label="04 自查"><b>04</b>自查</a><a class="on" href="05.html" aria-label="05 排障"><b>05</b>排障</a><a href="06.html" aria-label="06 样题"><b>06</b>样题</a></nav>
   <div class="tools">
-    <div class="fs"><span>字号</span>
-      <button data-fs="s" title="小号字">小</button>
-      <button data-fs="m" title="中号字">中</button>
-      <button data-fs="l" title="大号字">大</button>
-    </div>
-    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub</a>
+    <div class="fs"><button data-fs="s" title="小号字">小</button><button data-fs="m" title="中号字">中</button><button data-fs="l" title="大号字">大</button></div>
+    <div class="theme"><button data-theme="paper" title="纸色主题">纸</button><button data-theme="ink" title="墨色主题">墨</button></div>
+    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GITHUB</a>
   </div>
 </div></header>
 
 <div class="shell">
-  <aside class="toc"><p class="toc-h">目录</p><ul><li class="s2"><a href="#_1">排障总纲：先分层，再动手</a></li><li class="s2"><a href="#a-5">A. 网络层（5 个）</a></li><li class="s3"><a href="#a1-alb-503">A1. ALB 返回 503，但实例在跑</a></li><li class="s3"><a href="#a2-ec2">A2. 私有子网 EC2 无法访问外网</a></li><li class="s3"><a href="#a3">A3. 安全组「互相引用」后仍然不通</a></li><li class="s3"><a href="#a4-cidr">A4. 两个子网 CIDR 冲突</a></li><li class="s3"><a href="#a5-ec2">A5. 跳板机连不上私有子网 EC2</a></li><li class="s2"><a href="#b-4">B. 计算层（4 个）</a></li><li class="s3"><a href="#b1-status203exec">B1. 服务起不来：status=203/EXEC</a></li><li class="s3"><a href="#b2-address-already-in-use">B2. 端口被占用：Address already in use</a></li><li class="s3"><a href="#b3-500">B3. 健康检查通过但业务 500</a></li><li class="s3"><a href="#b4">B4. 磁盘满了</a></li><li class="s2"><a href="#c-4">C. 负载与弹性（4 个）</a></li><li class="s3"><a href="#c1-alb-502-bad-gateway">C1. ALB 502 Bad Gateway</a></li><li class="s3"><a href="#c2-alb-504-gateway-timeout">C2. ALB 504 Gateway Timeout</a></li><li class="s3"><a href="#c3-asg">C3. ASG 不扩容</a></li><li class="s3"><a href="#c4-unhealthy">C4. 新实例起来就是 unhealthy</a></li><li class="s2"><a href="#d-4">D. 数据层（4 个）</a></li><li class="s3"><a href="#d1-rdscant-connect-to-mysql-server">D1. 连不上 RDS：Can&#x27;t connect to MySQL server</a></li><li class="s3"><a href="#d2">D2. 表不存在 / 初始化没跑</a></li><li class="s3"><a href="#d3">D3. 写入报主键冲突 / 缓存不生效</a></li><li class="s3"><a href="#d4-efs-mountnfs4-access-denied">D4. EFS 挂载失败：mount.nfs4: access denied</a></li><li class="s2"><a href="#e-3">E. 安全与权限（3 个）</a></li><li class="s3"><a href="#e1-aws">E1. 应用拿不到 AWS 凭证</a></li><li class="s3"><a href="#e2-s3-accessdenied">E2. S3 访问被拒：AccessDenied</a></li><li class="s3"><a href="#e3-22">E3. 22 端口对全网开放（自己埋的雷）</a></li><li class="s2"><a href="#_3">附：一页纸排障速查</a></li><li class="s2"><a href="#_4">训练方法</a></li></ul></aside>
+  <aside class="toc"><p class="toc-h">目录 / CONTENTS</p><ul><li class="s2"><a href="#_1">排障总纲：先分层，再动手</a></li><li class="s2"><a href="#a-5">A. 网络层</a></li><li class="s3"><a href="#a1-alb-503">A1. ALB 返回 503，但实例在跑</a></li><li class="s3"><a href="#a2-ec2">A2. 私有子网 EC2 无法访问外网</a></li><li class="s3"><a href="#a3">A3. 安全组「互相引用」后仍然不通</a></li><li class="s3"><a href="#a4-cidr">A4. 两个子网 CIDR 冲突</a></li><li class="s3"><a href="#a5-ec2">A5. 跳板机连不上私有子网 EC2</a></li><li class="s2"><a href="#b-4">B. 计算层</a></li><li class="s3"><a href="#b1-status203exec">B1. 服务起不来：status=203/EXEC</a></li><li class="s3"><a href="#b2-address-already-in-use">B2. 端口被占用：Address already in use</a></li><li class="s3"><a href="#b3-500">B3. 健康检查通过但业务 500</a></li><li class="s3"><a href="#b4">B4. 磁盘满了</a></li><li class="s2"><a href="#c-4">C. 负载与弹性</a></li><li class="s3"><a href="#c1-alb-502-bad-gateway">C1. ALB 502 Bad Gateway</a></li><li class="s3"><a href="#c2-alb-504-gateway-timeout">C2. ALB 504 Gateway Timeout</a></li><li class="s3"><a href="#c3-asg">C3. ASG 不扩容</a></li><li class="s3"><a href="#c4-unhealthy">C4. 新实例起来就是 unhealthy</a></li><li class="s2"><a href="#d-4">D. 数据层</a></li><li class="s3"><a href="#d1-rdscant-connect-to-mysql-server">D1. 连不上 RDS：Can&#x27;t connect to MySQL server</a></li><li class="s3"><a href="#d2">D2. 表不存在 / 初始化没跑</a></li><li class="s3"><a href="#d3">D3. 写入报主键冲突 / 缓存不生效</a></li><li class="s3"><a href="#d4-efs-mountnfs4-access-denied">D4. EFS 挂载失败：mount.nfs4: access denied</a></li><li class="s2"><a href="#e-3">E. 安全与权限</a></li><li class="s3"><a href="#e1-aws">E1. 应用拿不到 AWS 凭证</a></li><li class="s3"><a href="#e2-s3-accessdenied">E2. S3 访问被拒：AccessDenied</a></li><li class="s3"><a href="#e3-22">E3. 22 端口对全网开放</a></li><li class="s2"><a href="#_3">附：一页纸排障速查</a></li><li class="s2"><a href="#_4">训练方法</a></li></ul></aside>
   <main class="article">
-    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#_1">排障总纲：先分层，再动手</a></li><li class="s2"><a href="#a-5">A. 网络层（5 个）</a></li><li class="s3"><a href="#a1-alb-503">A1. ALB 返回 503，但实例在跑</a></li><li class="s3"><a href="#a2-ec2">A2. 私有子网 EC2 无法访问外网</a></li><li class="s3"><a href="#a3">A3. 安全组「互相引用」后仍然不通</a></li><li class="s3"><a href="#a4-cidr">A4. 两个子网 CIDR 冲突</a></li><li class="s3"><a href="#a5-ec2">A5. 跳板机连不上私有子网 EC2</a></li><li class="s2"><a href="#b-4">B. 计算层（4 个）</a></li><li class="s3"><a href="#b1-status203exec">B1. 服务起不来：status=203/EXEC</a></li><li class="s3"><a href="#b2-address-already-in-use">B2. 端口被占用：Address already in use</a></li><li class="s3"><a href="#b3-500">B3. 健康检查通过但业务 500</a></li><li class="s3"><a href="#b4">B4. 磁盘满了</a></li><li class="s2"><a href="#c-4">C. 负载与弹性（4 个）</a></li><li class="s3"><a href="#c1-alb-502-bad-gateway">C1. ALB 502 Bad Gateway</a></li><li class="s3"><a href="#c2-alb-504-gateway-timeout">C2. ALB 504 Gateway Timeout</a></li><li class="s3"><a href="#c3-asg">C3. ASG 不扩容</a></li><li class="s3"><a href="#c4-unhealthy">C4. 新实例起来就是 unhealthy</a></li><li class="s2"><a href="#d-4">D. 数据层（4 个）</a></li><li class="s3"><a href="#d1-rdscant-connect-to-mysql-server">D1. 连不上 RDS：Can&#x27;t connect to MySQL server</a></li><li class="s3"><a href="#d2">D2. 表不存在 / 初始化没跑</a></li><li class="s3"><a href="#d3">D3. 写入报主键冲突 / 缓存不生效</a></li><li class="s3"><a href="#d4-efs-mountnfs4-access-denied">D4. EFS 挂载失败：mount.nfs4: access denied</a></li><li class="s2"><a href="#e-3">E. 安全与权限（3 个）</a></li><li class="s3"><a href="#e1-aws">E1. 应用拿不到 AWS 凭证</a></li><li class="s3"><a href="#e2-s3-accessdenied">E2. S3 访问被拒：AccessDenied</a></li><li class="s3"><a href="#e3-22">E3. 22 端口对全网开放（自己埋的雷）</a></li><li class="s2"><a href="#_3">附：一页纸排障速查</a></li><li class="s2"><a href="#_4">训练方法</a></li></ul></details>
-    <header class="article-head">
-      <p class="eyebrow">第 05 篇 · 排障</p>
-      <h1>故障排除演练库</h1>
-      <p class="deck">20 个场景的现象、定位、根因与修复</p>
-      <p class="meta">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 15 分钟</p>
-    </header>
+    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#_1">排障总纲：先分层，再动手</a></li><li class="s2"><a href="#a-5">A. 网络层</a></li><li class="s3"><a href="#a1-alb-503">A1. ALB 返回 503，但实例在跑</a></li><li class="s3"><a href="#a2-ec2">A2. 私有子网 EC2 无法访问外网</a></li><li class="s3"><a href="#a3">A3. 安全组「互相引用」后仍然不通</a></li><li class="s3"><a href="#a4-cidr">A4. 两个子网 CIDR 冲突</a></li><li class="s3"><a href="#a5-ec2">A5. 跳板机连不上私有子网 EC2</a></li><li class="s2"><a href="#b-4">B. 计算层</a></li><li class="s3"><a href="#b1-status203exec">B1. 服务起不来：status=203/EXEC</a></li><li class="s3"><a href="#b2-address-already-in-use">B2. 端口被占用：Address already in use</a></li><li class="s3"><a href="#b3-500">B3. 健康检查通过但业务 500</a></li><li class="s3"><a href="#b4">B4. 磁盘满了</a></li><li class="s2"><a href="#c-4">C. 负载与弹性</a></li><li class="s3"><a href="#c1-alb-502-bad-gateway">C1. ALB 502 Bad Gateway</a></li><li class="s3"><a href="#c2-alb-504-gateway-timeout">C2. ALB 504 Gateway Timeout</a></li><li class="s3"><a href="#c3-asg">C3. ASG 不扩容</a></li><li class="s3"><a href="#c4-unhealthy">C4. 新实例起来就是 unhealthy</a></li><li class="s2"><a href="#d-4">D. 数据层</a></li><li class="s3"><a href="#d1-rdscant-connect-to-mysql-server">D1. 连不上 RDS：Can&#x27;t connect to MySQL server</a></li><li class="s3"><a href="#d2">D2. 表不存在 / 初始化没跑</a></li><li class="s3"><a href="#d3">D3. 写入报主键冲突 / 缓存不生效</a></li><li class="s3"><a href="#d4-efs-mountnfs4-access-denied">D4. EFS 挂载失败：mount.nfs4: access denied</a></li><li class="s2"><a href="#e-3">E. 安全与权限</a></li><li class="s3"><a href="#e1-aws">E1. 应用拿不到 AWS 凭证</a></li><li class="s3"><a href="#e2-s3-accessdenied">E2. S3 访问被拒：AccessDenied</a></li><li class="s3"><a href="#e3-22">E3. 22 端口对全网开放</a></li><li class="s2"><a href="#_3">附：一页纸排障速查</a></li><li class="s2"><a href="#_4">训练方法</a></li></ul></details>
+    <p class="doc-id">SD-CLOUD-2026 · <b>05</b> / 06 &nbsp;·&nbsp; 排障</p>
+    <h1>故障排除演练库</h1>
+    <p class="deck">20 个场景的现象、定位、根因与修复</p>
+    <p class="byline">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 15 分钟</p>
     <div class="prose"><blockquote class="note">
 <p>官方样题第四部分：「识别并修复预设的系统异常」。
 用法：让同伴或脚本按场景注入故障，你在 <strong>5 分钟内</strong>完成「现象 → 定位 → 根因 → 修复 → 验证」。
-配套：<a href="03.html"><code>64_…6小时作战手册.md</code></a> 第 8 节。</p>
+配套：<a href="03.html"><a href="03.html"><code>64_…6小时作战手册</code></a></a> 第 8 节。</p>
 </blockquote>
 <hr />
 <h2 id="_1">排障总纲：先分层，再动手</h2>
@@ -286,7 +282,7 @@ showmount -e &lt;efs-dns&gt;
 
 <footer class="site-foot">
   <span>学习整理，非官方材料；评分细则以赛场裁判表为准。</span>
-  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a></span>
+  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a> · 2026-12</span>
 </footer>
 <script src="assets/site.js"></script>
 </body></html>
