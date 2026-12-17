@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>云计算刷题 · 考试宝式</title>
+<style>
+:root{--bg:#0d1014;--s:#161a21;--s2:#1d222b;--b:#2b313c;--t:#eae7e0;--m:#8f97a5;--a:#e8a33d;--ok:#4fb0a5;--bad:#d9604f;--blue:#6aa6d8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:76px}
+#app{max-width:720px;margin:0 auto;padding:16px 16px 0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:34px}
+.top .bk{flex:0 0 auto;width:34px;height:34px;border-radius:9px;border:1px solid var(--b);background:var(--s);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:var(--m)}
+.top .ttl{font-weight:600;font-size:16px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .tm{font-family:Consolas,monospace;font-size:14px;color:var(--a)}
+h1{font-size:22px;margin:6px 0 2px}
+.sub{color:var(--m);font-size:13px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 20px}
+.stat{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:21px;line-height:1.3;color:var(--a);font-family:Consolas,monospace}
+.stat span{font-size:11.5px;color:var(--m)}
+.mode{display:flex;align-items:center;gap:13px;background:var(--s);border:1px solid var(--b);border-radius:13px;padding:14px 16px;margin:9px 0;cursor:pointer;transition:.13s}
+.mode:hover{border-color:var(--a);transform:translateY(-1px)}
+.mode .ic{flex:0 0 38px;height:38px;border-radius:11px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.mode .tx{flex:1;min-width:0}
+.mode .tx b{display:block;font-size:15px;margin-bottom:1px}
+.mode .tx em{font-style:normal;font-size:12.5px;color:var(--m);line-height:1.5;display:block}
+.mode .cnt{font-family:Consolas,monospace;font-size:13px;color:var(--m);flex:0 0 auto}
+.sec{font-size:12px;color:var(--m);letter-spacing:1px;margin:22px 0 8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 13px;border-radius:20px;border:1px solid var(--b);background:var(--s);font-size:13px;cursor:pointer;color:var(--m)}
+.chip:hover{border-color:var(--a);color:var(--t)}
+.prog{height:4px;background:var(--s2);border-radius:2px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;background:var(--a);transition:.25s}
+.meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tag{font-size:11.5px;color:var(--blue);border:1px solid #2a3a4a;border-radius:4px;padding:1px 7px}
+.tag.g{color:var(--ok);border-color:#25453f}
+.tag.o{color:var(--a);border-color:#4a3a20}
+.fav{margin-left:auto;font-size:18px;cursor:pointer;color:var(--m);line-height:1}
+.fav.on{color:var(--a)}
+.q{font-size:17px;line-height:1.8;margin:4px 0 16px;font-weight:500}
+.opt{border:1px solid var(--b);background:var(--s);border-radius:11px;padding:12px 14px;margin:9px 0;cursor:pointer;display:flex;gap:11px;transition:.13s;font-size:15px;line-height:1.7}
+.opt:hover{border-color:#3d4454}
+.opt .k{flex:0 0 22px;height:22px;border-radius:50%;border:1px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--m);font-family:Consolas,monospace;margin-top:1px}
+.opt.pick{border-color:var(--a);background:#1e222b}
+.opt.pick .k{background:var(--a);border-color:var(--a);color:#1a1206;font-weight:700}
+.opt.ok{border-color:var(--ok);background:rgba(79,176,165,.11)}
+.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#08201d;font-weight:700}
+.opt.no{border-color:var(--bad);background:rgba(217,96,79,.11)}
+.opt.no .k{background:var(--bad);border-color:var(--bad);color:#220b08;font-weight:700}
+.fb{border-left:3px solid var(--ok);background:var(--s);border-radius:8px;padding:12px 15px;margin:16px 0;font-size:14px;line-height:1.85}
+.fb.bad{border-left-color:var(--bad)}
+.fb b{display:block;margin-bottom:4px;font-size:14.5px}
+.fb.bad b{color:var(--bad)}.fb b{color:var(--ok)}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#12151b;border-top:1px solid var(--b);padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:30}
+.dock .in{max-width:720px;margin:0 auto;display:flex;gap:9px}
+.dock button{flex:1;font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--b);background:var(--s2);color:var(--t);padding:11px 0;font-size:14.5px}
+.dock button:disabled{opacity:.32;cursor:default}
+.dock button.p{background:var(--a);border-color:var(--a);color:#1a1206;font-weight:700}
+.dock button.g{background:var(--ok);border-color:var(--ok);color:#06201d;font-weight:700}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet .box{background:var(--bg);width:100%;max-width:720px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto}
+.sheet h3{margin:0 0 4px;font-size:16px}
+.sheet .lgd{font-size:12px;color:var(--m);margin-bottom:14px;display:flex;gap:14px;flex-wrap:wrap}
+.lgd i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.cells{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.cell{aspect-ratio:1;border-radius:9px;border:1px solid var(--b);display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:13.5px;cursor:pointer;color:var(--m);background:var(--s)}
+.cell.done{background:#233047;border-color:#34506e;color:#a9c4de}
+.cell.ok{background:rgba(79,176,165,.18);border-color:var(--ok);color:var(--ok)}
+.cell.no{background:rgba(217,96,79,.16);border-color:var(--bad);color:var(--bad)}
+.cell.cur{outline:2px solid var(--a);outline-offset:1px}
+.big{font-size:52px;font-family:Consolas,monospace;font-weight:700;color:var(--a);line-height:1.1;text-align:center;margin:10px 0 2px}
+.bigtx{text-align:center;color:var(--m);font-size:13.5px;margin-bottom:18px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.rgrid div{background:var(--s);border:1px solid var(--b);border-radius:11px;padding:12px 8px;text-align:center}
+.rgrid b{display:block;font-size:20px;font-family:Consolas,monospace}
+.rgrid span{font-size:12px;color:var(--m)}
+.btns{padding:0}
+.btns button{width:100%;font:inherit;cursor:pointer;border-radius:11px;border:1px solid var(--b);background:var(--s2);color:var(--t);padding:13px 0;font-size:15px;margin:9px 0}
+.btns button.p{background:var(--a);border-color:var(--a);color:#1a1206;font-weight:700}
+.w{border:1px solid var(--b);border-radius:11px;padding:12px 14px;margin:10px 0;font-size:14px;background:var(--s)}
+.w .qh{font-size:14.5px;line-height:1.7;margin-bottom:6px}
+.w .ln{font-size:13px;color:var(--m);margin:3px 0}
+.w .ln.y{color:var(--bad)}.w .ln.r{color:var(--ok)}
+.empty{text-align:center;color:var(--m);font-size:14px;padding:60px 20px;line-height:2}
+.mini{font-size:12px;color:var(--m);text-align:center;margin:26px 0 10px}
+.mini a{color:var(--m);text-decoration:underline;cursor:pointer}
+</style></head><body><div id="app"></div><div id="dock"></div><script>
+const Q = [{"s":"赛制","t":"single","q":"本项目竞赛设几个模块？","o":["1个","2个","3个","4个"],"a":[0],"e":"技术文件规定设1个模块，6小时内完成。"},{"s":"赛制","t":"single","q":"竞赛时间安排是？","o":["8:00–14:00","8:30–14:30","9:00–15:00","8:30–12:30"],"a":[1],"e":"8:30–14:30，技能实操6小时。"},{"s":"赛制","t":"single","q":"省赛总成绩由哪两部分组成？","o":["实操100分","GameDay面板60＋架构40","面板80＋架构20","架构60＋面板40"],"a":[1],"e":"面板分60＋架构分40，合计100。"},{"s":"赛制","t":"single","q":"面板分第一名换算后得多少？","o":["100","60","50","30"],"a":[1],"e":"第一名60，最后一名0，中位30。"},{"s":"赛制","t":"single","q":"面板分中位名次得多少？","o":["60","45","30","0"],"a":[2],"e":"中位名次按30计，其余区间内线性折算。"},{"s":"赛制","t":"single","q":"总人数为偶数时中位名次如何算？","o":["总人数/2","总人数/2+1","(总人数+1)/2","总人数-1"],"a":[1],"e":"文件括注：偶数时为 总人数/2+1。"},{"s":"赛制","t":"single","q":"架构分由几名裁判打分？","o":["1名","2名","至少3名为一组","5名以上"],"a":[2],"e":"至少3名独立评分，取平均权重分再乘子项分值。"},{"s":"赛制","t":"single","q":"架构评分权重可取的值是？","o":["0–5","0或1","0–10","1或2"],"a":[1],"e":"0分＝低于行业标准（含未做尝试）；1分＝达到行业标准。"},{"s":"赛制","t":"single","q":"成绩并列时如何排名？","o":["按抽签号","按完成时间，用时短者在前","并列同名次","按架构分"],"a":[1],"e":"并列时依次按完成时间排名。"},{"s":"赛制","t":"single","q":"关于赛题公布？","o":["赛前全部公布","不公布赛题，赛前公布样题","赛后公布","只公布评分表"],"a":[1],"e":"赛题严格保密，赛前公布样题。"},{"s":"规则","t":"single","q":"迟到多久不得入场？","o":["10分钟","20分钟","30分钟","60分钟"],"a":[2],"e":"迟到30分钟以上按自动弃权处理。"},{"s":"规则","t":"tf","q":"允许使用ChatGPT等AIGC工具获取帮助。","o":["正确","错误"],"a":[1],"e":"选手须知第11条明确禁止。"},{"s":"规则","t":"multi","q":"允许带入考场的物品？","o":["竞赛抽签单","身份证","参赛证","手机","纸质资料"],"a":[0,1,2],"e":"除这三样外不得携带任何物品。"},{"s":"规则","t":"tf","q":"午餐时间包含在比赛时间内。","o":["正确","错误"],"a":[0],"e":"11:40–12:10，计入比赛时间。"},{"s":"规则","t":"single","q":"预设工位多少个？","o":["8","12","16","20"],"a":[2],"e":"预设工位数16个。"},{"s":"规则","t":"single","q":"场地总面积？","o":["100.4㎡","128.4㎡","148.4㎡","1284㎡"],"a":[1],"e":"128.4㎡，长12m×宽10.7m。"},{"s":"规则","t":"single","q":"书面申诉时限？","o":["结束后1小时内","24小时内","当场","3天内"],"a":[0],"e":"超时不予受理。"},{"s":"网络","t":"single","q":"10.0.0.0/16 最多能切出多少个 /24？","o":["16","64","256","1024"],"a":[2],"e":"/16到/24差8位，2的8次方＝256。"},{"s":"网络","t":"single","q":"NAT网关部署在哪里？","o":["私有子网","公有子网","VPC外","IGW内"],"a":[1],"e":"放公有子网，供私有子网借道出网。"},{"s":"网络","t":"single","q":"私有子网实例出公网经过谁？","o":["IGW","NAT网关","ALB","DNS"],"a":[1],"e":"私有子网默认路由指向NAT。"},{"s":"网络","t":"single","q":"公有子网 0.0.0.0/0 指向？","o":["NAT","IGW","虚拟私有网关","本地路由"],"a":[1],"e":"公有子网靠互联网网关出网。"},{"s":"网络","t":"single","q":"双AZ＋公有/私有子网至少几张路由表？","o":["1","2","3","4"],"a":[2],"e":"主路由表、公有表、私有表，共3张。"},{"s":"网络","t":"tf","q":"一个子网可以横跨多个可用区。","o":["正确","错误"],"a":[1],"e":"子网只属于一个AZ。"},{"s":"网络","t":"single","q":"双AZ环境下NAT网关数量通常为？","o":["1","2","4","不需要"],"a":[1],"e":"每AZ一个，避免单点。"},{"s":"网络","t":"multi","q":"网络架构设计要考虑哪些？","o":["子网分层","出口设计","安全组与访问控制","CPU型号"],"a":[0,1,2],"e":"考的是架构针对性，不是硬件选型。"},{"s":"网络","t":"single","q":"VPC与外部互通的网关是？","o":["IGW","EBS","IAM","ALB只能对内部"],"a":[0],"e":"IGW是VPC与公网之间的关口。"},{"s":"网络","t":"single","q":"两个VPC之间直接内网互通需要？","o":["对等连接或中转网关","公网IP","快照","安全组全开"],"a":[0],"e":"VPC Peering / Transit Gateway。"},{"s":"搭建","t":"single","q":"技术文件指定用哪些工具连服务器？","o":["FinalShell","PuTTY或Xshell","TeamViewer","浏览器"],"a":[1],"e":"原文：使用PuTTY或者Xshell等工具。"},{"s":"搭建","t":"single","q":"PuTTY连接EC2需要什么格式密钥？","o":[".pem",".ppk",".cer",".key"],"a":[1],"e":"PuTTY用.ppk（PuTTYgen转换）；Xshell可直接用.pem。"},{"s":"搭建","t":"single","q":"用户数据脚本第一行必须是？","o":["#!/bin/sh","#!/bin/bash","#/bin/bash","!!/bin/bash"],"a":[1],"e":"shebang写错脚本不执行。"},{"s":"搭建","t":"multi","q":"云计算运维五大支柱包括？","o":["安全性","效能效率","可靠性","卓越运营","成本最优化"],"a":[0,1,2,3,4],"e":"服务功能搭建的评判维度。"},{"s":"搭建","t":"single","q":"选t3.micro体现哪根支柱？","o":["安全性","可靠性","成本最优化","卓越运营"],"a":[2],"e":"最小够用规格＝成本最优化。"},{"s":"搭建","t":"single","q":"跨两个可用区部署体现哪根支柱？","o":["成本最优化","可靠性","效能效率","卓越运营"],"a":[1],"e":"消除单点，属于可靠性。"},{"s":"搭建","t":"single","q":"打标签＋建监控告警体现哪根支柱？","o":["卓越运营","安全性","成本最优化","可靠性"],"a":[0],"e":"可管理可追溯；标签同时是架构评分点。"},{"s":"搭建","t":"single","q":"安全组只放通必要端口体现？","o":["安全性","可靠性","效能效率","成本最优化"],"a":[0],"e":"最小权限访问控制。"},{"s":"伸缩","t":"single","q":"伸缩组要承接流量必须挂？","o":["弹性IP","目标组","快照","密钥对"],"a":[1],"e":"启动模板、子网、目标组三样对齐。"},{"s":"伸缩","t":"single","q":"架构评分表要求伸缩组至少几个可用区？","o":["1","2","3","4"],"a":[1],"e":"至少双可用区。"},{"s":"伸缩","t":"single","q":"目标跟踪“平均CPU 60%”含义是？","o":["CPU固定60%","超过60%扩容、低于则收缩","只监控","限制上限"],"a":[1],"e":"围绕目标值自动调容量。"},{"s":"伸缩","t":"single","q":"练习环境期望容量建议设为？","o":["1","2","10","50"],"a":[1],"e":"每台都计费，2台足够验证。"},{"s":"伸缩","t":"multi","q":"启动模板通常包含？","o":["AMI","实例类型","密钥对","用户数据","可用区数量"],"a":[0,1,2,3],"e":"可用区由伸缩组选子网决定。"},{"s":"伸缩","t":"single","q":"健康检查不通过的实例会？","o":["被重启","从负载均衡摘除","被删除","换区"],"a":[1],"e":"不再接流量。"},{"s":"伸缩","t":"single","q":"伸缩组最小/最大/期望容量用于？","o":["限制扩缩边界","控制计费","定义AMI","配置DNS"],"a":[0],"e":"防止无限扩张或缩到零。"},{"s":"伸缩","t":"tf","q":"只建伸缩组不挂目标组，实例也能接流量。","o":["正确","错误"],"a":[1],"e":"不挂目标组等于没有入口。"},{"s":"排错","t":"single","q":"目标组全unhealthy最先查？","o":["CPU","健康检查路径是否真实存在","可用区数","密钥"],"a":[1],"e":"路径写错是第一大原因。"},{"s":"排错","t":"multi","q":"故障排除模块要识别的异常包括？","o":["服务中断","性能下降","安全漏洞","代码风格"],"a":[0,1,2],"e":"文件原文列举这三类。"},{"s":"排错","t":"single","q":"服务打不开最先看？","o":["账单","安全组端口、实例状态、进程","标签","语言"],"a":[1],"e":"由外到内逐层排查。"},{"s":"排错","t":"single","q":"服务变慢先看？","o":["监控指标","重建实例","换镜像","改密码"],"a":[0],"e":"先量化再动手。"},{"s":"排错","t":"single","q":"最典型的“安全漏洞”是？","o":["安全组对0.0.0.0/0开放22","规格偏小","没用负载均衡","没打标签"],"a":[0],"e":"全网开放管理端口。"},{"s":"排错","t":"single","q":"RDS连不上先查？","o":["密码复杂度","安全组与子网路由是否放通数据库端口","标签","可用区名"],"a":[1],"e":"先看网络通不通。"},{"s":"存储","t":"single","q":"S3属于哪类存储？","o":["块存储","对象存储","文件存储","磁带"],"a":[1],"e":"按对象（key）存取。"},{"s":"存储","t":"single","q":"EBS属于哪类存储？","o":["对象存储","块存储","文件存储","内存"],"a":[1],"e":"块存储，挂给单台EC2。"},{"s":"存储","t":"single","q":"多台EC2同时读写同一目录该选？","o":["EBS","EFS","S3","实例存储"],"a":[1],"e":"EFS是共享文件存储。"},{"s":"存储","t":"single","q":"S3桶命名规则？","o":["可大写全球唯一","只能小写字母数字连字符且全球唯一","可含空格","必须与账号同名"],"a":[1],"e":"桶名全局唯一。"},{"s":"存储","t":"single","q":"EBS卷只能挂到？","o":["任意区域任意实例","同一可用区的实例","跨区多台","只能挂一次"],"a":[1],"e":"EBS是可用区级资源。"},{"s":"存储","t":"single","q":"不常访问数据自动转归档用？","o":["快照","生命周期策略","版本控制","桶策略"],"a":[1],"e":"按规则转IA/Glacier或删除。"},{"s":"存储","t":"single","q":"防止对象被误覆盖删除用？","o":["版本控制","静态托管","传输加速","跨区复制"],"a":[0],"e":"保留历史版本可回溯。"},{"s":"存储","t":"single","q":"EBS扩容后还要做什么？","o":["无需操作","在系统内扩展文件系统","重装系统","重建实例"],"a":[1],"e":"resize2fs/xfs_growfs 后才见新容量。"},{"s":"存储","t":"single","q":"数据库数据文件放哪最合适？","o":["S3","EBS","临时盘","内存盘"],"a":[1],"e":"需要低延迟块设备。"},{"s":"存储","t":"single","q":"系统卷跨区备份常用？","o":["EBS快照","对象标签","安全组","路由表"],"a":[0],"e":"快照可复制到其他区域。"},{"s":"数据库","t":"single","q":"RDS相比自建的主要优势？","o":["不用SQL","自动备份、补丁与高可用托管","免费","不需要网络"],"a":[1],"e":"托管掉运维负担。"},{"s":"数据库","t":"single","q":"RDS多可用区部署作用是？","o":["提升读性能","高可用与自动故障切换","省钱","扩大存储"],"a":[1],"e":"读扩展要用只读副本。"},{"s":"数据库","t":"single","q":"读压力大该加什么？","o":["只读副本","安全组","更大EBS","换区域"],"a":[0],"e":"只读副本分担读流量。"},{"s":"数据库","t":"single","q":"DynamoDB属于？","o":["关系型","键值/文档型NoSQL","图数据库","时序库"],"a":[1],"e":"全托管NoSQL。"},{"s":"数据库","t":"single","q":"MySQL默认端口？","o":["1433","3306","5432","27017"],"a":[1],"e":"PostgreSQL 5432、SQLServer 1433、Mongo 27017。"},{"s":"数据库","t":"single","q":"创建RDS前必须先准备？","o":["安全组与DB子网组","负载均衡","CloudFront","密钥对"],"a":[0],"e":"RDS要放进子网组。"},{"s":"数据库","t":"single","q":"RDS应部署在？","o":["公有子网","私有子网","IGW","边缘"],"a":[1],"e":"数据库不对外暴露。"},{"s":"数据库","t":"single","q":"用快照恢复的正确做法？","o":["覆盖原实例","用快照建新实例再切换","删快照","重装"],"a":[1],"e":"先验证再切流量。"},{"s":"数据库","t":"single","q":"RDS静态加密用？","o":["KMS密钥","安全组","路由表","用户密码"],"a":[0],"e":"KMS托管密钥。"},{"s":"数据库","t":"single","q":"报“连接数超限”应先？","o":["扩容规格或加连接池","重启网络","改DNS","删库"],"a":[0],"e":"容量问题。"},{"s":"身份","t":"single","q":"EC2上的应用访问S3最安全的做法？","o":["密钥写进代码","给实例附加IAM角色","用根账号密钥","桶设为公开"],"a":[1],"e":"角色下发临时凭证。"},{"s":"身份","t":"single","q":"IAM角色的特点是？","o":["无长期凭证，供服务或受信方临时担任","只能人用","不能绑策略","和用户一样"],"a":[0],"e":"通过信任策略被担任。"},{"s":"身份","t":"single","q":"IAM策略本质是？","o":["一段JSON","Shell脚本","数据库表","证书"],"a":[0],"e":"用Effect/Action/Resource描述。"},{"s":"身份","t":"single","q":"最小权限原则指？","o":["给管理员权限","只授予必需的最小权限","全员只读","关闭所有"],"a":[1],"e":"安全基线。"},{"s":"身份","t":"single","q":"根账号正确用法？","o":["日常都用","开MFA且只做极少数管理操作","团队共享","写进脚本"],"a":[1],"e":"根权限不可限制。"},{"s":"身份","t":"single","q":"记录谁调用了哪个API用？","o":["CloudTrail","CloudFront","CloudFormation","CloudWatch"],"a":[0],"e":"API审计日志。"},{"s":"身份","t":"single","q":"安全组与NACL区别？","o":["安全组子网级无状态","安全组实例级有状态，NACL子网级无状态","完全一样","NACL只能拒绝"],"a":[1],"e":"记住“组有状态、ACL无状态”。"},{"s":"身份","t":"single","q":"密钥泄露第一步？","o":["停用并轮换","观察几天","改密码","通知客户"],"a":[0],"e":"先止损再审计。"},{"s":"身份","t":"single","q":"跨账号访问通常通过？","o":["共享密码","IAM角色与信任策略","开放公网","复制密钥"],"a":[1],"e":"信任策略是关键。"},{"s":"身份","t":"single","q":"MFA的作用？","o":["加快登录","密码之外再加一层验证","替代密码","加密数据"],"a":[1],"e":"降低账号被盗风险。"},{"s":"身份","t":"single","q":"S3桶被设为公开可读的风险？","o":["费用变高","数据泄露","上传变慢","不能版本控制"],"a":[1],"e":"应开启公共访问阻止。"},{"s":"身份","t":"single","q":"IAM策略Effect可取？","o":["Allow或Deny","true/false","read/write","on/off"],"a":[0],"e":"显式Deny优先。"},{"s":"监控","t":"single","q":"采集CPU指标并告警用？","o":["CloudWatch","CloudTrail","KMS","Route53"],"a":[0],"e":"指标、告警、日志、仪表盘。"},{"s":"监控","t":"single","q":"告警发邮件短信通常配合？","o":["SNS","S3","EBS","IAM"],"a":[0],"e":"告警动作推送到SNS主题。"},{"s":"监控","t":"single","q":"集中收集应用日志用？","o":["CloudWatch Logs","快照","安全组","启动模板"],"a":[0],"e":"可设保留期。"},{"s":"监控","t":"single","q":"日志保留期过长会？","o":["成本上升","数据丢失","无法查询","影响安全组"],"a":[0],"e":"按合规要求设保留期。"},{"s":"监控","t":"single","q":"不开22端口也能登实例用？","o":["SSM Session Manager","Telnet","FTP","RDP"],"a":[0],"e":"免跳板机、无公网IP。"},{"s":"监控","t":"single","q":"按固定时间触发任务用？","o":["EventBridge定时规则","安全组","路由表","快照"],"a":[0],"e":"cron式调度。"},{"s":"监控","t":"single","q":"多服务指标集中展示用？","o":["CloudWatch仪表盘","桶策略","NACL","AMI"],"a":[0],"e":"Dashboard聚合。"},{"s":"监控","t":"single","q":"监控告警体系对应哪根支柱？","o":["卓越运营","成本最优化","安全性","可靠性"],"a":[0],"e":"可观测性与持续改进。"},{"s":"监控","t":"single","q":"自定义业务指标怎么进CloudWatch？","o":["PutMetricData上报","无法上报","只看系统指标","写日志即可"],"a":[0],"e":"自定义指标同样可告警。"},{"s":"自动化","t":"single","q":"CloudFormation的定位是？","o":["基础设施即代码","数据库","监控","CDN"],"a":[0],"e":"模板声明资源，可重复创建。"},{"s":"自动化","t":"single","q":"用模板管理基础设施最大好处？","o":["不花钱","环境可重复、可版本化、可回滚","不需要网络","不需要权限"],"a":[1],"e":"消除手工差异。"},{"s":"自动化","t":"single","q":"查看S3桶列表的命令？","o":["aws s3 ls","aws s3 list","aws ec2 ls","aws s3 show"],"a":[0],"e":"aws s3 ls。"},{"s":"自动化","t":"single","q":"查看EC2实例信息的命令？","o":["aws ec2 describe-instances","aws ec2 ls","aws ec2 show","aws ec2 list"],"a":[0],"e":"describe-* 是查询类命名规律。"},{"s":"自动化","t":"single","q":"脚本可重复执行且不产生副作用叫？","o":["幂等","递归","并发","编译"],"a":[0],"e":"自动化的基本要求。"},{"s":"自动化","t":"single","q":"新实例开机自动装环境最直接手段？","o":["用户数据脚本","手工SSH","快照","安全组"],"a":[0],"e":"配合启动模板可批量复制。"},{"s":"自动化","t":"single","q":"启动模板改了如何影响已有伸缩组？","o":["自动生效","需新版本并更新伸缩组","无法修改","重建VPC"],"a":[1],"e":"模板是版本化的。"},{"s":"自动化","t":"single","q":"基础设施自动化对应哪根支柱？","o":["卓越运营","安全性","可靠性","成本最优化"],"a":[0],"e":"减少人工、提升一致性。"},{"s":"Linux","t":"single","q":"查看httpd服务状态？","o":["systemctl status httpd","ls httpd","cat httpd","run httpd"],"a":[0],"e":"systemctl 管服务。"},{"s":"Linux","t":"single","q":"查看监听端口？","o":["ss -lntp","ps -ef","df -h","free -h"],"a":[0],"e":"含监听进程信息。"},{"s":"Linux","t":"single","q":"权限755表示？","o":["属主rwx，组和其他r-x","所有人可写","属主只读","属主执行其他无权限"],"a":[0],"e":"7=rwx，5=r-x。"},{"s":"Linux","t":"single","q":"修改文件所有者用？","o":["chown","chmod","umask","chgrp只能改组"],"a":[0],"e":"chown属主，chmod权限。"},{"s":"Linux","t":"single","q":"SSH私钥权限应为？","o":["777","644","600","555"],"a":[2],"e":"权限过宽会拒绝使用。"},{"s":"Linux","t":"single","q":"磁盘写满先看什么？","o":["df -h","ls -l","ps -ef","whoami"],"a":[0],"e":"再看du定位大目录。"},{"s":"Linux","t":"single","q":"看内存用？","o":["free -h","df -h","lsblk","id"],"a":[0],"e":"按进程看用top。"},{"s":"Linux","t":"single","q":"系统日志常见目录？","o":["/var/log","/etc","/opt","/tmp"],"a":[0],"e":"messages、secure、httpd等。"},{"s":"Linux","t":"single","q":"周期任务用？","o":["crontab -e","systemctl","mount","chmod"],"a":[0],"e":"分钟级调度。"},{"s":"Linux","t":"single","q":"开机自动挂载写入？","o":["/etc/fstab","/etc/hosts","/etc/passwd","/etc/resolv.conf"],"a":[0],"e":"fstab定义挂载。"},{"s":"Linux","t":"single","q":"RHEL系装包用？","o":["yum或dnf","apt","brew","pip"],"a":[0],"e":"Debian系用apt。"},{"s":"Linux","t":"single","q":"启动并设开机自启用？","o":["systemctl enable --now 服务名","systemctl stop 服务名","service --now","chkconfig off"],"a":[0],"e":"enable＝自启，--now＝立即启动。"},{"s":"架构","t":"single","q":"消除单点故障的核心思路？","o":["冗余＋故障切换","都放一台机器","关掉监控","减少可用区"],"a":[0],"e":"多实例、多AZ、健康检查与自动替换。"},{"s":"架构","t":"single","q":"RTO指的是？","o":["恢复所需时间","可容忍的数据丢失量","读吞吐","超时时间"],"a":[0],"e":"RPO才是数据丢失容忍度。"},{"s":"架构","t":"single","q":"应用能水平扩展的前提通常是？","o":["无状态、会话外置","单机部署","本地文件存会话","固定IP"],"a":[0],"e":"会话放Redis或数据库。"},{"s":"架构","t":"single","q":"蓝绿部署的核心是？","o":["两套环境并行、切流量发布","同时改所有机器","停服发布","只在一台试"],"a":[0],"e":"出问题切回。"},{"s":"架构","t":"single","q":"CloudFront的主要作用是？","o":["内容分发与边缘缓存","数据库","密钥管理","日志审计"],"a":[0],"e":"降低延迟、减轻源站压力。"},{"s":"架构","t":"single","q":"纵向扩展指？","o":["提升单机规格","增加机器数量","加可用区","加缓存"],"a":[0],"e":"横向＝加机器。"},{"s":"架构","t":"single","q":"后端实例还需要各自公网IP吗？","o":["需要","不需要，后端私有、由负载均衡对外","必须弹性IP","必须开22"],"a":[1],"e":"标准架构是后端私有化。"},{"s":"架构","t":"single","q":"跨区域容灾最关键是？","o":["数据复制与切换预案","多买机器","改安全组","加标签"],"a":[0],"e":"没有数据复制就只是空环境。"},{"s":"排错","t":"single","q":"22端口连不上最先查？","o":["安全组是否放通22与来源IP","标签","CPU型号","桶策略"],"a":[0],"e":"再看实例状态、公网IP、密钥。"},{"s":"排错","t":"single","q":"ALB返回502通常意味着？","o":["后端进程没起或端口不通","证书过期","DNS错","安全组全封"],"a":[0],"e":"网关拿到无效后端响应。"},{"s":"排错","t":"single","q":"HTTPS报证书错误先查？","o":["证书是否过期、域名是否匹配","磁盘","CPU","IAM"],"a":[0],"e":"过期与域名不符最常见。"},{"s":"排错","t":"single","q":"进程突然被杀可能是？","o":["内存不足触发OOM","磁盘太满","DNS错误","没打标签"],"a":[0],"e":"查dmesg与messages。"},{"s":"排错","t":"single","q":"域名解析不到先查？","o":["DNS记录与托管区","CPU","EBS容量","桶版本"],"a":[0],"e":"确认记录类型、值、TTL。"},{"s":"排错","t":"single","q":"最合理的排查顺序是？","o":["网络→实例状态→进程→应用日志","随便猜","先重装","先改代码"],"a":[0],"e":"由外到内收敛。"},{"s":"排错","t":"single","q":"修完故障后最重要的一步？","o":["记录原因与修复并验证","关掉监控","删日志","重启全部"],"a":[0],"e":"可追溯才是闭环。"},{"s":"理论A","t":"single","q":"云计算五种基本特征中，不包括以下哪项？","o":["按需自助服务","广泛的网络接入","资源池化","设备必须专用"],"a":[3],"e":"D（设备必须专用）。云计算五大基本特征（NIST 定义）：按需自助服务、广泛的网络接入、资源池化、快速弹性、可计量服务。\"设备必须专用\"与资源共享相反。"},{"s":"理论A","t":"single","q":"下列哪项属于 IaaS（基础设施即服务）的典型应用？","o":["使用在线 Office 编辑文档","租赁云服务器部署自己的系统","使用云盘存照片","使用 Gmail 收发邮件"],"a":[1],"e":"B（租赁云服务器部署系统）。IaaS = 提供基础设施（计算/存储/网络），用户自己装系统部署应用；在线 Office、邮箱、云盘相册都是 SaaS。"},{"s":"理论A","t":"single","q":"私有云的主要特点是？","o":["面向公众开放","必须付费才能用","仅供单一组织内部使用","无法虚拟化"],"a":[2],"e":"C（仅供单一组织内部使用）。私有云为单一组织专属，不面向公众；是否付费、能否虚拟化都不是定义特征。"},{"s":"理论A","t":"single","q":"虚拟化技术的主要作用是？","o":["提升音质","加密邮件","增大屏幕","一台物理机运行多台虚拟机"],"a":[3],"e":"D（一台物理机运行多台虚拟机）。虚拟化通过 Hypervisor 把一台物理机抽象成多台逻辑虚拟机，其余选项与虚拟化无关。"},{"s":"理论A","t":"single","q":"Linux 中超级管理员账户名是？","o":["admin","root","guest","user"],"a":[1],"e":"B（root）。Linux 超级管理员用户名是 root（UID=0）；admin/guest/user 不是 Linux 默认管理员。"},{"s":"理论A","t":"single","q":"FTP 服务的主要用途是？","o":["收发邮件","文件上传下载","播放视频","编译程序"],"a":[1],"e":"B（文件上传下载）。FTP = File Transfer Protocol，文件传输协议；收发邮件是 SMTP/POP3/IMAP。"},{"s":"理论A","t":"single","q":"在 Linux 中，查看系统 IP 地址配置的命令是？","o":["ip addr","ping 127.0.0.1","ls /var/www","ps aux"],"a":[0],"e":"A（ip addr）。现代 Linux（CentOS 7 等）标准命令是 ip addr；ping 测连通性，ls 看文件，ps 看进程。"},{"s":"理论A","t":"single","q":"Linux 中给文件添加可执行权限的命令是？","o":["chown +x 文件名","chmod +x 文件名","chgrp +x 文件名","umask +x 文件名"],"a":[1],"e":"B（chmod +x 文件名）。chmod 改权限；chown 改属主；chgrp 改属组；umask 设默认权限掩码，都不能加执行权限。"},{"s":"理论A","t":"single","q":"网站服务器默认的 HTTP 端口号是？","o":["80","443","22","3306"],"a":[0],"e":"A（80）。HTTP=80，HTTPS=443，SSH=22，MySQL=3306。"},{"s":"理论A","t":"single","q":"Proxmox VE（PVE）基于哪两项虚拟化技术？","o":["KVM 和 LXC","VMware 和 Hyper-V","Docker 和 K8s","Xen 和 ESXi"],"a":[0],"e":"A（KVM 和 LXC）。PVE 基于 Debian，用 KVM 做完全虚拟化、LXC 做容器虚拟化。"},{"s":"理论A","t":"single","q":"IP 地址 10.0.1.0/24 的网段中，可用的主机 IP 数量是？","o":["253","256","254","255"],"a":[2],"e":"C（254）。/24 网段共 256 个地址，减去网络地址（主机位全0）和广播地址（主机位全1），可用 254 个。"},{"s":"理论A","t":"single","q":"RAID5 阵列至少需要几块硬盘？","o":["1","2","3","4"],"a":[2],"e":"C（3）。RAID5 至少 3 块盘（分布式奇偶校验，允许坏 1 块）；RAID1（镜像）最少 2 块。"},{"s":"理论A","t":"single","q":"Linux 中把时区设置为上海的命令是？","o":["date -z Asia/Shanghai","timedatectl set-timezone Asia/Shanghai","tzconfig 上海","time set +8"],"a":[1],"e":"B（timedatectl set-timezone Asia/Shanghai）。CentOS 7 标准做法；date 无 -z 选项。"},{"s":"理论A","t":"single","q":"验证本机网页服务是否返回 HTTP 200 的命令是？","o":["ping 127.0.0.1","ls /var/www","ps aux","curl -I http://127.0.0.1/"],"a":[3],"e":"D（curl -I http://127.0.0.1/）。curl -I 只取响应头，能看到 HTTP/1.1 200 OK；ping 只测网络通。"},{"s":"理论A","t":"single","q":"静态 IP 地址在服务器重启后会？","o":["改变","保持不变","随机变化","变成 0.0.0.0"],"a":[1],"e":"B（保持不变）。静态 IP 手工写在配置文件里，重启不变；会变的是 DHCP 动态获取的 IP。"},{"s":"理论A","t":"single","q":"在 PVE 中开启 Qemu Guest Agent（客户机代理）的主要作用是？","o":["增大虚拟机磁盘","加快 CPU 速度","让宿主机与虚拟机协同（获取 IP、安全关机等）","帮助安装操作系统"],"a":[2],"e":"C（宿主机与虚拟机协同）。Qemu Guest Agent 让 PVE 获取虚拟机内 IP、安全关机等；不改磁盘、CPU，也不装系统。"},{"s":"理论A","t":"single","q":"云计算按部署模式分类，不包括？","o":["公有云","私有云","混合云","局域网云"],"a":[3],"e":"D（局域网云）。云计算部署模式：公有云、私有云、混合云（有的教材加社区云）；\"局域网云\"不是标准分类。"},{"s":"理论A","t":"single","q":"Docker 中用于编排（管理）多容器应用的工具是？","o":["Dockerfile","Docker Compose","docker build","docker run"],"a":[1],"e":"B（Docker Compose）。Compose 用 YAML 定义并编排多个容器；Dockerfile 是构建镜像的脚本。"},{"s":"理论A","t":"single","q":"Linux 中查看当前运行进程的命令是？","o":["ls","cd","mkdir","ps"],"a":[3],"e":"D（ps）。ps 查看进程快照（ps aux），top 动态看；ls/cd/mkdir 是文件操作。"},{"s":"理论A","t":"single","q":"默认网关的作用是？","o":["跨网段（访问其他网段/外网）转发数据","给电脑分配 IP","解析域名","存储文件"],"a":[0],"e":"A（跨网段转发数据）。网关是不同网段之间转发数据的出口；分配 IP 是 DHCP，解析域名是 DNS。"},{"s":"理论B","t":"single","q":"Linux 中超级管理员账户 root 的 UID 是？","o":["0","1","1000","500"],"a":[0],"e":"A（0）。root 的 UID 固定为 0，UID=0 即超级用户权限；普通用户从 1000 起。"},{"s":"理论B","t":"single","q":"FTP 服务默认使用的（控制）端口是？","o":["21","80","22","3306"],"a":[0],"e":"A（21）。FTP 控制端口 21（数据端口 20 / 动态端口）；22 是 SSH。"},{"s":"理论B","t":"single","q":"在 Linux 中，显示文件详细权限信息的命令是？","o":["ls -a","ls -l","cd","pwd"],"a":[1],"e":"B（ls -l）。ls -l 显示详细列表（含 rwx 权限位）；ls -a 显示隐藏文件。"},{"s":"理论B","t":"single","q":"Linux 中把文件权限设为 600（仅属主可读写）的命令是？","o":["chmod 777 文件","chown 600 文件","chmod 600 文件","umask 600"],"a":[2],"e":"C（chmod 600 文件）。600 = 属主 rw-、组和其他无权限；chown 改属主不能设权限；umask 只影响新建文件的默认权限。"},{"s":"理论B","t":"single","q":"HTTPS 协议默认的端口号是？","o":["80","443","8080","21"],"a":[1],"e":"B（443）。HTTPS = HTTP over TLS，默认 443；80 是 HTTP。"},{"s":"理论B","t":"single","q":"PVE 的 Web 管理界面默认端口是？","o":["80","8006","8080","443"],"a":[1],"e":"B（8006）。PVE Web 管理端口固定 8006，且走 HTTPS。"},{"s":"理论B","t":"single","q":"IP 地址 192.168.5.0/24 的网络号（网络地址）是？","o":["192.168.5.1","192.168.5.0","192.168.0.0","192.168.5.255"],"a":[1],"e":"B（192.168.5.0）。网络号 = 主机位全 0；192.168.5.255 是广播地址，192.168.5.1 是第一个可用主机地址。"},{"s":"理论B","t":"single","q":"RAID1 阵列至少需要几块硬盘？","o":["2","1","3","4"],"a":[0],"e":"A（2）。RAID1 = 两块盘镜像，最少 2 块；RAID5 才是最少 3 块。"},{"s":"理论B","t":"single","q":"Linux 中查看当前时区的命令是？","o":["date -z","timezone","tz","timedatectl"],"a":[3],"e":"D（timedatectl）。直接执行 timedatectl 显示当前时区/时间/NTP 状态。"},{"s":"理论B","t":"single","q":"查看本机监听端口（如 80）的命令是？","o":["ls -l","top","ss -ltn","df -h"],"a":[2],"e":"C（ss -ltn）。ss 看监听端口（l=listening，t=tcp，n=数字端口）；ls/top/df 都不看端口。"},{"s":"理论B","t":"single","q":"DHCP 自动获取的 IP 在租约到期后可能？","o":["改变","永久不变","变成 127.0.0.1","消失"],"a":[0],"e":"A（改变）。DHCP 租约到期续租可能拿到不同 IP；静态 IP 才不变。"},{"s":"理论B","t":"single","q":"配置本地 yum 源时，repo 文件的 baseurl 应指向？","o":["网站首页","挂载目录（如 file:///mnt/cdrom）","日志目录","用户主目录"],"a":[1],"e":"B（挂载目录）。本地源 baseurl 指向 DVD 挂载点，如 baseurl=file:///mnt/cdrom。"},{"s":"理论B","t":"single","q":"Docker 中用于构建镜像的文件是？","o":["Dockerfile","docker-compose.yml",".env","Makefile"],"a":[0],"e":"A（Dockerfile）。Dockerfile 是镜像构建脚本；docker-compose.yml 是多容器编排描述。"},{"s":"理论B","t":"single","q":"Linux 中查看 systemd 服务日志的命令是？","o":["cp","mv","journalctl","ls"],"a":[2],"e":"C（journalctl）。systemd 体系统一用 journalctl 查服务日志（如 journalctl -u httpd）。"},{"s":"理论B","t":"single","q":"DNS 服务器的作用是？","o":["分配 IP 地址","加密数据","跨网段转发","解析域名"],"a":[3],"e":"D（解析域名）。DNS 把域名翻译成 IP；分配 IP 是 DHCP，跨网段转发是网关/路由。"}];
+
+const KEY='kbt_v1';
+let S={fav:[],wrong:[],stats:{ans:0,right:0,day:{},streak:0,last:''},seq:0};
+try{const r=localStorage.getItem(KEY); if(r){const o=JSON.parse(r); S={...S,...o}; S.stats={...S.stats,...(o.stats||{})};}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const LET='ABCDEF';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+
+// 视图状态
+let V={view:'home',mode:'seq',list:[],idx:0,picked:{},judged:{},t0:0,timer:null,exam:false,result:null,review:null};
+
+// ---------- 首页 ----------
+function home(){
+  clearInterval(V.timer); V.timer=null;
+  const rate=S.stats.ans? Math.round(S.stats.right/S.stats.ans*100):0;
+  const secs={}; Q.forEach((q,i)=>{ (secs[q.s]=secs[q.s]||[]).push(i); });
+  let h=`<div style="text-align:center;padding:6px 0 2px"><div style="font-size:30px">📝</div>
+  <h1>云计算刷题</h1><p class="sub">共 ${Q.length} 题 · 13 个板块 · 单选 / 多选 / 判断</p></div>`;
+  h+=`<div class="stats">
+    <div class="stat"><b>${S.stats.ans}</b><span>累计答题</span></div>
+    <div class="stat"><b>${rate}%</b><span>正确率</span></div>
+    <div class="stat"><b>${S.stats.streak||0}</b><span>连续天数</span></div>
+  </div>`;
+  h+=`<div class="sec">练习模式</div>`;
+  h+=modeCard('seq','📖','顺序练习','从上次位置继续，一题一题过',`${Math.min(S.seq,Q.length)}/${Q.length}`);
+  h+=modeCard('rand','🎲','随机练习','打乱顺序，防止记住题号',Q.length+' 题');
+  h+=modeCard('exam','⏱','模拟考试','抽 30 题，限时作答，交卷后统一出分','30 题');
+  h+=`<div class="sec">专项</div>`;
+  h+=modeCard('wrong','❌','错题重练','答错的题自动进这里',S.wrong.length+' 题');
+  h+=modeCard('fav','⭐','我的收藏','手动标记的重点题',S.fav.length+' 题');
+  h+=`<div class="sec">按板块练习</div><div class="chips">`;
+  Object.entries(secs).forEach(([k,v])=>{ h+=`<div class="chip" onclick="startSec('${k.replace(/'/g,"\\'")}')">${k} ${v.length}</div>`; });
+  h+=`</div>`;
+  h+=`<div class="mini">数据存在本机浏览器 · <a onclick="resetAll()">清空所有记录</a></div>`;
+  $('app').innerHTML=h; $('dock').innerHTML='';
+  V.view='home';
+}
+function modeCard(m,ic,t,d,cnt){
+  return `<div class="mode" onclick="start('${m}')"><div class="ic">${ic}</div>
+  <div class="tx"><b>${t}</b><em>${d}</em></div><div class="cnt">${cnt}</div></div>`;
+}
+
+// ---------- 开始 ----------
+function start(mode){
+  let list=[];
+  if(mode==='seq') list=Q.map((_,i)=>i);
+  else if(mode==='rand') list=shuffle(Q.map((_,i)=>i));
+  else if(mode==='exam') list=shuffle(Q.map((_,i)=>i)).slice(0,30);
+  else if(mode==='wrong') list=S.wrong.slice();
+  else if(mode==='fav') list=S.fav.slice();
+  if(!list.length){ alert(mode==='wrong'?'还没有错题，先去练几题。':'还没有收藏，答题时点右上角星标。'); return; }
+  V.mode=mode; V.list=list; V.idx=(mode==='seq')?Math.min(S.seq,list.length-1):0;
+  V.picked={}; V.judged={}; V.exam=(mode==='exam'); V.result=null; V.t0=Date.now();
+  clearInterval(V.timer);
+  if(V.exam){ V.timer=setInterval(tick,1000); }
+  V.view='quiz'; quiz();
+}
+function startSec(sec){
+  const list=Q.map((q,i)=>[q,i]).filter(x=>x[0].s===sec).map(x=>x[1]);
+  V.mode='sec'; V.list=list; V.idx=0; V.picked={}; V.judged={}; V.exam=false; V.view='quiz';
+  clearInterval(V.timer); quiz();
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+// ---------- 答题 ----------
+function tick(){
+  const el=document.getElementById('tm');
+  if(el){ const s=Math.floor((Date.now()-V.t0)/1000); el.textContent=fmt(s); }
+}
+function fmt(s){ const m=Math.floor(s/60); const r=s%60; return m+':'+String(r).padStart(2,'0'); }
+
+function quiz(){
+  const qid=V.list[V.idx], q=Q[qid];
+  const isMulti=q.a.length>1;
+  const judged=!!V.judged[qid];
+  const picked=V.picked[qid]||[];
+  const modeName={seq:'顺序练习',rand:'随机练习',exam:'模拟考试',wrong:'错题重练',fav:'收藏练习',sec:'板块练习'}[V.mode]||'练习';
+  let h=`<div class="top"><div class="bk" onclick="quit()">←</div>
+    <div class="ttl">${modeName}</div>`;
+  if(V.exam) h+=`<div class="tm" id="tm">${fmt(Math.floor((Date.now()-V.t0)/1000))}</div>`;
+  h+=`</div>`;
+  h+=`<div class="prog"><i style="width:${(V.idx+1)/V.list.length*100}%"></i></div>`;
+  h+=`<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--m);margin-bottom:10px">
+    <span>第 ${V.idx+1} / ${V.list.length} 题</span><span>${q.t==='multi'?'多选题':q.t==='tf'?'判断题':'单选题'}</span></div>`;
+  h+=`<div class="meta"><span class="tag">${q.s}</span>${isMulti?'<span class="tag o">多选，选完点确认</span>':''}
+    <span class="fav ${S.fav.includes(qid)?'on':''}" onclick="toggleFav()">${S.fav.includes(qid)?'★':'☆'}</span></div>`;
+  h+=`<div class="q">${esc(q.q)}</div>`;
+  q.o.forEach((o,i)=>{
+    let cls='opt';
+    if(judged){
+      const right=q.a.includes(i);
+      if(right) cls+=' ok';
+      else if(picked.includes(i)) cls+=' no';
+    } else if(picked.includes(i)) cls+=' pick';
+    h+=`<div class="${cls}" onclick="pick(${i})"><div class="k">${LET[i]}</div><div>${esc(o)}</div></div>`;
+  });
+  if(judged){
+    const right=same(picked.slice().sort(),q.a.slice().sort());
+    h+=`<div class="fb ${right?'':'bad'}"><b>${right?'✓ 回答正确':'✗ 回答错误　正确答案：'+q.a.map(i=>LET[i]).join('')}</b>${esc(q.e||'')}</div>`;
+  }else if(isMulti && picked.length && !V.exam){
+    h+=`<div class="btns"><button class="p" onclick="judgeMulti()">确认答案</button></div>`;
+  }
+  $('app').innerHTML=h;
+  let d=`<div class="in">
+    <button onclick="go(-1)" ${V.idx===0?'disabled':''}>上一题</button>
+    <button onclick="sheet()">答题卡</button>`;
+  if(V.exam){
+    const done=Object.keys(V.picked).length;
+    d+=`<button class="p" onclick="submit()">交卷 ${done}/${V.list.length}</button>`;
+  }else{
+    const last=V.idx>=V.list.length-1;
+    d+=`<button class="p" onclick="go(1)">${last?'完成':'下一题'}</button>`;
+  }
+  d+=`</div>`;
+  $('dock').innerHTML=d;
+  V.view='quiz';
+  if(V.exam) tick();
+}
+
+function pick(i){
+  const qid=V.list[V.idx], q=Q[qid];
+  if(V.judged[qid]) return;
+  const isMulti=q.a.length>1;
+  if(isMulti){
+    let cur=(V.picked[qid]||[]).slice();
+    if(cur.includes(i)) cur=cur.filter(x=>x!==i); else cur.push(i);
+    V.picked[qid]=cur;
+    quiz();
+  }else{
+    if(V.exam){ V.picked[qid]=[i]; quiz(); return; }
+    V.picked[qid]=[i]; judge(qid);
+  }
+}
+function judgeMulti(){
+  const qid=V.list[V.idx];
+  if(!(V.picked[qid]||[]).length) return;
+  judge(qid);
+}
+function judge(qid){
+  const q=Q[qid], picked=V.picked[qid]||[];
+  const right=same(picked.slice().sort(),q.a.slice().sort());
+  V.judged[qid]=true;
+  S.stats.ans++;
+  if(right){ S.stats.right++; if(S.wrong.includes(qid)) S.wrong=S.wrong.filter(x=>x!==qid); }
+  else if(!S.wrong.includes(qid)) S.wrong.push(qid);
+  const d=new Date(); const key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  S.stats.day[key]=(S.stats.day[key]||0)+1;
+  S.stats.last=key; S.stats.streak=calcStreak();
+  save(); quiz();
+}
+function calcStreak(){
+  const day=S.stats.day||{}; let n=0; const d=new Date();
+  for(let i=0;i<400;i++){
+    const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+    if(day[k]){n++; d.setDate(d.getDate()-1);} else break;
+  }
+  return n;
+}
+function toggleFav(){
+  const qid=V.list[V.idx];
+  if(S.fav.includes(qid)) S.fav=S.fav.filter(x=>x!==qid); else S.fav.push(qid);
+  save(); quiz();
+}
+function go(d){
+  const n=V.idx+d;
+  if(n<0) return;
+  if(n>=V.list.length){ finishPractice(); return; }
+  V.idx=n;
+  if(V.mode==='seq'){ S.seq=n; save(); }
+  quiz();
+}
+function finishPractice(){
+  const total=V.list.length, done=Object.keys(V.picked).length;
+  const right=V.list.filter(id=>{const q=Q[id];return V.judged[id]&&same((V.picked[id]||[]).slice().sort(),q.a.slice().sort());}).length;
+  V.result={total,done,right,tsec:Math.floor((Date.now()-V.t0)/1000),exam:false};
+  V.view='result'; result();
+}
+
+// ---------- 答题卡 ----------
+function sheet(){
+  const cells=V.list.map((qid,i)=>{
+    const picked=V.picked[qid], judged=V.judged[qid];
+    let cls='cell';
+    if(picked&&picked.length){
+      if(judged){
+        const q=Q[qid];
+        cls+= same(picked.slice().sort(),q.a.slice().sort())?' ok':' no';
+      } else cls+=' done';
+    }
+    if(i===V.idx) cls+=' cur';
+    return `<div class="${cls}" onclick="jump(${i})">${i+1}</div>`;
+  }).join('');
+  const d=document.createElement('div');
+  d.className='sheet'; d.id='sheetLayer';
+  d.onclick=e=>{ if(e.target.id==='sheetLayer') closeSheet(); };
+  d.innerHTML=`<div class="box">
+    <h3>答题卡</h3>
+    <div class="lgd">
+      <span><i style="background:#233047"></i>已答</span>
+      <span><i style="background:rgba(79,176,165,.6)"></i>正确</span>
+      <span><i style="background:rgba(217,96,79,.6)"></i>错误</span>
+      <span><i style="background:#161a21;border:1px solid #2b313c"></i>未答</span>
+    </div>
+    <div class="cells">${cells}</div>
+    <div class="btns">${V.exam?`<button class="p" onclick="closeSheet();submit()">交卷</button>`:`<button onclick="closeSheet()">继续答题</button>`}</div>
+  </div>`;
+  document.body.appendChild(d);
+}
+function closeSheet(){ const e=$('sheetLayer'); if(e) e.remove(); }
+function jump(i){ V.idx=i; closeSheet(); quiz(); }
+
+// ---------- 交卷 / 成绩 ----------
+function submit(){
+  const undone=V.list.filter(id=>!(V.picked[id]||[]).length).length;
+  if(undone&&!confirm(`还有 ${undone} 题未作答，确定交卷？`)) return;
+  let right=0;
+  V.list.forEach(id=>{
+    const q=Q[id], picked=V.picked[id]||[];
+    if(!picked.length) return;
+    const ok=same(picked.slice().sort(),q.a.slice().sort());
+    if(ok) right++; else if(!S.wrong.includes(id)) S.wrong.push(id);
+    V.judged[id]=true;
+  });
+  S.stats.ans+=V.list.length; S.stats.right+=right;
+  const d=new Date(); const key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  S.stats.day[key]=(S.stats.day[key]||0)+V.list.length; S.stats.streak=calcStreak();
+  save();
+  V.result={total:V.list.length,done:V.list.length-undone,right,tsec:Math.floor((Date.now()-V.t0)/1000),exam:V.exam};
+  clearInterval(V.timer);
+  V.view='result'; result();
+}
+function result(){
+  const r=V.result, score=Math.round(r.right/r.total*100);
+  const wrong=r.total-r.right;
+  const lvl=score>=90?'优秀':score>=75?'良好':score>=60?'及格':'需要再练';
+  let h=`<div class="top"><div class="bk" onclick="home()">←</div><div class="ttl">${r.exam?'考试成绩':'本轮完成'}</div></div>
+  <div class="big">${score}</div><div class="bigtx">得分（百分制）· ${lvl}</div>`;
+  h+=`<div class="rgrid">
+    <div><b style="color:var(--ok)">${r.right}</b><span>答对</span></div>
+    <div><b style="color:var(--bad)">${wrong}</b><span>答错</span></div>
+    <div><b>${r.total}</b><span>总题数</span></div>
+  </div>`;
+  h+=`<div style="text-align:center;color:var(--m);font-size:13.5px">用时 ${fmt(r.tsec)}　·　正确率 ${score}%</div>`;
+  h+=`<div class="btns">
+    <button class="p" onclick="reviewAll()">查看全部解析</button>
+    ${wrong?`<button onclick="start('wrong')">错题重练（${S.wrong.length}）</button>`:''}
+    <button onclick="home()">返回首页</button>
+  </div>`;
+  $('app').innerHTML=h; $('dock').innerHTML='';
+}
+function reviewAll(){ V.review=V.list.slice(); V.rIdx=0; V.view='review'; review(); }
+function review(){
+  const qid=V.review[V.rIdx], q=Q[qid], picked=V.picked[qid]||[];
+  const ok=same(picked.slice().sort(),q.a.slice().sort());
+  let h=`<div class="top"><div class="bk" onclick="home()">←</div><div class="ttl">解析 ${V.rIdx+1}/${V.review.length}</div></div>
+  <div class="prog"><i style="width:${(V.rIdx+1)/V.review.length*100}%"></i></div>
+  <div class="meta"><span class="tag">${q.s}</span></div>
+  <div class="q">${esc(q.q)}</div>`;
+  q.o.forEach((o,i)=>{
+    let cls='opt';
+    if(q.a.includes(i)) cls+=' ok'; else if(picked.includes(i)) cls+=' no';
+    h+=`<div class="${cls}"><div class="k">${LET[i]}</div><div>${esc(o)}</div></div>`;
+  });
+  h+=`<div class="fb ${ok?'':'bad'}"><b>${ok?'✓ 你答对了':'✗ 你的答案：'+(picked.map(i=>LET[i]).join('')||'未答')+'　正确：'+q.a.map(i=>LET[i]).join('')}</b>${esc(q.e||'')}</div>`;
+  $('app').innerHTML=h;
+  $('dock').innerHTML=`<div class="in">
+    <button onclick="rGo(-1)" ${V.rIdx===0?'disabled':''}>上一题</button>
+    <button class="p" onclick="rGo(1)">${V.rIdx>=V.review.length-1?'返回首页':'下一题'}</button></div>`;
+}
+function rGo(d){
+  const n=V.rIdx+d;
+  if(n<0) return;
+  if(n>=V.review.length){ home(); return; }
+  V.rIdx=n; review();
+}
+function quit(){
+  if(V.exam && Object.keys(V.picked).length && !confirm('离开后本次考试作答不会保存，确定退出？')) return;
+  home();
+}
+function resetAll(){
+  if(!confirm('清空错题、收藏和全部统计？此操作不可恢复。')) return;
+  S={fav:[],wrong:[],stats:{ans:0,right:0,day:{},streak:0,last:''},seq:0};
+  save(); home();
+}
+home();
+</script></body></html>
