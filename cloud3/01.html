@@ -1,21 +1,35 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN" data-fs="m"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>技术文件解读 · 第三届省赛备赛站</title>
-<meta name="description" content="赛制 · 权重 · 评分数学 · 样题拆解">
+<title>技术工作文件解读 · 云计算项目备赛资料</title>
+<meta name="description" content="赛制、能力权重、面板分折算、样题逐条拆解">
 <link rel="stylesheet" href="assets/site.css">
 </head><body>
-<div class="progress" id="prog"></div>
-<header class="topbar">
-  <a class="brand" href="./">☁️ 第三届省赛 <span>· 备赛站</span></a>
-  <nav class="topnav"><a href="01.html">01 技术文件解读</a><a href="02.html">02 零基础 12 周计划</a><a href="03.html">03 6 小时作战手册</a><a href="04.html">04 架构分 40 分自查</a><a href="05.html">05 故障排除演练库</a><a href="06.html">06 样题复现与压测</a><a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub ↗</a></nav>
-</header>
-<main class="layout">
-  <aside class="toc"><b>本页目录</b><ul><li class="lvl2"><a href="#_1">〇、先纠正一个仓库里过时的判断</a></li><li class="lvl2"><a href="#_2">一、赛制事实卡（背下来）</a></li><li class="lvl2"><a href="#_3">二、能力权重：官方告诉你分值在哪</a></li><li class="lvl2"><a href="#_4">三、评分机制：面板分是「相对分」，架构分是「绝对分」</a></li><li class="lvl3"><a href="#31-60">3.1 面板分（60 分）：你不是在跟题斗，是在跟人斗</a></li><li class="lvl3"><a href="#32-40">3.2 架构分（40 分）：裁判按表打勾，打勾要看「证据」</a></li><li class="lvl2"><a href="#_5">四、样题解构：这道题到底要你干什么</a></li><li class="lvl3"><a href="#41">4.1 业务背景</a></li><li class="lvl3"><a href="#42">4.2 四项任务</a></li><li class="lvl3"><a href="#43">4.3 三条技术细节，句句是分</a></li><li class="lvl3"><a href="#44-1">4.4 附录 1：数据库初始化脚本（原样背下来）</a></li><li class="lvl3"><a href="#45-2">4.5 附录 2：初始网络拓扑图</a></li><li class="lvl2"><a href="#6">五、6 小时怎么分：官方时间表 + 我的建议</a></li><li class="lvl2"><a href="#_6">六、这份文件里没写、但一定会考的东西</a></li><li class="lvl2"><a href="#_7">七、赛场规则里容易踩的坑</a></li><li class="lvl2"><a href="#_8">八、能力 → 训练 → 验收：一张总表</a></li><li class="lvl2"><a href="#_9">九、下一步</a></li><li class="lvl2"><a href="#_10">附：文件原文关键页索引</a></li></ul></aside>
-  <article class="doc">
-    <div class="crumb">第三届省赛 / <b>01</b> · 阅读约 23 分钟</div>
-    <h1 id="aws-gameday">第三届省赛 · AWS GameDay 技术文件深度解读</h1>
-<blockquote>
+<div class="rail" id="rail"></div>
+<header class="site-head"><div class="head-in">
+  <a class="wordmark" href="./">云计算项目备赛资料<span>第三届山东省职业技能大赛</span></a>
+  <nav class="chapters"><a class="on" href="01.html"><b>01</b>解读</a><a href="02.html"><b>02</b>计划</a><a href="03.html"><b>03</b>手册</a><a href="04.html"><b>04</b>自查</a><a href="05.html"><b>05</b>排障</a><a href="06.html"><b>06</b>样题</a></nav>
+  <div class="tools">
+    <div class="fs"><span>字号</span>
+      <button data-fs="s" title="小号字">小</button>
+      <button data-fs="m" title="中号字">中</button>
+      <button data-fs="l" title="大号字">大</button>
+    </div>
+    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></header>
+
+<div class="shell">
+  <aside class="toc"><p class="toc-h">目录</p><ul><li class="s2"><a href="#_1">〇、先纠正一个仓库里过时的判断</a></li><li class="s2"><a href="#_2">一、赛制事实卡（背下来）</a></li><li class="s2"><a href="#_3">二、能力权重：官方告诉你分值在哪</a></li><li class="s2"><a href="#_4">三、评分机制：面板分是「相对分」，架构分是「绝对分」</a></li><li class="s3"><a href="#31-60">3.1 面板分（60 分）：你不是在跟题斗，是在跟人斗</a></li><li class="s3"><a href="#32-40">3.2 架构分（40 分）：裁判按表打勾，打勾要看「证据」</a></li><li class="s2"><a href="#_5">四、样题解构：这道题到底要你干什么</a></li><li class="s3"><a href="#41">4.1 业务背景</a></li><li class="s3"><a href="#42">4.2 四项任务</a></li><li class="s3"><a href="#43">4.3 三条技术细节，句句是分</a></li><li class="s3"><a href="#44-1">4.4 附录 1：数据库初始化脚本（原样背下来）</a></li><li class="s3"><a href="#45-2">4.5 附录 2：初始网络拓扑图</a></li><li class="s2"><a href="#6">五、6 小时怎么分：官方时间表 + 我的建议</a></li><li class="s2"><a href="#_6">六、这份文件里没写、但一定会考的东西</a></li><li class="s2"><a href="#_7">七、赛场规则里容易踩的坑</a></li><li class="s2"><a href="#_8">八、能力 → 训练 → 验收：一张总表</a></li><li class="s2"><a href="#_9">九、下一步</a></li><li class="s2"><a href="#_10">附：文件原文关键页索引</a></li></ul></aside>
+  <main class="article">
+    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#_1">〇、先纠正一个仓库里过时的判断</a></li><li class="s2"><a href="#_2">一、赛制事实卡（背下来）</a></li><li class="s2"><a href="#_3">二、能力权重：官方告诉你分值在哪</a></li><li class="s2"><a href="#_4">三、评分机制：面板分是「相对分」，架构分是「绝对分」</a></li><li class="s3"><a href="#31-60">3.1 面板分（60 分）：你不是在跟题斗，是在跟人斗</a></li><li class="s3"><a href="#32-40">3.2 架构分（40 分）：裁判按表打勾，打勾要看「证据」</a></li><li class="s2"><a href="#_5">四、样题解构：这道题到底要你干什么</a></li><li class="s3"><a href="#41">4.1 业务背景</a></li><li class="s3"><a href="#42">4.2 四项任务</a></li><li class="s3"><a href="#43">4.3 三条技术细节，句句是分</a></li><li class="s3"><a href="#44-1">4.4 附录 1：数据库初始化脚本（原样背下来）</a></li><li class="s3"><a href="#45-2">4.5 附录 2：初始网络拓扑图</a></li><li class="s2"><a href="#6">五、6 小时怎么分：官方时间表 + 我的建议</a></li><li class="s2"><a href="#_6">六、这份文件里没写、但一定会考的东西</a></li><li class="s2"><a href="#_7">七、赛场规则里容易踩的坑</a></li><li class="s2"><a href="#_8">八、能力 → 训练 → 验收：一张总表</a></li><li class="s2"><a href="#_9">九、下一步</a></li><li class="s2"><a href="#_10">附：文件原文关键页索引</a></li></ul></details>
+    <header class="article-head">
+      <p class="eyebrow">第 01 篇 · 赛制</p>
+      <h1>技术工作文件解读</h1>
+      <p class="deck">赛制、能力权重、面板分折算、样题逐条拆解</p>
+      <p class="meta">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 23 分钟</p>
+    </header>
+    <div class="prose"><blockquote class="note">
 <p>依据：<code>05-题库与模拟考/公开赛题归档/02_山东省赛/第三届山东省职业技能大赛_云计算项目技术工作文件.pdf</code>（第三届山东省职业技能大赛组委会办公室技术工作组，2026 年 12 月）
 适用：山东省职业技能大赛「云计算项目」单人赛（人社口）
 结论先行：<strong>这一届考的是 AWS 公有云 GameDay 实操，6 小时 1 个模块，不是 PVE / OpenStack 私有云。</strong></p>
@@ -23,7 +37,7 @@
 <hr />
 <h2 id="_1">〇、先纠正一个仓库里过时的判断</h2>
 <p>仓库里 <code>61_12月28省赛·23天倒计时作战总纲.md</code> 的顶部有一条 2026-12-05 的「赛道更正」，写着：</p>
-<blockquote>
+<blockquote class="note">
 <p>本届省赛实际考 PVE 私有云 + CentOS 运维……AWS 公有云属于另一条世赛选拔线，本届不考。</p>
 </blockquote>
 <p>这条判断<strong>与本文件冲突</strong>。官方技术工作文件（2026 年 12 月版）白纸黑字写着：</p>
@@ -38,12 +52,12 @@
 <li>PVE / OpenStack 那条线不删除，降级为「考纲外备份」：如果临场发现平台不是 GameDay，或赛前又发补充通知，再切回去。</li>
 <li>两条线的<strong>公共地基完全相同</strong>：Linux 命令行、网络（CIDR/路由/NAT/DNS）、SSH 与密钥、systemd、日志排查。这些练了不亏，先练。</li>
 </ol>
-<blockquote>
+<blockquote class="note">
 <p>判断依据不是谁说得响，而是<strong>文件、届次、赛项名称三者对得上</strong>。这份 PDF 首页写的是「第三届山东省职业技能大赛 云计算项目技术工作文件」，正文写的是 GameDay + AWS，就是它。</p>
 </blockquote>
 <hr />
 <h2 id="_2">一、赛制事实卡（背下来）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>项目</th>
@@ -123,7 +137,7 @@
 <td>三（三）4</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>这张表里最容易被忽略的三件事</strong>：</p>
 <ol>
 <li><strong>午餐算时间</strong>。6 小时里没有真正的休息，吃饭就是掉 30 分钟操作时间。要么早上吃够，要么边跑部署边吃。</li>
@@ -133,7 +147,7 @@
 <hr />
 <h2 id="_3">二、能力权重：官方告诉你分值在哪</h2>
 <p>表 1-1 把选手能力拆成 7 项，合计 100%。这不是摆设，<strong>它就是命题和评分的权重来源</strong>。</p>
-<table>
+<div class="table-wrap"><table style="min-width:600px">
 <thead>
 <tr>
 <th>#</th>
@@ -149,54 +163,54 @@
 <td>工作组织及管理</td>
 <td>10%</td>
 <td>6 小时的时间分配、任务拆解、先搭骨架还是先刷分</td>
-<td>★★★★</td>
+<td></td>
 </tr>
 <tr>
 <td>2</td>
 <td>通讯与人机沟通技巧</td>
 <td>10%</td>
 <td>读题、把业务需求翻译成架构、写清资源命名与说明</td>
-<td>★★★</td>
+<td></td>
 </tr>
 <tr>
 <td>3</td>
 <td>解决问题、发明和创造力</td>
 <td>20%</td>
 <td>网络划分、服务选型、脚本自动化、排障思路</td>
-<td>★★★★★</td>
+<td></td>
 </tr>
 <tr>
 <td>4</td>
 <td>安全</td>
 <td>20%</td>
 <td>安全组最小权限、IAM 角色、加密、隔离、审计</td>
-<td>★★★★★</td>
+<td></td>
 </tr>
 <tr>
 <td>5</td>
 <td>可靠性、可扩展性和灵活性</td>
 <td>20%</td>
 <td>双 AZ、ELB、ASG、RDS 多 AZ、故障恢复</td>
-<td>★★★★★</td>
+<td></td>
 </tr>
 <tr>
 <td>6</td>
 <td>性能和优化</td>
 <td>10%</td>
 <td>实例规格、缓存、并发、成本</td>
-<td>★★★</td>
+<td></td>
 </tr>
 <tr>
 <td>7</td>
 <td>操作事项</td>
 <td>10%</td>
 <td>监控告警、日志、配置版本、持续改进</td>
-<td>★★★</td>
+<td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>读法</strong>：第 3、4、5 项合计 <strong>60%</strong>，正好对应「架构分 40 + 面板分里最难的那部分」。换句话说——</p>
-<blockquote>
+<blockquote class="note">
 <p>只会点控制台、不会设计「双 AZ + 最小权限 + 自动扩缩」的人，天花板在 40 分左右。
 能把这三件事做全的人，才有资格谈名次。</p>
 </blockquote>
@@ -220,7 +234,7 @@
 </code></pre>
 <p>其中 <code>x</code> 是你的面板原始分。</p>
 <p><strong>举个具体的例子</strong>（假设 16 人）：</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>选手</th>
@@ -261,7 +275,7 @@
 <td><strong>0</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>三个反直觉的推论</strong>：</p>
 <ol>
 <li><strong>原始分差 40 分，换算分可能差 20 分</strong>。在 16 人场里，一个 20 分的检查点就是 2–3 个名次。</li>
@@ -275,7 +289,7 @@
 <li>权重只有两档：<strong>0 分 = 未做尝试或低于行业标准；1 分 = 达到行业标准</strong>。</li>
 <li>官方给的评分表样例（表 2-4）：</li>
 </ul>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>任务考核点</th>
@@ -304,7 +318,7 @@
 <td>2</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>这张样表暴露了架构分的本质</strong>：它不是「你有多牛」，而是「<strong>裁判能不能在 3 分钟里看见你做了</strong>」。</p>
 <p>所以架构分的拿分动作是<strong>可验证、可命名、可指认</strong>：</p>
 <ul>
@@ -314,19 +328,19 @@
 <li><strong>托管服务优先</strong>（能用 ALB 就别自己装 Nginx 做反代，能用 RDS 就别在 EC2 上装 MySQL）</li>
 <li><strong>架构图 / 说明</strong>放在明面（如果赛场允许交说明）</li>
 </ul>
-<blockquote>
+<blockquote class="note">
 <p>详细到可勾选的版本见 <a href="04.html"><code>65_第三届省赛·架构分40分自查表.md</code></a>。</p>
 </blockquote>
 <hr />
 <h2 id="_5">四、样题解构：这道题到底要你干什么</h2>
 <p>附件 1 给了一个完整的业务场景，逐句拆开看：</p>
 <h3 id="41">4.1 业务背景</h3>
-<blockquote>
+<blockquote class="note">
 <p>A 公司是一家专注云计算的软件公司，为适应业务扩展，需要把本地服务迁移到 AWS 公有云，快速部署基础设施并完善架构，使其高度可用。</p>
 </blockquote>
 <p><strong>翻译</strong>：给你一个「能跑但很烂」的起点，要求你把它改造成「高可用、可扩展、安全、松耦合」的架构。</p>
 <h3 id="42">4.2 四项任务</h3>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>#</th>
@@ -361,9 +375,9 @@
 <td>初始化 SQL、连接串、日志集中</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="43">4.3 三条技术细节，句句是分</h3>
-<blockquote>
+<blockquote class="note">
 <p>（1）Server 文件最多同时处理 <strong>5 个 HTTP 请求</strong>，正常返回 <strong>200</strong>；超过 5 个会进入排队队列，积压超过一定限度时返回 <strong>503</strong>。</p>
 </blockquote>
 <p><strong>这意味着</strong>：</p>
@@ -373,7 +387,7 @@
 <li>反推：<strong>目标追踪策略</strong>（Target Tracking）比「固定 2 台」更稳；CPU 或 <code>RequestCountPerTarget</code> 都可以作为指标。</li>
 <li>健康检查必须打 <strong><code>/</code> 或专用健康端点</strong>，且<strong>超时要留余量</strong>（建议 5 秒超时 / 30 秒间隔 / 健康阈值 2）。</li>
 </ul>
-<blockquote>
+<blockquote class="note">
 <p>（2）MySQL 可以存储、处理重复请求，提高响应时间；<strong>当请求命中数据库时，可以获得额外得分</strong>。</p>
 </blockquote>
 <p><strong>这意味着</strong>：</p>
@@ -382,7 +396,7 @@
 <li>加分动作：<code>SELECT ... WHERE id=?</code> 命中则直接返回；未命中则计算并 <code>INSERT ... ON DUPLICATE KEY UPDATE</code>。</li>
 <li>表结构已经给了：<code>test.RdsKillsTest(id varchar(255), value varchar(255))</code>。</li>
 </ul>
-<blockquote>
+<blockquote class="note">
 <p>（3）可以使用集中式文件系统（<strong>EFS</strong>）以便管理 log。</p>
 </blockquote>
 <p><strong>这意味着</strong>：</p>
@@ -395,8 +409,8 @@
 <pre><code class="language-sql">create database test;
 use test;
 create table RdsKillsTest(
-  id varchar(255),
-  value varchar(255)
+ id varchar(255),
+ value varchar(255)
 );
 </code></pre>
 <p><strong>注意</strong>：没有主键、没有索引。如果你要「命中数据库加分」，建议<strong>自己加主键</strong>：</p>
@@ -406,31 +420,31 @@ create table RdsKillsTest(
 <h3 id="45-2">4.5 附录 2：初始网络拓扑图</h3>
 <p>文件只给了「简化版架构图」，明确要求你在此基础上<strong>加入 ASG、ELB 等组件</strong>。</p>
 <p><strong>标准答案的形状</strong>（按 AWS 最佳实践复原）：</p>
-<pre><code>                    Internet
-                       │
-                 ┌─────▼─────┐
-                 │    IGW    │
-                 └─────┬─────┘
-          ┌────────────┴────────────┐
-          │                         │
-   ┌──────▼──────┐           ┌──────▼──────┐
-   │ Public 1a   │           │ Public 1b   │
-   │  ALB 节点   │           │  ALB 节点   │
-   │  NAT GW     │           │  NAT GW     │
-   └──────┬──────┘           └──────┬──────┘
-          │                         │
-   ┌──────▼──────┐           ┌──────▼──────┐
-   │ Private 1a  │           │ Private 1b  │
-   │  EC2 (ASG)  │           │  EC2 (ASG)  │
-   └──────┬──────┘           └──────┬──────┘
-          └────────────┬────────────┘
-                ┌──────▼──────┐
-                │  RDS MySQL  │  ← 多 AZ
-                │  (私有子网) │
-                └──────▼──────┘
-                ┌──────▼──────┐
-                │     EFS     │  ← 挂载到两台 EC2
-                └─────────────┘
+<pre><code>          Internet
+            │
+         ┌─────▼─────┐
+         │  IGW  │
+         └─────┬─────┘
+     ┌────────────┴────────────┐
+     │             │
+  ┌──────▼──────┐      ┌──────▼──────┐
+  │ Public 1a  │      │ Public 1b  │
+  │ ALB 节点  │      │ ALB 节点  │
+  │ NAT GW   │      │ NAT GW   │
+  └──────┬──────┘      └──────┬──────┘
+     │             │
+  ┌──────▼──────┐      ┌──────▼──────┐
+  │ Private 1a │      │ Private 1b │
+  │ EC2 (ASG) │      │ EC2 (ASG) │
+  └──────┬──────┘      └──────┬──────┘
+     └────────────┬────────────┘
+        ┌──────▼──────┐
+        │ RDS MySQL │ ← 多 AZ
+        │ (私有子网) │
+        └──────▼──────┘
+        ┌──────▼──────┐
+        │   EFS   │ ← 挂载到两台 EC2
+        └─────────────┘
 </code></pre>
 <p><strong>判分点逐条对</strong>：</p>
 <ul>
@@ -447,7 +461,7 @@ create table RdsKillsTest(
 <hr />
 <h2 id="6">五、6 小时怎么分：官方时间表 + 我的建议</h2>
 <p>官方时间表（表 3-1）：</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>时间</th>
@@ -476,9 +490,9 @@ create table RdsKillsTest(
 <td>裁判长汇报、技术点评、成绩公布</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>我的建议分配</strong>（详细 SOP 见 <a href="03.html"><code>64_第三届省赛·6小时作战手册.md</code></a>）：</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>时段</th>
@@ -549,7 +563,7 @@ create table RdsKillsTest(
 <td>交卷</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>三条铁律</strong>：</p>
 <ol>
 <li><strong>8:30–8:40 绝对不要动手</strong>。这 10 分钟用来想清楚「先做什么、后做什么、哪些是必拿分」，能省出 30 分钟。</li>
@@ -559,7 +573,7 @@ create table RdsKillsTest(
 <hr />
 <h2 id="_6">六、这份文件里没写、但一定会考的东西</h2>
 <p>官方文件是「考纲」，不是「题库」。以下是从世赛/国赛云计算项目的通行做法反推的<strong>高频考点</strong>，按概率排序：</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>概率</th>
@@ -569,67 +583,67 @@ create table RdsKillsTest(
 </thead>
 <tbody>
 <tr>
-<td>★★★★★</td>
+<td></td>
 <td><strong>双 AZ 全链路</strong></td>
 <td>VPC、子网、ALB、ASG、RDS 五处都要跨 AZ，缺一处扣分</td>
 </tr>
 <tr>
-<td>★★★★★</td>
+<td></td>
 <td><strong>安全组最小权限</strong></td>
 <td>不要 <code>0.0.0.0/0</code> 全开，尤其 22 和 3306</td>
 </tr>
 <tr>
-<td>★★★★☆</td>
+<td></td>
 <td><strong>健康检查</strong></td>
 <td>ALB 目标组健康阈值、超时、路径，配错就全红</td>
 </tr>
 <tr>
-<td>★★★★☆</td>
+<td></td>
 <td><strong>ASG 扩缩策略</strong></td>
 <td>目标追踪 / 步进 / 计划，至少配一种并验证</td>
 </tr>
 <tr>
-<td>★★★★☆</td>
+<td></td>
 <td><strong>RDS 连接与初始化</strong></td>
 <td>安全组、子网组、参数组、初始化 SQL</td>
 </tr>
 <tr>
-<td>★★★☆☆</td>
+<td></td>
 <td><strong>EFS 挂载</strong></td>
 <td>2049 端口、挂载目标、<code>mount -t nfs4</code></td>
 </tr>
 <tr>
-<td>★★★☆☆</td>
+<td></td>
 <td><strong>IAM 角色</strong></td>
 <td>EC2 实例配置文件，不要在代码里写 AK/SK</td>
 </tr>
 <tr>
-<td>★★★☆☆</td>
+<td></td>
 <td><strong>CloudWatch 告警</strong></td>
 <td>CPU、5XX、HealthyHostCount</td>
 </tr>
 <tr>
-<td>★★☆☆☆</td>
+<td></td>
 <td><strong>标签规范</strong></td>
 <td>每个资源都要有 Tag，这是送分项</td>
 </tr>
 <tr>
-<td>★★☆☆☆</td>
+<td></td>
 <td><strong>成本优化</strong></td>
 <td>实例规格、Spot、S3 生命周期（如果考到）</td>
 </tr>
 <tr>
-<td>★★☆☆☆</td>
+<td></td>
 <td><strong>备份与加密</strong></td>
 <td>RDS 自动备份、EBS/EFS 加密</td>
 </tr>
 <tr>
-<td>★☆☆☆☆</td>
+<td></td>
 <td><strong>VPC Flow Logs / CloudTrail</strong></td>
 <td>审计类，加分项</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>排除法</strong>：文件通篇没提 Kubernetes、没提 Terraform、没提 CI/CD、没提 Serverless。<strong>不要在这上面花时间</strong>，最多作为「架构表达」的加分话术。</p>
 <hr />
 <h2 id="_7">七、赛场规则里容易踩的坑</h2>
@@ -643,7 +657,7 @@ create table RdsKillsTest(
 </ol>
 <hr />
 <h2 id="_8">八、能力 → 训练 → 验收：一张总表</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>能力项</th>
@@ -696,7 +710,7 @@ create table RdsKillsTest(
 <td>告警能触发、日志能查</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <h2 id="_9">九、下一步</h2>
 <ol>
@@ -707,7 +721,7 @@ create table RdsKillsTest(
 </ol>
 <hr />
 <h2 id="_10">附：文件原文关键页索引</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>内容</th>
@@ -756,14 +770,14 @@ create table RdsKillsTest(
 <td>第 24 页</td>
 </tr>
 </tbody>
-</table>
-    <div class="pager"><a class="next" href="02.html"><small>下一篇 →</small>零基础 12 周计划</a></div>
-  </article>
-</main>
-<footer>
-  <a href="./">← 返回备赛站首页</a> ·
-  <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">仓库源码</a> ·
-  依据《第三届山东省职业技能大赛 云计算项目技术工作文件》(2026-12)
-  <script src="assets/site.js"></script>
+</table></div></div>
+    <nav class="pager"><a class="next" href="02.html"><small>下一篇</small>零基础 12 周训练计划</a></nav>
+  </main>
+</div>
+
+<footer class="site-foot">
+  <span>学习整理，非官方材料；评分细则以赛场裁判表为准。</span>
+  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a></span>
 </footer>
+<script src="assets/site.js"></script>
 </body></html>

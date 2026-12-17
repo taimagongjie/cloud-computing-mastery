@@ -1,29 +1,43 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN" data-fs="m"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>样题复现与压测 · 第三届省赛备赛站</title>
-<meta name="description" content="本地复刻 · AWS 部署 · 压测">
+<title>样题复现与压测 · 云计算项目备赛资料</title>
+<meta name="description" content="本地复刻服务行为，再搬到 AWS 验证">
 <link rel="stylesheet" href="assets/site.css">
 </head><body>
-<div class="progress" id="prog"></div>
-<header class="topbar">
-  <a class="brand" href="./">☁️ 第三届省赛 <span>· 备赛站</span></a>
-  <nav class="topnav"><a href="01.html">01 技术文件解读</a><a href="02.html">02 零基础 12 周计划</a><a href="03.html">03 6 小时作战手册</a><a href="04.html">04 架构分 40 分自查</a><a href="05.html">05 故障排除演练库</a><a href="06.html">06 样题复现与压测</a><a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub ↗</a></nav>
-</header>
-<main class="layout">
-  <aside class="toc"><b>本页目录</b><ul><li class="lvl2"><a href="#_2">一、为什么要先本地复现</a></li><li class="lvl2"><a href="#10">二、本地跑起来（10 分钟）</a></li><li class="lvl3"><a href="#21">2.1 前置</a></li><li class="lvl3"><a href="#22">2.2 一条命令</a></li><li class="lvl3"><a href="#23">2.3 验证三件事</a></li><li class="lvl2"><a href="#_3">三、代码结构</a></li><li class="lvl2"><a href="#server">四、Server 的行为规范（读代码前先看）</a></li><li class="lvl3"><a href="#41">4.1 并发模型</a></li><li class="lvl3"><a href="#42">4.2 缓存逻辑</a></li><li class="lvl3"><a href="#43">4.3 日志</a></li><li class="lvl2"><a href="#aws">五、搬到 AWS（按顺序）</a></li><li class="lvl3"><a href="#51">5.1 网络</a></li><li class="lvl3"><a href="#52">5.2 数据库</a></li><li class="lvl3"><a href="#53">5.3 应用</a></li><li class="lvl3"><a href="#54">5.4 负载与弹性</a></li><li class="lvl3"><a href="#55">5.5 压测</a></li><li class="lvl2"><a href="#score-checksh">六、评分探针模拟：score-check.sh</a></li><li class="lvl2"><a href="#_4">七、常见问题</a></li><li class="lvl2"><a href="#_5">八、训练任务清单</a></li></ul></aside>
-  <article class="doc">
-    <div class="crumb">第三届省赛 / <b>06</b> · 阅读约 11 分钟</div>
-    <h1 id="_1">第三届省赛 · 样题复现与压测</h1>
-<blockquote>
+<div class="rail" id="rail"></div>
+<header class="site-head"><div class="head-in">
+  <a class="wordmark" href="./">云计算项目备赛资料<span>第三届山东省职业技能大赛</span></a>
+  <nav class="chapters"><a href="01.html"><b>01</b>解读</a><a href="02.html"><b>02</b>计划</a><a href="03.html"><b>03</b>手册</a><a href="04.html"><b>04</b>自查</a><a href="05.html"><b>05</b>排障</a><a class="on" href="06.html"><b>06</b>样题</a></nav>
+  <div class="tools">
+    <div class="fs"><span>字号</span>
+      <button data-fs="s" title="小号字">小</button>
+      <button data-fs="m" title="中号字">中</button>
+      <button data-fs="l" title="大号字">大</button>
+    </div>
+    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></header>
+
+<div class="shell">
+  <aside class="toc"><p class="toc-h">目录</p><ul><li class="s2"><a href="#_1">一、为什么要先本地复现</a></li><li class="s2"><a href="#10">二、本地跑起来（10 分钟）</a></li><li class="s3"><a href="#21">2.1 前置</a></li><li class="s3"><a href="#22">2.2 一条命令</a></li><li class="s3"><a href="#23">2.3 验证三件事</a></li><li class="s2"><a href="#_2">三、代码结构</a></li><li class="s2"><a href="#server">四、Server 的行为规范（读代码前先看）</a></li><li class="s3"><a href="#41">4.1 并发模型</a></li><li class="s3"><a href="#42">4.2 缓存逻辑</a></li><li class="s3"><a href="#43">4.3 日志</a></li><li class="s2"><a href="#aws">五、搬到 AWS（按顺序）</a></li><li class="s3"><a href="#51">5.1 网络</a></li><li class="s3"><a href="#52">5.2 数据库</a></li><li class="s3"><a href="#53">5.3 应用</a></li><li class="s3"><a href="#54">5.4 负载与弹性</a></li><li class="s3"><a href="#55">5.5 压测</a></li><li class="s2"><a href="#score-checksh">六、评分探针模拟：score-check.sh</a></li><li class="s2"><a href="#_3">七、常见问题</a></li><li class="s2"><a href="#_4">八、训练任务清单</a></li></ul></aside>
+  <main class="article">
+    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#_1">一、为什么要先本地复现</a></li><li class="s2"><a href="#10">二、本地跑起来（10 分钟）</a></li><li class="s3"><a href="#21">2.1 前置</a></li><li class="s3"><a href="#22">2.2 一条命令</a></li><li class="s3"><a href="#23">2.3 验证三件事</a></li><li class="s2"><a href="#_2">三、代码结构</a></li><li class="s2"><a href="#server">四、Server 的行为规范（读代码前先看）</a></li><li class="s3"><a href="#41">4.1 并发模型</a></li><li class="s3"><a href="#42">4.2 缓存逻辑</a></li><li class="s3"><a href="#43">4.3 日志</a></li><li class="s2"><a href="#aws">五、搬到 AWS（按顺序）</a></li><li class="s3"><a href="#51">5.1 网络</a></li><li class="s3"><a href="#52">5.2 数据库</a></li><li class="s3"><a href="#53">5.3 应用</a></li><li class="s3"><a href="#54">5.4 负载与弹性</a></li><li class="s3"><a href="#55">5.5 压测</a></li><li class="s2"><a href="#score-checksh">六、评分探针模拟：score-check.sh</a></li><li class="s2"><a href="#_3">七、常见问题</a></li><li class="s2"><a href="#_4">八、训练任务清单</a></li></ul></details>
+    <header class="article-head">
+      <p class="eyebrow">第 06 篇 · 实验</p>
+      <h1>样题复现与压测</h1>
+      <p class="deck">本地复刻服务行为，再搬到 AWS 验证</p>
+      <p class="meta">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 11 分钟</p>
+    </header>
+    <div class="prose"><blockquote class="note">
 <p>目标：在本地把你自己的「GameDay Server」跑起来，验证 <strong>5 并发 / 200 / 503 / MySQL 缓存 / EFS 日志</strong> 这套行为，再搬到 AWS 上。
 代码位置：<a href="https://github.com/taimagongjie/cloud-computing-mastery/tree/main/03-%E5%AE%9E%E6%88%98%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E7%AC%AC%E4%B8%89%E5%B1%8A%E7%9C%81%E8%B5%9B%E6%A0%B7%E9%A2%98"><code>03-实战实验室/第三届省赛样题/</code></a>
 说明：这是<strong>训练用的复刻</strong>，不是官方 Server；官方二进制赛场才给。</p>
 </blockquote>
 <hr />
-<h2 id="_2">一、为什么要先本地复现</h2>
+<h2 id="_1">一、为什么要先本地复现</h2>
 <p>官方样题给了三条技术细节，每一条都对应一个判分点：</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>官方描述</th>
@@ -48,7 +62,7 @@
 <td>两台「实例」写同一目录</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>先在本地把这三点跑通</strong>，上 AWS 后你只需要关心「网络通不通、服务起没起」，而不是「我的业务逻辑对不对」。</p>
 <hr />
 <h2 id="10">二、本地跑起来（10 分钟）</h2>
@@ -84,11 +98,11 @@ docker compose logs -f app
 </code></pre>
 <p><strong>④ 缓存命中</strong></p>
 <pre><code class="language-bash">curl &quot;http://localhost:8080/?id=abc&quot;
-curl &quot;http://localhost:8080/?id=abc&quot;   # 第二次应更快，日志里 hit=1
+curl &quot;http://localhost:8080/?id=abc&quot;  # 第二次应更快，日志里 hit=1
 </code></pre>
 <hr />
-<h2 id="_3">三、代码结构</h2>
-<table>
+<h2 id="_2">三、代码结构</h2>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>文件</th>
@@ -148,11 +162,11 @@ curl &quot;http://localhost:8080/?id=abc&quot;   # 第二次应更快，日志�
 <td>架构分自查</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <h2 id="server">四、Server 的行为规范（读代码前先看）</h2>
 <h3 id="41">4.1 并发模型</h3>
-<pre><code class="language-python">SEM = threading.BoundedSemaphore(max_concurrent)   # 默认 5
+<pre><code class="language-python">SEM = threading.BoundedSemaphore(max_concurrent)  # 默认 5
 </code></pre>
 <ul>
 <li>每个请求先尝试 <code>acquire(blocking=False)</code>。</li>
@@ -162,16 +176,16 @@ curl &quot;http://localhost:8080/?id=abc&quot;   # 第二次应更快，日志�
 </ul>
 <p><strong>关键参数</strong>（<code>config.yaml</code>）：</p>
 <pre><code class="language-yaml">server:
-  port: 8080
-  max_concurrent: 5      # 官方：最多 5 个
-  queue_limit: 20        # 积压超过就 503
-  queue_wait_seconds: 2  # 排队最多等 2 秒
+ port: 8080
+ max_concurrent: 5   # 官方：最多 5 个
+ queue_limit: 20    # 积压超过就 503
+ queue_wait_seconds: 2 # 排队最多等 2 秒
 </code></pre>
 <h3 id="42">4.2 缓存逻辑</h3>
 <pre><code>请求 /?id=abc
-  → SELECT value FROM RdsKillsTest WHERE id='abc'
-      ├─ 命中 → 直接返回（快，日志 hit=1）
-      └─ 未命中 → 计算 value → INSERT ... ON DUPLICATE KEY UPDATE → 返回（慢，hit=0）
+ → SELECT value FROM RdsKillsTest WHERE id='abc'
+   ├─ 命中 → 直接返回（快，日志 hit=1）
+   └─ 未命中 → 计算 value → INSERT ... ON DUPLICATE KEY UPDATE → 返回（慢，hit=0）
 </code></pre>
 <p><strong>为什么要主键</strong>：没有主键，<code>ON DUPLICATE KEY UPDATE</code> 永远走插入，缓存不生效。</p>
 <h3 id="43">4.3 日志</h3>
@@ -220,9 +234,9 @@ bash vpc-create.sh
 </code></pre>
 <p>观察：</p>
 <pre><code class="language-bash">aws autoscaling describe-auto-scaling-groups \
-  --auto-scaling-group-names asg-web \
-  --query 'AutoScalingGroups[0].Instances[].[InstanceId,AvailabilityZone,LifecycleState]' \
-  --output table
+ --auto-scaling-group-names asg-web \
+ --query 'AutoScalingGroups[0].Instances[].[InstanceId,AvailabilityZone,LifecycleState]' \
+ --output table
 </code></pre>
 <p>期望：实例数从 2 涨到 4–6，且分布在两个 AZ。</p>
 <hr />
@@ -242,11 +256,11 @@ bash vpc-create.sh
 <li>每周日跑一次，看分数曲线。</li>
 <li>赛前最后 25 分钟，按 FAIL 项补。</li>
 </ul>
-<blockquote>
+<blockquote class="note">
 <p>注意：脚本只覆盖「能用 API 查到的项」；Tag、命名、架构图这些要靠人看。</p>
 </blockquote>
 <hr />
-<h2 id="_4">七、常见问题</h2>
+<h2 id="_3">七、常见问题</h2>
 <p><strong>Q1：本地压测没出现 503？</strong>
 A：<code>max_concurrent</code> 调小到 2，或 <code>queue_limit</code> 调到 5；也确认压测并发 &gt; 5。</p>
 <p><strong>Q2：缓存一直不命中？</strong>
@@ -258,7 +272,7 @@ A：新实例没进目标组——ASG 要勾「附加到现有负载均衡器」
 <p><strong>Q5：官方 Server 和我复刻的不一样？</strong>
 A：正常。复刻的目的是<strong>理解行为</strong>（限流、队列、缓存、日志），不是字节级还原。赛场按题目给的二进制和配置来。</p>
 <hr />
-<h2 id="_5">八、训练任务清单</h2>
+<h2 id="_4">八、训练任务清单</h2>
 <ul>
 <li class="task"><span class="cb"></span>本地 <code>docker compose up</code> 跑通</li>
 <li class="task"><span class="cb"></span>5 并发 100% 200</li>
@@ -270,14 +284,14 @@ A：正常。复刻的目的是<strong>理解行为</strong>（限流、队列�
 <li class="task"><span class="cb"></span>ASG 压测扩容</li>
 <li class="task"><span class="cb"></span><code>score-check.sh</code> ≥ 34 分</li>
 <li class="task"><span class="cb"></span>6 小时内从零到「ALB 200 + ASG 双 AZ + RDS 可连 + EFS 有日志」</li>
-</ul>
-    <div class="pager"><a href="05.html"><small>← 上一篇</small>故障排除演练库</a></div>
-  </article>
-</main>
-<footer>
-  <a href="./">← 返回备赛站首页</a> ·
-  <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">仓库源码</a> ·
-  依据《第三届山东省职业技能大赛 云计算项目技术工作文件》(2026-12)
-  <script src="assets/site.js"></script>
+</ul></div>
+    <nav class="pager"><a href="05.html"><small>上一篇</small>故障排除演练库</a></nav>
+  </main>
+</div>
+
+<footer class="site-foot">
+  <span>学习整理，非官方材料；评分细则以赛场裁判表为准。</span>
+  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a></span>
 </footer>
+<script src="assets/site.js"></script>
 </body></html>

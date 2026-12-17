@@ -1,21 +1,35 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN" data-fs="m"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>架构分 40 分自查 · 第三届省赛备赛站</title>
-<meta name="description" content="逐项拆解 · 裁判视角 · 勾选版">
+<title>架构分 40 分自查表 · 云计算项目备赛资料</title>
+<meta name="description" content="逐项拆解、裁判视角与可打印勾选版">
 <link rel="stylesheet" href="assets/site.css">
 </head><body>
-<div class="progress" id="prog"></div>
-<header class="topbar">
-  <a class="brand" href="./">☁️ 第三届省赛 <span>· 备赛站</span></a>
-  <nav class="topnav"><a href="01.html">01 技术文件解读</a><a href="02.html">02 零基础 12 周计划</a><a href="03.html">03 6 小时作战手册</a><a href="04.html">04 架构分 40 分自查</a><a href="05.html">05 故障排除演练库</a><a href="06.html">06 样题复现与压测</a><a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub ↗</a></nav>
-</header>
-<main class="layout">
-  <aside class="toc"><b>本页目录</b><ul><li class="lvl2"><a href="#_1">一、先理解裁判怎么打分</a></li><li class="lvl2"><a href="#40_1">二、40 分拆解（训练版）</a></li><li class="lvl3"><a href="#a-9">A. 网络与隔离（9 分）</a></li><li class="lvl3"><a href="#b-7">B. 计算（7 分）</a></li><li class="lvl3"><a href="#c-9">C. 弹性与负载均衡（9 分）</a></li><li class="lvl3"><a href="#d-7">D. 数据与存储（7 分）</a></li><li class="lvl3"><a href="#e-4">E. 安全与身份（4 分）</a></li><li class="lvl3"><a href="#f-2">F. 可观测与运维（2 分）</a></li><li class="lvl3"><a href="#g-2">G. 架构表达（2 分）</a></li><li class="lvl2"><a href="#_2">三、可打印勾选版（赛前每天默写）</a></li><li class="lvl2"><a href="#3">四、裁判视角：3 分钟能看完什么</a></li><li class="lvl2"><a href="#_3">五、自评记录表</a></li><li class="lvl2"><a href="#5">六、最容易丢的 5 分（血泪榜）</a></li></ul></aside>
-  <article class="doc">
-    <div class="crumb">第三届省赛 / <b>04</b> · 阅读约 13 分钟</div>
-    <h1 id="40">第三届省赛 · 架构分 40 分自查表</h1>
-<blockquote>
+<div class="rail" id="rail"></div>
+<header class="site-head"><div class="head-in">
+  <a class="wordmark" href="./">云计算项目备赛资料<span>第三届山东省职业技能大赛</span></a>
+  <nav class="chapters"><a href="01.html"><b>01</b>解读</a><a href="02.html"><b>02</b>计划</a><a href="03.html"><b>03</b>手册</a><a class="on" href="04.html"><b>04</b>自查</a><a href="05.html"><b>05</b>排障</a><a href="06.html"><b>06</b>样题</a></nav>
+  <div class="tools">
+    <div class="fs"><span>字号</span>
+      <button data-fs="s" title="小号字">小</button>
+      <button data-fs="m" title="中号字">中</button>
+      <button data-fs="l" title="大号字">大</button>
+    </div>
+    <a class="gh" href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></header>
+
+<div class="shell">
+  <aside class="toc"><p class="toc-h">目录</p><ul><li class="s2"><a href="#_1">一、先理解裁判怎么打分</a></li><li class="s2"><a href="#40">二、40 分拆解（训练版）</a></li><li class="s3"><a href="#a-9">A. 网络与隔离（9 分）</a></li><li class="s3"><a href="#b-7">B. 计算（7 分）</a></li><li class="s3"><a href="#c-9">C. 弹性与负载均衡（9 分）</a></li><li class="s3"><a href="#d-7">D. 数据与存储（7 分）</a></li><li class="s3"><a href="#e-4">E. 安全与身份（4 分）</a></li><li class="s3"><a href="#f-2">F. 可观测与运维（2 分）</a></li><li class="s3"><a href="#g-2">G. 架构表达（2 分）</a></li><li class="s2"><a href="#_2">三、可打印勾选版（赛前每天默写）</a></li><li class="s2"><a href="#3">四、裁判视角：3 分钟能看完什么</a></li><li class="s2"><a href="#_3">五、自评记录表</a></li><li class="s2"><a href="#5">六、最容易丢的 5 分（血泪榜）</a></li></ul></aside>
+  <main class="article">
+    <details class="toc-m"><summary>本页目录</summary><ul><li class="s2"><a href="#_1">一、先理解裁判怎么打分</a></li><li class="s2"><a href="#40">二、40 分拆解（训练版）</a></li><li class="s3"><a href="#a-9">A. 网络与隔离（9 分）</a></li><li class="s3"><a href="#b-7">B. 计算（7 分）</a></li><li class="s3"><a href="#c-9">C. 弹性与负载均衡（9 分）</a></li><li class="s3"><a href="#d-7">D. 数据与存储（7 分）</a></li><li class="s3"><a href="#e-4">E. 安全与身份（4 分）</a></li><li class="s3"><a href="#f-2">F. 可观测与运维（2 分）</a></li><li class="s3"><a href="#g-2">G. 架构表达（2 分）</a></li><li class="s2"><a href="#_2">三、可打印勾选版（赛前每天默写）</a></li><li class="s2"><a href="#3">四、裁判视角：3 分钟能看完什么</a></li><li class="s2"><a href="#_3">五、自评记录表</a></li><li class="s2"><a href="#5">六、最容易丢的 5 分（血泪榜）</a></li></ul></details>
+    <header class="article-head">
+      <p class="eyebrow">第 04 篇 · 评分</p>
+      <h1>架构分 40 分自查表</h1>
+      <p class="deck">逐项拆解、裁判视角与可打印勾选版</p>
+      <p class="meta">依据《第三届山东省职业技能大赛云计算项目技术工作文件》<i>·</i>阅读约 13 分钟</p>
+    </header>
+    <div class="prose"><blockquote class="note">
 <p>依据：技术工作文件 表 2-4「架构评分表样例」+ 表 2-3「权重分值说明」。
 <strong>重要说明</strong>：官方只公布了 5 条样例（VPC 双 AZ 2 分、EC2 标签 1 分、ELB 2 分、ASG 双 AZ 2 分、RDS 2 分），<strong>完整的 40 分评分表赛前密封</strong>。下面这张表是按「样例 + 世赛通行架构标准」复原的<strong>训练用自查表</strong>，不是官方评分表；赛场以裁判手里的表为准。
 用法：每周日给自己打一次分；赛前 7 天每天默写一遍。</p>
@@ -35,9 +49,9 @@
 <li><strong>「行业标准」= 有证据</strong>。截图、Tag、命名、说明文档，都是证据。</li>
 </ol>
 <hr />
-<h2 id="40_1">二、40 分拆解（训练版）</h2>
+<h2 id="40">二、40 分拆解（训练版）</h2>
 <h3 id="a-9">A. 网络与隔离（9 分）</h3>
-<table>
+<div class="table-wrap"><table style="min-width:840px">
 <thead>
 <tr>
 <th>#</th>
@@ -96,9 +110,9 @@
 <td>全是默认名</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="b-7">B. 计算（7 分）</h3>
-<table>
+<div class="table-wrap"><table style="min-width:840px">
 <thead>
 <tr>
 <th>#</th>
@@ -166,9 +180,9 @@
 <td>选了超大规格（成本项扣分）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="c-9">C. 弹性与负载均衡（9 分）</h3>
-<table>
+<div class="table-wrap"><table style="min-width:840px">
 <thead>
 <tr>
 <th>#</th>
@@ -236,9 +250,9 @@
 <td>只选一个</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="d-7">D. 数据与存储（7 分）</h3>
-<table>
+<div class="table-wrap"><table style="min-width:840px">
 <thead>
 <tr>
 <th>#</th>
@@ -306,9 +320,9 @@
 <td>保留 0 天</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="e-4">E. 安全与身份（4 分）</h3>
-<table>
+<div class="table-wrap"><table style="min-width:840px">
 <thead>
 <tr>
 <th>#</th>
@@ -358,9 +372,9 @@
 <td>全没开</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="f-2">F. 可观测与运维（2 分）</h3>
-<table>
+<div class="table-wrap"><table style="min-width:840px">
 <thead>
 <tr>
 <th>#</th>
@@ -392,9 +406,9 @@
 <td>日志在本地</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="g-2">G. 架构表达（2 分）</h3>
-<table>
+<div class="table-wrap"><table style="min-width:840px">
 <thead>
 <tr>
 <th>#</th>
@@ -426,54 +440,54 @@
 <td>中英混用、无规则</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>合计：9 + 7 + 9 + 7 + 4 + 2 + 2 = 40 分</strong></p>
 <hr />
 <h2 id="_2">三、可打印勾选版（赛前每天默写）</h2>
 <pre><code>A 网络 9
-[ ] A1 VPC 双 AZ                 2
-[ ] A2 公有/私有子网分离          2
-[ ] A3 路由/IGW/NAT              2
-[ ] A4 安全组三层引用             2
-[ ] A5 网络命名与 Tag            1
+[ ] A1 VPC 双 AZ         2
+[ ] A2 公有/私有子网分离     2
+[ ] A3 路由/IGW/NAT       2
+[ ] A4 安全组三层引用       2
+[ ] A5 网络命名与 Tag      1
 
 B 计算 7
-[ ] B1 EC2 全部打 Tag            1
-[ ] B2 启动模板规范              1
-[ ] B3 Server + 配置正确         2
-[ ] B4 systemd 开机自启          1
-[ ] B5 实例双 AZ                 1
-[ ] B6 规格合理                  1
+[ ] B1 EC2 全部打 Tag      1
+[ ] B2 启动模板规范       1
+[ ] B3 Server + 配置正确     2
+[ ] B4 systemd 开机自启     1
+[ ] B5 实例双 AZ         1
+[ ] B6 规格合理         1
 
 C 弹性 9
-[ ] C1 ALB 创建并使用            2
-[ ] C2 目标组健康检查            1
-[ ] C3 ASG 双 AZ                 2
-[ ] C4 扩缩策略                  2
-[ ] C5 容量/冷却合理             1
-[ ] C6 跨 AZ 负载                1
+[ ] C1 ALB 创建并使用      2
+[ ] C2 目标组健康检查      1
+[ ] C3 ASG 双 AZ         2
+[ ] C4 扩缩策略         2
+[ ] C5 容量/冷却合理       1
+[ ] C6 跨 AZ 负载        1
 
 D 数据 7
-[ ] D1 RDS 创建                  2
-[ ] D2 RDS 多 AZ                 1
-[ ] D3 初始化 test.RdsKillsTest  1
-[ ] D4 EFS 挂载                  1
-[ ] D5 存储加密                  1
-[ ] D6 备份策略                  1
+[ ] D1 RDS 创建         2
+[ ] D2 RDS 多 AZ         1
+[ ] D3 初始化 test.RdsKillsTest 1
+[ ] D4 EFS 挂载         1
+[ ] D5 存储加密         1
+[ ] D6 备份策略         1
 
 E 安全 4
-[ ] E1 IAM 角色                  1
-[ ] E2 最小权限                  1
-[ ] E3 端口暴露审查              1
-[ ] E4 审计日志                  1
+[ ] E1 IAM 角色         1
+[ ] E2 最小权限         1
+[ ] E3 端口暴露审查       1
+[ ] E4 审计日志         1
 
 F 可观测 2
-[ ] F1 CloudWatch 告警           1
-[ ] F2 日志集中                  1
+[ ] F1 CloudWatch 告警      1
+[ ] F2 日志集中         1
 
 G 表达 2
-[ ] G1 架构图/说明               1
-[ ] G2 命名统一                  1
+[ ] G1 架构图/说明        1
+[ ] G2 命名统一         1
 </code></pre>
 <hr />
 <h2 id="3">四、裁判视角：3 分钟能看完什么</h2>
@@ -494,7 +508,7 @@ G 表达 2
 </ul>
 <hr />
 <h2 id="_3">五、自评记录表</h2>
-<table>
+<div class="table-wrap"><table style="min-width:1200px">
 <thead>
 <tr>
 <th>日期</th>
@@ -559,8 +573,8 @@ G 表达 2
 <td></td>
 </tr>
 </tbody>
-</table>
-<blockquote>
+</table></div>
+<blockquote class="note">
 <p>目标：赛前一周稳定在 <strong>34 分以上</strong>；比赛当天冲 <strong>38+</strong>。</p>
 </blockquote>
 <hr />
@@ -572,14 +586,14 @@ G 表达 2
 <li><strong>RDS 没开多 AZ</strong>（1 分）—— 免费层默认单 AZ，创建时没勾。</li>
 <li><strong>没有告警</strong>（1 分）—— 觉得「监控是加分项」，其实是必拿分。</li>
 </ol>
-<p><strong>这 5 分，全是「知道就能拿到」的分。</strong> 比赛当天，先把这 5 分拿到手，再谈别的。</p>
-    <div class="pager"><a href="03.html"><small>← 上一篇</small>6 小时作战手册</a><a class="next" href="05.html"><small>下一篇 →</small>故障排除演练库</a></div>
-  </article>
-</main>
-<footer>
-  <a href="./">← 返回备赛站首页</a> ·
-  <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">仓库源码</a> ·
-  依据《第三届山东省职业技能大赛 云计算项目技术工作文件》(2026-12)
-  <script src="assets/site.js"></script>
+<p><strong>这 5 分，全是「知道就能拿到」的分。</strong> 比赛当天，先把这 5 分拿到手，再谈别的。</p></div>
+    <nav class="pager"><a href="03.html"><small>上一篇</small>六小时作战手册</a><a class="next" href="05.html"><small>下一篇</small>故障排除演练库</a></nav>
+  </main>
+</div>
+
+<footer class="site-foot">
+  <span>学习整理，非官方材料；评分细则以赛场裁判表为准。</span>
+  <span><a href="./">总目录</a> · <a href="https://github.com/taimagongjie/cloud-computing-mastery" target="_blank" rel="noopener">GitHub 仓库</a></span>
 </footer>
+<script src="assets/site.js"></script>
 </body></html>
